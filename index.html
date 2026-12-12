@@ -728,6 +728,27 @@
       var rname = dbg ? String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
       SOFT = /swiftshader|software|llvmpipe|basic render/i.test(rname);
     } catch (e3) {}
+    /* Wave 6: quality presets + stats hook for CI QA.
+       Preview fast, Standard balanced, Cinematic/Final highest.
+       Deterministic frame state is identical across presets. */
+    var QUALITY = {
+      preview:   { pixelCap: 960,  shadows: false, rain: .45 },
+      standard:  { pixelCap: 1600, shadows: true,  rain: 1 },
+      cinematic: { pixelCap: 1920, shadows: true,  rain: 1 },
+      final:     { pixelCap: 1920, shadows: true,  rain: 1 }
+    };
+    var qualityName = SOFT ? "preview" : "standard";
+    window.__bwmQuality = function (name) {
+      if (QUALITY[name]) qualityName = name;
+      return qualityName;
+    };
+    window.__bwmStats = function () {
+      var info = renderer.info;
+      return { quality: qualityName, soft: SOFT,
+        drawCalls: info.render.calls, triangles: info.render.triangles,
+        geometries: info.memory.geometries, textures: info.memory.textures,
+        programs: info.programs ? info.programs.length : -1 };
+    };
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.42;
     renderer.shadowMap.enabled = !SOFT;
