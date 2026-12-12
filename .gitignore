@@ -1,0 +1,7 @@
+node_modules/
+output/
+*.webm
+*.mp4
+*.png
+*.jpg
+.DS_Store

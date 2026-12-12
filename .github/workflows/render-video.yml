@@ -1,0 +1,122 @@
+name: Render Episode 01 video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "subtitles.srt"
+      - "render/**"
+      - "package.json"
+      - ".github/workflows/render-video.yml"
+
+concurrency:
+  group: render-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Render full film WebM in headless Chromium
+        run: |
+          mkdir -p output
+          node render/render.mjs output/film.webm
+          ls -lh output/
+
+      - name: Encode H.264 MP4 at exact constant 24 fps
+        run: |
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height,avg_frame_rate,nb_frames,duration \
+            -of default=noprint_wrappers=1 output/film.webm || true
+          # The capture is frame-paced; on software WebGL its wall-clock can
+          # run long. Re-time by frame index so all 4320 frames land on the
+          # exact 180 s / 24 fps timeline, and add a silent AAC track so the
+          # MP4 drops cleanly into an editor for the later voice mix.
+          ffmpeg -y -i output/film.webm \
+            -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 \
+            -filter_complex "[0:v]setpts=N/(24*TB),fps=24,format=yuv420p[v]" \
+            -map "[v]" -map 1:a -shortest \
+            -c:v libx264 -preset medium -crf 19 -r 24 \
+            -c:a aac -b:a 128k \
+            -movflags +faststart \
+            output/episode-01.mp4
+          ls -lh output/episode-01.mp4
+
+      - name: Verify MP4 (ffprobe + non-blank stills)
+        run: |
+          {
+            echo "THE BOY WITHOUT MAGIC — Episode 01 render report"
+            echo "commit: $GITHUB_SHA"
+            echo
+            ffprobe -v error -count_frames -select_streams v:0 \
+              -show_entries stream=codec_name,width,height,avg_frame_rate,r_frame_rate,nb_read_frames,duration \
+              -show_entries format=duration,size \
+              -of default=noprint_wrappers=1 output/episode-01.mp4
+          } | tee output/ffprobe-report.txt
+
+          python3 - <<'PY'
+          import re, sys
+          txt = open("output/ffprobe-report.txt").read()
+          def num(key):
+              m = re.search(rf"^{key}=([\d.]+)", txt, re.M)
+              return float(m.group(1)) if m else None
+          dur = num("duration")
+          w, h = num("width"), num("height")
+          frames = num("nb_read_frames")
+          ok = True
+          if not (175 <= dur <= 185):
+              print(f"FAIL duration {dur}s not in 175-185"); ok = False
+          if (w, h) != (1920, 1080):
+              print(f"FAIL resolution {w}x{h}"); ok = False
+          if not frames or frames < 4200:
+              print(f"FAIL frame count {frames} (< 4200 of 4320)"); ok = False
+          print(f"duration={dur}s res={w}x{h} frames={frames}")
+          sys.exit(0 if ok else 1)
+          PY
+
+          for t in 10 90 170; do
+            echo "--- still at ${t}s ---"
+            ffmpeg -v info -ss $t -i output/episode-01.mp4 -frames:v 1 \
+              -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG,metadata=print:key=lavfi.signalstats.YMIN,metadata=print:key=lavfi.signalstats.YMAX" \
+              -f null - 2>&1 | grep -E "YAVG|YMIN|YMAX" | tee -a output/ffprobe-report.txt
+          done
+          python3 - <<'PY'
+          import re, sys
+          txt = open("output/ffprobe-report.txt").read()
+          yavg = [float(v) for v in re.findall(r"YAVG=([\d.]+)", txt)]
+          ymax = [float(v) for v in re.findall(r"YMAX=([\d.]+)", txt)]
+          print("stills YAVG:", yavg, "YMAX:", ymax)
+          ok = len(yavg) == 3 and all(3 < v < 250 for v in yavg) and all(v > 40 for v in ymax)
+          print("stills non-blank:", ok)
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-boy-without-magic-ep01-video
+          path: |
+            output/episode-01.mp4
+            subtitles.srt
+            output/ffprobe-report.txt
+          if-no-files-found: error
