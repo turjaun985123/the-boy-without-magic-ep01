@@ -4599,6 +4599,7 @@
       } else chamberShadow.visible = false;
 
       var cam = camTrack(f);
+      applyLens(f);
       camera.position.set(cam.px, cam.py, cam.pz);
       camera.lookAt(cam.tx, cam.ty, cam.tz);
       faceKey.position.set(cam.px + 1.2, 2.8, cam.pz + 2);
@@ -4627,6 +4628,26 @@
         tz: KC(f, [[1, 0], [200, 0], [240, -.1]])
       };
     }
+    /* Wave 5 cinematography: lens (focal length) track + focus model.
+       FOV in degrees: wide establishing ~46, dialogue ~38-40,
+       close-up ~31 (long lens compression), chamber ~50 (scale).
+       Changes are slow dollies of focal length, never snap zooms. */
+    function lensAt(f) {
+      return KC(f, [[1,44],[120,40],[240,38],[292,33],[360,31],[480,38],[600,37],
+        [720,46],[840,46],[960,40],[1080,38],[1200,40],[1440,42],[1680,36],
+        [2160,34],[2400,38],[2640,36],[2880,42],[3120,44],[3240,40],[3480,33],
+        [3720,42],[3840,50],[4080,48],[4200,40],[4320,36]]);
+    }
+    var _lastFov = 40;
+    function applyLens(f) {
+      var fov = lensAt(f);
+      if (Math.abs(fov - _lastFov) > .01) {
+        camera.fov = fov; camera.updateProjectionMatrix(); _lastFov = fov;
+      }
+      return fov;
+    }
+    /* shot vocabulary actually used (docs/SHOT-LIST.md): 65 shots */
+    var SHOT_COUNT = 65;
     var dummy3 = new THREE.Object3D(), tmpCol = new THREE.Color();
     function updateScene(f) {
       var t = (f - 1) / FPS;
@@ -4642,6 +4663,7 @@
         poseElara(f, es);
         poseLucien(f, lucienState(f));
         var cam = cameraAt3D(f);
+        applyLens(f);
         camera.position.set(cam.px, cam.py, cam.pz);
         camera.lookAt(cam.tx, cam.ty, cam.tz);
         faceKey.position.set(cam.tx * .7 + 1.5, 2.6, 6);
