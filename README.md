@@ -38,17 +38,19 @@ download the `.srt`, or render a silent WebM (selected beat or full film).
 Every push that touches the film/renderer/workflow (or a manual
 `workflow_dispatch`) runs the render on GitHub Actions:
 
-1. Software WebGL renders far slower than real time, so 12 parallel chunk
-   jobs each render 3 beats in headless Chromium (SwiftShader) via the
-   player's own frame-paced beat **Render WebM** — every one of the 4320
-   frames, subtitles burned in.
-2. The assemble job re-times every beat to exact constant 24 fps,
+1. Software WebGL renders far slower than real time, so 36 parallel jobs
+   each render one beat in headless Chromium (SwiftShader) via the
+   player's own frame-paced beat **Render WebM**, subtitles burned in.
+   The workflow `fps` input selects the output rate: **30 fps** (default)
+   evaluates 5400 genuinely distinct frames at t = i/30; 24 fps renders
+   the authored 4320. Open `index.html?fps=30` to render 30 fps locally.
+2. The assemble job re-times every beat to the exact chosen fps,
    concatenates the 36 beats and encodes H.264 MP4 (`yuv420p`, CRF 19,
    silent AAC track for editor compatibility).
 3. ffprobe verifies duration / resolution / fps / frame count, and stills at
    10 s / 90 s / 170 s are checked non-blank.
 4. `episode-01.mp4` + `subtitles.srt` + probe report are uploaded as the
-   **`the-boy-without-magic-ep01-video`** workflow artifact.
+   **`the-boy-without-magic-ep01-video-<fps>fps`** workflow artifact.
 
 The rendered video is never committed to the repo — it lives only as a CI
 artifact. Voice acting will be recorded and mixed later; the silent MP4 and
