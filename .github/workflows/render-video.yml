@@ -87,7 +87,7 @@ jobs:
             # the beat's exact 5 s: present frames keep their true film
             # time, fps=24 fills the gaps, tpad/trim locks 120 frames.
             # MediaRecorder WebM has no duration metadata; use last packet pts
-            D=$(ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 "output/chunks/beat-$i.webm" | tail -1)
+            D=$(ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 "output/chunks/beat-$i.webm" | tail -1 | tr -d ',')
             case "$D" in ''|*[!0-9.]*) echo "beat-$i: no packet pts ($D)"; exit 1;; esac
             echo "beat-$i webm duration ${D}s"
             ffmpeg -y -v error -i "output/chunks/beat-$i.webm" \
