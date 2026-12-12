@@ -71,11 +71,14 @@ jobs:
           COUNT=$(ls output/chunks/beat-*.webm | wc -l)
           echo "beat webms: $COUNT"
           test "$COUNT" -eq 36
+          # Software capture can drop frames; pad each beat with its final
+          # held frame to exactly 120 frames so the 180s timeline and
+          # subtitle/voice sync stay exact (beats end on holds).
           mkdir -p output/segments
           : > output/concat.txt
           for i in $(seq -w 1 36); do
             ffmpeg -y -v error -i "output/chunks/beat-$i.webm" \
-              -vf "setpts=N/(24*TB),fps=24,format=yuv420p" \
+              -vf "setpts=N/(24*TB),fps=24,tpad=stop_mode=clone:stop_duration=5,format=yuv420p" \
               -frames:v 120 -c:v libx264 -preset medium -crf 19 -r 24 \
               "output/segments/beat-$i.mp4"
             echo "file 'segments/beat-$i.mp4'" >> output/concat.txt
