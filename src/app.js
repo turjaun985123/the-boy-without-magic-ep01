@@ -3564,7 +3564,9 @@
           if (f <= full[i][0]) {
             var a = full[i - 1], b = full[i];
             var t = (f - a[0]) / Math.max(1, b[0] - a[0]);
-            t = b[2] ? t : ss(t);
+            /* Wave 3 acting ease: slow anticipation, decisive move,
+               decelerate + settle; _lin keys stay linear (walks) */
+            t = b[2] ? t : (t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2);
             var out = {};
             for (var k in b[1]) out[k] = typeof b[1][k] === "number" ? lerp(a[1][k], b[1][k], t) : b[1][k];
             return out;
@@ -3578,8 +3580,14 @@
        planted or walking or kneeling legs, breath, cloth follow-through */
     function poseBody(f, rig, p, o) {
       var kneel = p.kneel || 0, knees = p.knees || 0, walk = p.walk || 0;
-      var phase = f * .42 + (o.phase || 0);
-      var bob = Math.abs(Math.sin(phase)) * .028 * walk;
+      /* Wave 3 gait: emotional variants scale stride/bob/swing/cadence.
+         p.gait: confident|grieving|exhausted|cautious|nervous|relaxed */
+      var GAIT = { confident:[1.12,1.05,1.15,1.08], grieving:[.72,.55,.45,.78],
+        exhausted:[.68,.5,.4,.74], cautious:[.62,.45,.55,.8],
+        nervous:[.85,.8,1.3,1.22], relaxed:[.95,.9,.9,.94] }[p.gait] ||
+        (p.sad > .6 ? [.72,.55,.45,.78] : [1,1,1,1]);
+      var phase = (p.phase != null ? p.phase : f * .42 * GAIT[3]) + (o.phase || 0);
+      var bob = Math.abs(Math.sin(phase)) * .028 * walk * GAIT[1];
       rig.root.position.set(p.x, (p.y || 0) - kneel * .47 - knees * .53 + bob, p.z);
       rig.root.rotation.y = p.yaw * DEG;
       rig.pool.position.set(p.x, (p.y || 0), p.z + .05);
@@ -3589,7 +3597,7 @@
       var breath = Math.sin(f / FPS * Math.PI * 2 / (o.breath || 3.8));
       rig.chest.scale.set(o.chestX + breath * .007, 1, o.chestZ + breath * .014);
       var hg = rig.head.group;
-      hg.rotation.x = p.headX + Math.sin(phase * 2 + .6) * .02 * walk;
+      hg.rotation.x = p.headX - Math.sin(phase * 2) * .014 * walk; /* head stabilization */
       hg.rotation.y = (p.headY || 0) * DEG;
       hg.rotation.z = p.headZ || 0;
       function arm(a, fwd, down, yaw, side, curl, spread, wrist) {
@@ -3601,37 +3609,54 @@
         a.wr.rotation.z = side * .06;
         poseHand(a.hand, curl, spread);
       }
-      var swing = Math.sin(phase) * .17 * walk * (p.armSwing == null ? 1 : p.armSwing);
-      arm(rig.armR, p.rF + swing, p.rD, p.armRY == null ? 18 : p.armRY, -1,
-        p.curlR, p.spreadR == null ? .35 : p.spreadR, p.wristR);
+      var swing = Math.sin(phase) * .17 * walk * GAIT[2] * (p.armSwing == null ? 1 : p.armSwing);
+      /* contact: grip firms, spread closes when holding (hands/branch/bandage) */
+      var contact = p.contact || 0;
+      arm(rig.armR, p.rF + swing * (1 - contact), p.rD, p.armRY == null ? 18 : p.armRY, -1,
+        clamp(p.curlR + contact * .35, 0, 1.15), (p.spreadR == null ? .35 : p.spreadR) * (1 - contact * .6), p.wristR);
       arm(rig.armL, p.lF - swing, p.lD, p.armLY == null ? -10 : p.armLY, 1,
         p.curlL, p.spreadL == null ? .3 : p.spreadL, p.wristL);
       /* legs: a real stride with lift, one knee down, or both */
       var sR = Math.sin(phase), sL = Math.sin(phase + Math.PI);
-      var standR = [.15 + sR * .34 * walk, .878 - Math.max(0, Math.cos(phase)) * .13 * walk];
-      var standL = [-.16 + sL * .34 * walk, .878 - Math.max(0, -Math.cos(phase)) * .13 * walk];
+      /* heel-toe: foot lifts only in swing, plants flat in stance */
+      var liftR = Math.pow(Math.max(0, Math.cos(phase)), 1.6), liftL = Math.pow(Math.max(0, -Math.cos(phase)), 1.6);
+      var standR = [.15 + sR * .34 * walk * GAIT[0], .878 - liftR * .13 * walk];
+      var standL = [-.16 + sL * .34 * walk * GAIT[0], .878 - liftL * .13 * walk];
       function blend(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
       var legR = blend(blend(standR, [-.36, .42], kneel), [-.34, .37], knees);
       var legL = blend(blend(standL, [.3, .43], kneel), [-.27, .37], knees);
       rig.legR.hip.rotation.y = -6 * DEG; rig.legR.hip.rotation.z = -.05 - knees * .06;
       poseLimb(rig.legR.hip, rig.legR.knee, legR[0], legR[1], .45, .435, true);
-      flatFoot(rig.legR, Math.max(0, Math.cos(phase)) * .5 * walk + kneel * .9 + knees * .9);
+      flatFoot(rig.legR, liftR * .55 * walk + kneel * .9 + knees * .9);
       rig.legL.hip.rotation.y = 9 * DEG; rig.legL.hip.rotation.z = .06 + knees * .06;
       poseLimb(rig.legL.hip, rig.legL.knee, legL[0], legL[1], .45, .435, true);
-      flatFoot(rig.legL, Math.max(0, -Math.cos(phase)) * .5 * walk + knees * .9);
+      flatFoot(rig.legL, liftL * .55 * walk + knees * .9);
       return phase;
     }
     function faceOf(f, p, who, off) {
+      var mouth = Math.max(mouthFor(f, who),
+          (p.laugh || 0) * (.42 + Math.abs(Math.sin(f * .85 + off)) * .5), p.mouth0 || 0);
+      var sac = saccade(f, off * 37 + 11);
       return {
         open: (p.wide == null ? .95 : p.wide) * blinkEvery(f, off, 89) * (p.eyesShut ? 1 - p.eyesShut * .94 : 1),
-        pupilX: p.pupil || 0, gazeY: p.gaze || 0,
-        mouth: Math.max(mouthFor(f, who),
-          (p.laugh || 0) * (.42 + Math.abs(Math.sin(f * .85 + off)) * .5), p.mouth0 || 0),
+        pupilX: (p.pupil || 0) + sac.x, gazeY: (p.gaze || 0) + sac.y,
+        mouth: mouth, viseme: visemeOf(mouth, p.round || 0),
+        jaw: clamp(mouth * .8 + (p.jaw || 0), 0, 1),
+        asym: p.asym || 0,
         round: p.round || 0, browLift: p.browL || 0, browKnit: p.browK || 0,
         sad: p.sad || 0, tear: p.tear || 0, pain: p.pain || 0,
         cheekDrop: p.cheek || 0
       };
     }
+    /* contact beats (Wave 3): hand targets the tracks must honour */
+    var CONTACTS = [
+      { beat: 5, frames: [540, 600], what: "Elara hand meets Lucien palm" },
+      { beat: 12, frames: [1371, 1440], what: "Kael hand slides wet wall" },
+      { beat: 15, frames: [1720, 1800], what: "both hands lift branch, weight" },
+      { beat: 18, frames: [2052, 2160], what: "bandage wrap, progressive" },
+      { beat: 19, frames: [2200, 2280], what: "fox head rests on Kael palm" },
+      { beat: 31, frames: [3620, 3720], what: "Kael arm shields fox at door" }
+    ];
     function poseKaelG(f, p) {
       poseBody(f, kael, p, { chestX: 1.04, chestZ: .73, breath: 3.6 });
       kael.hairG.rotation.z = Math.sin(f * .31 - .5) * .018;

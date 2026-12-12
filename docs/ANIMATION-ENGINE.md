@@ -709,3 +709,631 @@ Kael posture arc (CHARACTER-DESIGN §2): lean .10–.16 + dropped shoulders
 B01–B08 → folded B08 → upright lean ≤.05, shoulders level from B23. Gait
 variant changes must read as that arc, not as speed changes alone.
 
+
+---
+
+## 7. Whole-body emotional acting
+
+### 7.1 Emotion layer mechanics
+
+Emotion state (§5.3) supplies: face preset (CHARACTER-DESIGN §7 tables —
+browL/K, wide, gaze, sad, jaw, smileAsym, tear/pain), head pitch/yaw/roll
+offsets, shoulder drop, lean offset. Beat chart (§7.3) overrides: breath
+pattern, tension, tremor, pause placement, hand behaviour. Track face keys
+remain as *accents* multiplied/added over the preset (existing keys were
+authored as absolutes; during re-authoring, convert: preset = base, key =
+delta — or keep absolutes and set preset weight 0 for that beat; do not
+double-apply). Amplitude law: Kael 100%, Elara 70% one channel leaking,
+Lucien 35% brow/lid only, mouth closed all episode (no subtitle line).
+
+### 7.2 Breath, tension, tremor, weight shift (procedural life)
+
+- **Breath:** phase from precomputed integral of `breathRate[f]` per actor
+  (rate changes must not jump phase). Chest scale as today
+  (`chestX + b*.007, chestZ + b*.014`, b = sin phase × depth) **plus**
+  shoulder rise `−.008·b·depth`, head micro-nod `.01·b`, cloak/dress
+  secondary coupling (§9). Patterns: `calm` .20 Hz depth .5 (Lucien .19 Hz
+  ≈5.2 s), `normal` .26 Hz, `shallow` .38 Hz depth .3 (grief/fear),
+  `sob` double-inhale (phase warp: two rises, one fall, period ~2.8 s,
+  B08/B10), `held` (`holdBreath→1`: phase freezes at 70% inhale, chest
+  still, tension rises — B11 listening, B17 spell, B28 voice, B36),
+  `exertion` .45 Hz depth 1 (branch lift B15, then recovery decay 3 s),
+  `laugh` .9 Hz depth .8 with head bob (B09), fox `pant/tremble-breath`
+  1.7 s period as today scaled by tremble.
+- **Tension** (0–1): finger curl floor `curl ≥ .15+.55·tension` when hand
+  is free, shoulder raise `−.02·tension`, breath depth ×(1−.5·tension),
+  blink rate ×(1−.4·tension). Release of tension is an acting beat
+  (B16 hands withdraw, B19 smile, B23 straighten) — author tension keys,
+  don't let it ride sticky.
+- **Tremor:** deterministic sum of sines at 2.3/3.1 Hz (as legacy wrist
+  tremor) × `tremor` × .004 m on wrist target, ×.15 on curl; fox tremble
+  keeps current form. Tremor is emotion, not noise: Kael B03 waiting,
+  B17 gesture, Elara B05 hesitation (fingers first), fox B13–B16.
+- **Weight shift (idle life):** pelvis lateral sway period 7–11 s
+  (seeded per actor), amplitude .01–.025 m by emotion (Lucien .005 —
+  stillness is his design; Kael grief .02 slow; memory relaxed .015).
+  Shift precedes any step/turn (§6.5). No character is ever statue-still
+  except Lucien (nearly) and the watcher (absolutely).
+
+### 7.3 The 36-beat acting chart
+
+Face preset names = CHARACTER-DESIGN §7. Breath/tension values are targets
+for track keys. "Pause" = authored hold where motion deliberately stops
+(silent-film punctuation; subtitle timing §7.5).
+
+| Beat | Who / preset | Shoulders · head/gaze | Breath · tension/tremor | Hands · pause |
+|---|---|---|---|---|
+| 1 Breakup begins | Kael sadness→crying; Elara neutral(mask); Lucien neutral | Kael drop .03, head toward Elara, cheat −15°; Elara turns away, head cheat holds face; Lucien still | Kael shallow, catch at reach peak; tension .6 | Kael reach hesitates F58–103, lowers to F120 **lock**; pause on lowered hand |
+| 2 Elara's answer | Elara ambition; Kael sadness; Lucien satisfaction micro | Elara chin up, gaze averted→Lucien glance F205; Kael head lifts hope | Elara controlled calm; Kael held during her line | No contact; F240 hands-not-touching gap held 12 f |
+| 3 The question | Kael crying; couple soft bg | Brows centre-up, head shake small on "ever", gaze locked on Elara | Breath breaks mid-line; tremor .3 waiting | Hand half-raises, stops himself; slow blink withheld then released F340s |
+| 4 Final answer | Elara subtleSmile(cold); Kael disappointment | Elara meets eyes first time, step back; Kael gaze drops at line end | Kael exhale collapse; tension .8→.4 numb | Kael hand opens/closes once (curl .7→.2→.6) |
+| 5 The choice | Lucien determination; Elara confusion→ambition; Kael sadness | Lucien head tilt to hand; Elara gaze hand→Lucien→hand | Elara held breath during hesitation, exhale on contact | Offer/hesitate/tremble fingers; hands meet ~F565 (§8.6.1); pause 8 f joined |
+| 6 Walk away | Couple ambition/satisfaction; Kael sadness | Profiles averted, no look back; Kael rooted, head tracks them | Kael shallow, stops breathing as they pass | Joined hands held walking; Kael aborted half-step (§6.5) |
+| 7 Empty bridge | Kael sadness | Small in frame, head bowed .36, sway | Sob pattern begins, distant thunder no flinch (numb) | Arms dead; long pause — stillness is the beat |
+| 8 The break | Kael breakdown | Fold: lean .62–.68, knees, head +23°, eyes shut .8 | Sob, shaking breath; tension collapses .2 | Hand plants on stone (§8.6.9), fingers spread then curl; settle |
+| 9 Memory | Both happiness | Lean in, heads tilt toward each other, gaze mutual | Laugh breath; tension .1 | Sleeve touch, hand-in-hand stroll, ribbon exchange (§8.6.5) |
+| 10 Memory fades | Happiness→sadness; Kael crying | Motion eases to stop, eyes close→open on bridge | Laugh dies to held, tear in rain | Return to exact F960 pose F1131; pause before eyes open |
+| 11 Sound below | Kael surprise→concentration | Freeze, head lifts, gaze to stairway, ear-side turn | Held breath, then decision inhale | Hand pushes off stone, rise with anticipation dip |
+| 12 Descent | Kael concentration | Gaze at feet, head stab 50% | Shallow careful; tension .5 | Left hand wall slide (§8.6.6), tests each tread, pause mid-stair |
+| 13 Small creature | Fox fear; Kael surprise→concentration soft | Kael stops, lowers self, gaze down-R to fox; fox ears flat | Kael breath slows deliberately; fox tremble 1 | Hands open, visible, low; gap held |
+| 14 Gentle approach | Kael subtleSmile-soft/concentration; fox fear easing | Kneel, head level with fox, gaze face not paw | Slow calm (he breathes for both); line over fox CU | Palms up low, no reach; pause after line |
+| 15 Freeing paw | Kael concentration; fox pain | Braced lean, gaze paw/branch | Exertion breath, strain hold at peak lift | Both hands under branch (§8.6.2), fingers strain curl .85, slow accel |
+| 16 Pain/patience | Fox pain→fear; Kael sadness→concentration | Fox flinch away; Kael recoils then stills, head bowed | Kael breath slows to calm offering; tension release | Hands withdraw palms-up immediately; long patient pause |
+| 17 Failed spell | Kael concentration→disappointment; fox pain | Gesture precise, eyes shut .75, then head drops .46 | Held breath whole gesture; tremor .5 grows | Fingers form gesture, hold, tremble, uncurl; **nothing happens** — hold empty air 20 f |
+| 18 Chooses kindness | Kael concentration→subtleSmile; fox fear→trust | Gaze paw, head close; fox ear relaxes .55→.3 | Calm focus; fox tremble decays .45→.15 | Tear strip (both hands), wrap paw (§8.6.3), knot; cloak tear continuity |
+| 19 Little trust | Fox trust; Kael subtleSmile (first smile) | Fox sniffs, head rests on palm; Kael head tilts wonder | Breath releases; tension .15 | Palm still, thumb does not stroke; pause on contact |
+| 20 Light not his | Fox trust calm; Kael surprise | Kael lean back then still, gaze fox flank | Startle inhale, held | Hands ordinary at frame edges, hover then rest; no gesture toward light |
+| 21 Inscription | Fox alert; Kael confusion | Fox limps, sits, looks back; Kael crouches, gaze marker | Normal, puzzled shallow | Hand hovers near bandage, doesn't touch marker yet |
+| 22 The words | Kael confusion→concentration | Eyes track line L→R, then to fox; lips still (voice line, no mouth) | Breath deepens reading | Fingertips brush moss (§8.6.8), trace not scratch |
+| 23 Different strength | Kael determination | Spine uncurls lean .16→.03, chin lifts, shoulders level — not heroic | Deep steady; tension .3 purposeful | Hand rests near bandage; pause standing |
+| 24 Watcher | Watcher only | Silhouette still, faint eye reflection ≤.45 opacity | — | No gesture; dread = stillness |
+| 25 Fox leads | Fox alert/trust; Kael determination soft | Fox look-back; Kael kneel bandage check, nod, rise | Calm | Gentle bandage touch (§8.6.3 check), hand on knee rising |
+| 26 Passage | Kael determination wary; fox alert | Duck drips, gaze ahead/fox | Shallow wonder | Hand brushes wall (light contact, not slide), careful steps |
+| 27 Sealed door | Kael surprise/reverence; fox alert sit | Head up at door scale, gaze markings | Held at reveal | Hand half-raises, lowers **without touching** (F240 rhyme) |
+| 28 Voice in stone | Kael fear; fox alert ears up | Freeze mid-breath, eyes search stone, swallow | Held, silence after line | Total stillness; shoulders lower as breath returns |
+| 29 Kael's answer | Kael determination under fear | Gaze steady on door, stands straighter | Long breath before line, quiet delivery | Hands empty/open at sides — "nothing" is visual |
+| 30 Door responds | Kael surprise/fear; fox fear | Watch carving trace; fox steps back to leg | Startle, held | Protective hand hovers, not yet shield |
+| 31 First opening | Kael determination/fear; fox fear pressed | Face gap, crouch toward fox | Shallow fast | Arm shield barrier (§8.6.7), weight toward fox |
+| 32 Threshold | Pair silhouettes | Still at doorway, crystal reveal | Held | Shield arm carries over; no advance |
+| 33 The call | Kael fear; fox fear | Sharp head/shoulder snap to darkness, gaze locked | Held, silence | Arm stays near fox; neither advances — threshold locked |
+| 34 Chamber answers | Kael fear/awe profile | Motionless, gaze crystal | Held through pulse | Inch forward only (root), hands still |
+| 35 Shadow in light | Kael fear; shadow concealed | Shield eyes hand, squint (eyesShut .45), lean back | Shallow, held | One hand shields eyes, other arm close to fox (§8.6.7) |
+| 36 Forgotten name | Kael fear→determination honesty; fox pressed | Frozen listening, head shake once on answer, tear .6 | Held; final breath before line | No step forward; hold frightened expression to F4319, cut black F4320 |
+
+### 7.4 Gaze, blink, head cheat
+
+- **Gaze targets:** where `gazeW>0`, `gazeSolve` splits look direction
+  between head yaw/pitch (≤60% of angle, rate-limited 240°/s, saccade
+  ease `snap`) and pupil offset (remainder, clamped ±7/−4..5). Targets per
+  beat from chart (Elara, hands, fox, marker, door, crystal, darkness).
+  Pupil direction must agree with head yaw (CHARACTER-DESIGN §8.1.5);
+  beyond ±60° head yaw the face plate fades (Wave 2) — acting must not
+  demand readable eyes past that.
+- **Head cheat:** legacy Elara cheat (absolute head yaw clamped so face
+  never leaves film during turn) becomes authored `headY` data (§2.3) plus
+  a soft limit: head absolute yaw relative to camera direction is clamped
+  to ±75° during beats 1–6 only, by adjusting headY (not root). Wave 5
+  camera moves must re-verify; cheat is staging, not anatomy.
+- **Blink schedule:** seeded per actor (rng seeds 7101/7102/7103, fox
+  7104): interval 55–140 frames (mean ~89, preserving current rhythm
+  statistically), 3-frame dip to .06 as today, slow blink (8-frame,
+  dip to .2) for trust/relief moments (Kael B19, fox B19 eyeOpen .45),
+  suppression window ±6 frames around dialogue accents and contact frames
+  (hands meet, head-on-palm), rate ×1.4 grief crying, ×0.6 tension/fear
+  stare (B28/B33/B36 wide eyes must not blink on the voice lines).
+  Legacy forced blinks F17/84, F31/100, F56 preserved (§2.3).
+- **Eyelid shape** beyond `open` scaling is Wave 2 (A-10); acting values
+  here assume only `open/eyesShut/wide`.
+
+### 7.5 Mouth: subtitle envelopes (silent film)
+
+Mouth moves **only** for the 7 lines whose `SUBS.who` is `kael`/`elara`;
+the 4 unnamed lines (inscription, door voice ×2, guardian) move no mouth;
+Lucien never speaks. Displayed subtitles never carry names. No audio is
+generated, analysed or required — envelopes derive from text + timing:
+
+`mouthShape(f, who)` returns `{mouth, round, jaw}`:
+1. Find active `SUBS` line for `who`; outside line → all zero (resting
+   shape from `sad` only).
+2. Tokenise line text into syllable beats: vowel groups
+   (`aeiouy` runs) are nuclei; punctuation creates pauses
+   (`,` 3 f, `...` 8 f, `.`/`?` end decay 6 f); distribute nuclei across
+   line duration weighted by word length. This replaces the fixed 34%
+   pause dip — "Was I... ever enough" pauses where the ellipsis is.
+3. Envelope per nucleus: attack 1 f, decay 3 f, amplitude .35–.95 scaled
+   by emotion (Kael pleading .9, Elara composed .55, Kael answer B29 .5
+   quiet, final line .45) and by nucleus vowel (open `a/o` 1.0, `e/i` .6).
+4. `round` peaks .6–.9 on `o/u/w` nuclei ("you", "more", "who" — who is
+   unnamed, no mouth), `jaw` leads `mouth` by 1 frame at .7× amplitude.
+5. Lips-have-mass smoothing: `v[f] = .68·raw[f] + .32·raw[f−1]` (the dead
+   `mouthAt` filter, revived as a filter, not data).
+6. Laugh (B09) overrides via existing `laugh` envelope; `mouth0` track
+   accents (gasp B20 .3, B33 .2) remain max-combined as in `faceOf`.
+
+`mouthFor(f, who)` keeps its signature returning `mouth` only, for any
+external caller; `faceOf2` uses `mouthShape`.
+
+
+---
+
+## 8. Contact system (A-08)
+
+### 8.1 Anchors and contact definition
+
+Add invisible `THREE.Object3D` anchors (no draw calls) parented to rigs:
+
+- Per human: `palmR/palmL` (palm centre, +Z = palm normal, at hand group
+  origin offset (0,−.05,.01)), `fingerR/L` (fingertip centroid),
+  `wristR/L` (= `arm.wr`), `elbowPoleR/L` (authored pole offset, §8.2),
+  `heelR/L, toeR/L` (foot), `headTop`, `chestC`.
+- Fox: `nose`, `headTop`, `pawFR` (bandage centre, on `legFR.knee`),
+  `flankL/R` (body side, for leg-press).
+- Props: `branchGripR/L` (points along `trapBranch` local +X at 35%/55%
+  of main branch length, underside offset −radius), `ribbonKnot`,
+  `stripEnd` (cloak strip during B18), `markerFace` (inscription plane),
+  `wallSlide` (stair parapet surface, §8.6.6), `doorGap` (shield reference).
+
+A contact is data, evaluated per frame:
+
+```js
+{ id, hand: "kael.R", target: anchorRef | worldPointTrack,
+  offset: [x,y,z] in target space, normal: palm orientation mode,
+  window: [approachStart, contactStart, contactEnd, releaseEnd],
+  grip: {curl, spread, thumb}, weightCurve: "smooth",
+  tolerance: 0.02, reachAssist: 0.5 }
+```
+
+Weight `w(f)`: 0 before approach, `ss` ramp approach→contact, 1 during
+hold, `ss` down release. Hand target = lerp(track-driven wrist target,
+contact target, w). Contact start/end frames below are **authoring
+targets** aligned to SHOT-LIST; implementer may shift ±12 f for feel but
+must keep tolerances and update this table in the same commit.
+
+### 8.2 World-space IK solver
+
+`solveArmWorld(rig, side, targetWorld, poleWorld, wristQuat, w)`:
+
+1. Shoulder world position from `arm.sh` matrixWorld (after `applyBody`,
+   call `rig.root.updateMatrixWorld(true)` once per actor — cost §10).
+2. Two-bone analytic solve (lengths from rig constants, not literals):
+   elbow via law of cosines as `poseLimb`, but in 3D: elbow position =
+   shoulder + upperDir·l1 where upperDir is target direction rotated toward
+   pole by angle A. Convert to shoulder/elbow rotations via quaternion
+   look-at with joint-limit clamps: shoulder pitch −170..60°, yaw ±80°,
+   abduction −10..120°; elbow bend 0..145° (no hyperextension, no flip:
+   pole side is fixed per contact, continuity asserted §11.3).
+3. Reach clamp: target distance clamped to `(l1+l2)*.995`; if clamped by
+   >2 cm and `reachAssist>0`, add torso lean/twist toward target (≤.12 rad)
+   and re-solve once; if still clamped, hand falls short along target
+   direction (never stretch, never pop) and QA metric reports the gap.
+4. Wrist orientation: slerp between track wrist rotation and contact palm
+   orientation (palm normal vs target normal, fingers direction authored
+   per contact) by `w`.
+5. Blend with sagittal authoring: final joint rotations slerp between
+   `poseLimb` result and IK result by `w`, so approach paths remain
+   track-authored and only the contact is constrained.
+
+`solveLegWorld` is the same solver for hip/knee/ankle with pole = forward,
+used by gait foot planting (§6.2) and kneel ground clamp.
+
+**Penetration avoidance:** palm capsule (centre `palm` anchor, radius
+.035, half-length .05) vs target surface plane/sphere: target point is
+offset along surface normal by capsule radius + .002 before solving, so
+solved palm touches, never sinks. Finger curl is capped by grip aperture:
+`curl ≤ curlForAperture(objectRadius)` (§8.3) so fingers wrap the branch/
+paw/hand instead of passing through. Partner-hand contacts offset both
+palms by half palm thickness (.018) along shared normal. Fox head vs palm:
+head sphere r .105 offset so cheek rests on palm plane. Body-body
+(fox vs Kael leg): capsule-capsule distance ≥ sum radii − .01 (fur
+compression allowed .01, more reads as clipping).
+
+### 8.3 Hands and grips (`poseHand2`)
+
+Extends `poseHand(hand, curl, spread)` with optional grip object:
+per-finger curl multipliers (index .85, middle 1, ring 1.05, pinky 1.15
+for power grip; reverse for precision), thumb opposition angle, finger
+abduction per contact. Grip presets:
+
+| Grip | curl | spread | Thumb | Use |
+|---|---|---|---|---|
+| `open` | .08 | .85 | opposed flat | Palms-up offering/waiting B14/B16, spell B17 |
+| `relaxed` | .45 | .3 | neutral | Rest, walking |
+| `holdHand` | .55 | .25 | wraps partner thumb side | B05/B06, B09 stroll |
+| `power` | .85 | .15 | locked over fingers | Branch lift B15, cloak tear B18 |
+| `precision` | .5 | .4 | pinch opposed | Ribbon, bandage knot, moss brush |
+| `flatPress` | .12 | .9 | flat | Wall slide, ground plant, shield |
+| `cradle` | .3 | .55 | still, extended | Fox head on palm B19 (thumb must not stroke) |
+
+### 8.4 Prop coupling rules
+
+- **Hand-driven props** (branch while lifted, ribbon while held, strip
+  while wrapping): prop transform derived from hand anchor(s) each frame;
+  no independent track during contact window. Outside window, prop track
+  resumes from the released transform (authored to match — linter checks
+  continuity at window edges).
+- **Partner-driven** (Elara hand → Lucien palm; fox head → Kael palm):
+  follower target = leader anchor world transform + offset; leader is
+  track-authored. Never solve both toward each other (oscillation).
+- **Surface-driven** (wall, ground, marker): target constrained to surface
+  plane; tangential motion track-authored, normal distance fixed.
+
+### 8.5 Weight and effort cues (all contacts)
+
+Contact effort feeds back into body: shoulder drop += load, torso lean
+toward load, breath pattern switch, tremor gain, finger curl strain
+(curl + .1 with tremor), secondary cloth lag increase. Branch is the
+heavy case (§8.6.2); ribbon/fox-head are near-zero load — effort cues
+there would lie.
+
+### 8.6 Per-contact specs
+
+#### 8.6.1 Hands meet — Elara takes Lucien's hand (B05, held B06; rhyme B09)
+
+Window: Lucien offer authored F481–540 (palm up, `open` grip, palm glow
+violet — his alone); Elara approach F522–565 (hesitation: hand rises,
+stops 12 cm short F540–552, tremor .4 fingers-first, then closes);
+contact F565–600, held through walk-away to F720. Target: Elara `palmR`
+→ Lucien `palmR` + normal offset .036, fingers aligned, grip
+`open→holdHand` over F565–585 (fingers settle after palm contact, not
+before). During B06 walk: shared contact point travels with couple root
+midpoint; both joined arms IK-solved, arm swing masked; gait phase-locked
+(Elara phase = Lucien phase: matched stride, SHOT-LIST B06; step lengths
+differ .62/.68 so roots must travel at speeds in that ratio or phase-lock
+breaks — retime roots, §6.7). Kael hands:
+explicitly no contact, gap readable (F240 lock is the before-picture).
+Tolerance: palm distance ≤ .02 m F565–720; finger interpenetration none.
+Memory rhyme B09-S2: same contact, grip relaxed, joined hands swing
+together ±.06 m, phase-locked stroll.
+
+#### 8.6.2 Branch lift (B15)
+
+Window: grip F1681–1725 (hands slide under branch, `power` grip at
+`branchGripR/L`, fingers curl around underside, aperture = branch radius
+.055); lift F1725–1775; hold/set-aside F1775–1810; release by F1820.
+Branch is hand-driven during lift: `trapBranch.rotation.z` derived from
+mean hand height (angle = asin(clamp((handY−pivotY)/gripDist))) with
+2-frame lag + strain tremor; current independent track
+(`rotation.z` 0→.58→.16, `rotation.y` →.85) becomes the *target* the
+hands must achieve, not a separate animation. Weight cues: lift speed
+`inQuart` (slow break-free, water resistance), torso lean .34→.12 as he
+straightens into lift, shoulder drop −.02 (raised, tense), breath
+exertion, knees brace (kneel .5→.3), ripples/droplets Wave 4 keyed to
+branch angle velocity. Paw clearance: fox `pawFR` must clear branch
+underside by ≥.03 m at F1775 (metric §11.3); fox flinch is B16, not here.
+Set-down: branch rests at rotation.z .16/y .85 for rest of film —
+continuity locked, hands release only after branch weight is on ground
+(hand load → 0 before grip opens).
+
+#### 8.6.3 Bandage wrap (B18; check B25)
+
+Window: tear strip F2041–2085 (both hands `power` grip on cloak inner
+edge, pull apart, strip prop appears in right hand — cloak missing-strip
+continuity from CHARACTER-DESIGN §2.3); wrap F2085–2145; knot F2145–2160.
+Left hand stabilises fox leg: target `pawFR` offset, grip `precision`
+gentle (curl capped .4 — holding, not squeezing; fox tremble decays in
+response). Right hand path: circular wrap around legFR axis, radius
+.055, 4 revolutions over F2085–2145 (one per ~15 f), strip prop follows
+right palm, each completed revolution reveals one bandage wrap mesh
+(fixes A-18 pop: wraps appear 1→4 + knot, colours cloak browns per
+CHARACTER-DESIGN §5.2 — Wave 2 owns mesh/material, Wave 3 owns timing).
+Fox leg is follower: paw target held steady by left hand, fox body
+settles (lie .8, ear .55→.3). Knot: both hands precision, pull ends
+apart 6 cm, settle. B25 check: one hand touches bandage lightly
+(contact weight .6, 20 f), no re-wrap. Tolerance: wrapping hand distance
+to leg axis .05–.07 m throughout; strip never intersects paw.
+
+#### 8.6.4 Fox head on palm (B19)
+
+Window: Kael palm offered stationary F2161–2210 (`cradle` grip, palm up,
+wrist −.55); fox sniff F2161–2225 (nose target approaches fingers, gap
+closes centre-frame — hands motif rhyme); head rest F2226–2280, held into
+B20. Fox is follower: fox head anchor target = Kael `palmR` + offset
+(cheek on palm, head pitch .42–.48), fox neck/body blend lie .65→.85,
+weight settle `ease:settle` 12 f, eyeOpen →.45 slow blink, ear →.15,
+tremble →0. Kael hand does not grab/stroke; thumb still. Tolerance:
+head-palm distance ≤.015 m F2240–2280; palm movement during hold ≤.01 m
+(he holds still for her — measurable acting).
+
+#### 8.6.5 Ribbon exchange (B09-S3, per ruling C-1)
+
+Window F1041–1080 insert, worn to F1130. Ribbon parent-by-frame:
+Kael `fingerR` (offered, precision grip) F1041–1060 → shared contact
+both hands F1060–1072 (Elara fingers close over ribbon, Kael releases
+only after her grip weight = 1) → Elara `fingerR` F1072–1095 → Elara
+hair anchor (above ear) F1095–1130. Transform continuity at each switch:
+world position delta ≤.005 m (metric). Ribbon tails secondary (§9).
+Current world-space ribbon track (1041–1130) is deleted; its path becomes
+the hand-target path authoring reference.
+
+#### 8.6.6 Wall slide (B12 descent; brush B26)
+
+Stair parapet surface: stepped boxes at z=−1.55 (buildUnder), Kael root
+z −.72 during descent — left hand target constrained to parapet top
+surface line `y = parapetTop(x)`, `z = −1.40` (palm flat `flatPress`,
+fingers spread, normal +Z toward Kael). Hand slides with root travel
+F1371–1440, stick-slip: tangential speed modulated by seeded friction
+pulses (hand lags root by up to .04 m, catches up — wet stone grip),
+pressure cue: shoulder drop, elbow bend absorbs. Release at stair foot
+F1440 (hand leaves wall, crouch-ready). If Wave 4/5 moves the parapet,
+anchor moves with set — contact references anchor, not literals.
+B26 passage brush: same system, weight .4, intermittent (contact windows
+per pillar pass), no slide constraint (brush = brief touch).
+
+#### 8.6.7 Door shield (B31, B35; fox leg-press B30–B36)
+
+Shield arm (Kael left, per track `armLY 38` F3665): forearm barrier plane
+between fox and door gap — hand target authored in world space relative
+to fox position (fox + up .45, toward door .25), `flatPress` open hand,
+palm facing door. Arm must not touch door (gap ≥.15 m to door plane —
+he shields, he does not push the door). Fox pressed to Kael leg: fox
+`flank` capsule vs Kael leg capsule distance per §8.2, fox follower
+target beside leg F3550–4320 with retreat/press weight curve (steps back
+B30, pressed B31+, chamber B33–B36). B35 variant: right hand shields
+eyes (target = head front offset .18, palm toward crystal), left arm
+stays at fox. Tolerance: shield hand-to-fox-top clearance .1–.3 m
+(barrier reads, doesn't cover fox from camera — verify in stills).
+
+#### 8.6.8 Inscription brush (B22), sleeve touch (B09), cloak tear (B18)
+
+Brush: fingertips target `markerFace` plane, tangential sweep L→R
+F2521–2585, `precision` grip, normal offset .01, moss particles Wave 4
+keyed to fingertip speed. Sleeve touch B09-S1: Elara hand → Kael forearm
+capsule, weight .7, 30 f, grip relaxed — tenderness, no grab. Cloak tear
+§8.6.3.
+
+#### 8.6.9 Ground plant / rise (B08, B11, B25)
+
+Hand plant B08: right palm target ground point beside knee F915–960,
+`flatPress`, weight transfer: pelvisY solver unloads knees as hand load
+rises (root drop slows). Rise B11/B25: hand on ground→knee, anticipation
+dip, push: pelvis rises with hand load curve, hand releases last.
+Tolerance: palm-ground distance ≤.01 m during plant; no hand slide
+(planted like a foot, §6.2 rule).
+
+#### 8.6.10 Deliberate non-contacts (assert gaps)
+
+F240 hands-not-touching (all palm pairs ≥.25 m), B17 spell (fingertips to
+paw ≥.18 m — empty air readable), B27 door no-touch (hand-door ≥.12 m),
+B01 reach (Kael hand to Elara ≥.35 m at closest — he cannot reach her,
+that is the shot). QA metrics assert minimum gaps (§11.3); acting must
+not drift into accidental contact when tracks are retuned.
+
+---
+
+## 9. Secondary motion rules
+
+### 9.1 Drive model
+
+Secondary channels are driven by **body motion history**: for lag `L`
+frames, sample root/torso velocity at `f−L` (track evaluation is pure, so
+history sampling is deterministic and seek-safe). `secondaryDrive(f, rig)`
+returns `{trail, lift, sway}` per rig from root velocity (m/s), torso
+angular velocity, and gait phase; existing `waveCloth/waveSkirt/swayLocks`
+keep their vertex math but receive driven `amp/trail/lift` instead of
+hand-authored sine amplitudes:
+
+```
+trail = clamp(-velAlongFacing * kTrail, -.12, .12)   // cloth lags travel
+lift  = clamp(speed * kLift + gaitBobVel * kBob, 0, .08)
+amp   = baseAmp * (1 + speed * kAmp) * wetFactor
+```
+
+Plus wind term (rain beats): seeded slow gust `sin` sum, amplitude by
+stage rain amount (`envRain`), direction consistent with rain slant.
+Settle: when speed drops to ~0 after motion, trail/lift decay as damped
+oscillation in closed form from stop frame (precomputed stop events per
+actor): `A·exp(−(f−fStop)/τ)·cos(2π(f−fStop)/T)`, τ/T per material below.
+No accumulated simulation anywhere.
+
+### 9.2 Per-element parameters
+
+| Element | Lag | Base amp | Settle τ/T | Rules |
+|---|---|---|---|---|
+| Kael cloak (wet, heavy) | 5 f | .05 | τ18 f / T16 f | Trails turns/walk, pools on knees B08 (lift→0, amp→.02), never covers face/hands in contacts |
+| Elara hair fall + locks | 4 f | .038 | τ14/T13 | Trail from turn/walk (replaces `hairTrail` track), locks sway ±.055 rad max, no strand over eyes (CHARACTER-DESIGN §3.2) |
+| Elara skirt/overskirt/panels | 4 f | .014/.045/.032 | τ12/T12 | Hem swing opposite turn direction, train lags departure B06, steps visible under hem (§6) |
+| Lucien hair/coat/tails | 3 f | .03/.01/.038 | τ10/T11 | Smallest amplitudes (stillness); aura adds tail lift only, never hair |
+| Kael hair (rigid clumps) | 2 f | rotZ .018 | — | Whole-hair sway only; wet hair does not bounce |
+| Fox tail (5 segs) | 2 f/seg | wave .07 rad | τ8/T10 | Curl state from track, wave phase travels root→tip, gait counter-sway §6.6 |
+| Fox ears | 1 f | flick .04 rad | overshoot ease | Ear state from emotion; flick on sounds B11(fox absent)/B28/B33, seeded |
+| Ribbon tails | 3 f | .03 | τ8/T9 | Follow hand/hair anchor motion |
+| Bandage ends | 2 f | .015 | τ6/T8 | Small flap while fox walks; knot fixed to leg |
+| Fingers | 2–3 f | curl lag | — | Curl lags wrist (§4.3 follow-through) |
+
+### 9.3 Hard rules
+
+Secondary motion never: moves a contact hand/foot, covers eyes/face plate,
+changes silhouette identity (hair hem lengths, skirt bell, coat column),
+emits light, or continues at full amplitude when body is still (except
+wind term ≤30% base amp). Memory beats: wind term 0, amplitudes ×.8
+(dry, warm, gentle — same garments, CHARACTER-DESIGN §8.1.7).
+
+
+---
+
+## 10. Determinism and performance budget
+
+### 10.1 Determinism constraints
+
+1. Pose, gait, contacts, secondary, face = pure functions of integer `f`
+   (+ fixed seeds). No `Math.random`, no wall clock, no accumulated state,
+   no frame-to-frame integration. History sampling (`f−lag`) and load-time
+   precomputation (arc length, footfalls, breath phase, blink schedule,
+   stop events) are the only "memory", and both are deterministic.
+2. Precomputation happens once at load from track data; identical input
+   tracks → identical tables on every machine (IEEE double math, fixed
+   iteration order; no `Date`, no locale, no GPU readback).
+3. Seeking is exact: `show(4320) → show(1) → show(565)` must produce
+   pixel-identical F565 to direct `show(565)` (existing QA hash check,
+   QA-AND-CI §5 — extend frames to F121 seam and F565 contact).
+4. Cut frames reset: arc length, gait phase, secondary settle, contact
+   weights — nothing leaks across a cut except authored continuity
+   (bandage, cloak tear, fox limp).
+5. `SOFT`/preview resolution must not change animation values (only
+   sampling density, QA-AND-CI §4). Animation code must not read
+   `SOFT`, DPR, canvas size or renderer info.
+
+### 10.2 Performance budget (animation only; rendering is Waves 4/6)
+
+| Item | Budget | How |
+|---|---|---|
+| Track evaluation | ≤ .05 ms/actor/frame | Binary search, reused pose object, ~55 channels |
+| Locomotion + emotion | ≤ .05 ms/actor | Precomputed phase/footfall tables, array reads |
+| Contact IK | ≤ .1 ms/contact, ≤4 concurrent | Analytic solve, one `updateMatrixWorld` per actor |
+| Secondary drive | ≤ .02 ms/actor | History samples = track evals at f−lag (root channels only) |
+| **Total animation JS** | **≤ 0.5 ms/frame** all actors (mid GPU machine; CI SwiftShader reports regression delta only) | QA seek timing (QA-AND-CI §7) |
+| Allocations | 0 per frame in animation path | Reused pose/vector/quaternion temporaries (module-level) |
+| Precompute memory | ≤ 2 MB | 4320 f × 5 actors × (arc+phase+breath) Float32 + footfalls |
+| Load-time precompute | ≤ 50 ms | 21,600 root samples + planners |
+| New draw calls | 0 | Anchors invisible; no new meshes (bandage wraps already exist) |
+
+Existing per-frame costs Wave 3 must not worsen: face repaint 512² ×
+visible humans (A-04), cloth vertex waves + `computeVertexNormals`,
+rain matrices. If Wave 2/6 land face caching, `faceOf2` must supply
+quantised parameters so cache keys are stable (round face scalars to
+1/200 before draw).
+
+---
+
+## 11. Verification
+
+Verification runs in GitHub Actions CI (standing law: no local builds/
+renders as judge). Rendered frames are CI artifacts only, never committed.
+Human-eye review of contact sheets outranks green metrics.
+
+### 11.1 Track/data lint (static, seconds)
+
+- Keys sorted, no duplicate frames; segment ≤2 f has explicit mode;
+  channel names known, values in legal range, no non-numeric values,
+  metadata stripped from pose.
+- At each `cut`: reset list covers driver channels; pose continuity
+  across cut is *not* required (teleport) but within-set cuts
+  (memory 1001/1041) must match SHOT-LIST compositions by stills.
+- Emotion states legal per character (no `anger` in Ep01, Lucien mouth
+  channels zero, Kael `aura/palm/gem` zero all frames — magic lock).
+- State transitions legal (§5.2); contact windows ordered
+  approach ≤ contact ≤ release; gait intervals have firstFoot + style.
+- Grep gates: no `kaelState|poseKael\(|cameraAt3D|ELARA_MOUTH` etc.
+  remain; no `Math.random` in animation path; `f <= 120` dispatch gone.
+
+### 11.2 Contact-sheet frames (CI artifact, human-eye gate)
+
+Existing QA contact frames (F1, 320, 565, 940, 1020, 1500, 2120, 2600,
+2820, 3060, 3300, 3780, 4035, 4319) **plus** Wave 3 strips (each strip =
+one tiled row, frames labelled):
+
+| Strip | Frames | Proves |
+|---|---|---|
+| Seam | F112, 116, 120, 121, 124, 128 | No pop at system seam; F120 hand lock |
+| Hands-not-touching → meet | F240, 522, 552, 565, 585, 600 | Gap, hesitation, contact, finger settle |
+| Departure gait | F600, 612, 624, 636, 648, 660, 690, 720 | Joined hands, matched stride, heel-toe, no skate (compare foot vs slab joints) |
+| Break | F860, 900, 930, 960 | Knees contact, hand plant, cloak pool |
+| Memory | F1001, 1020, 1041, 1060, 1072, 1095, 1130, 1131 | Stroll, ribbon exchange, worn ribbon, F960=F1131 return |
+| Descent | F1371, 1390, 1412, 1430, 1440 | Step-to gait, wall hand slide, tread planting |
+| Rescue | F1625, 1725, 1750, 1775, 1800, 1850, 1920 | Palms, branch grip/lift/clearance, flinch, withdraw |
+| Spell/bandage/trust | F1975, 2040, 2085, 2120, 2145, 2160, 2215, 2240, 2280 | Empty-air gap, wrap progression 1→4, head-on-palm |
+| Fox lead/passage | F2465, 2520, 2881, 2945, 3000, 3060, 3120 | Limp cycle, look-back, bandage intact |
+| Door/shield | F3185, 3295, 3450, 3550, 3665, 3720 | No-touch, answer, fox retreat, shield arm |
+| Chamber | F3885, 3960, 4145, 4200, 4265, 4319 | Snap turn, eye shield, final hold |
+| Walk cycle detail | 8 frames across one cycle each: couple B06, Kael B26, fox B26 | Heel strike/flat/toe-off/swing, pelvis bob phase, arm counter-swing, head stab |
+
+### 11.3 Automatable metrics (`window.__bwmAnimDebug`)
+
+Add read-only hook (QA only, no player UI): `__bwmAnimDebug(f)` evaluates
+animation for frame `f` without rendering and returns JSON-able data:
+per actor root pos/yaw, pelvisY, gait phase/state weights, foot world
+positions + planted flags, palm/finger world positions, contact list with
+target distance + weight, face scalars, mouth value. QA (`qa/qa.mjs`)
+asserts:
+
+| Metric | Threshold | Frames |
+|---|---|---|
+| Seam continuity: max channel delta at F121 vs median F110–132 | ≤ 2× median, and hand world move ≤ .03 m | F120→121 |
+| **Foot-slide:** stance foot world speed | ≤ .02 m/s (≤ .001 m/frame) | All walk/stairs intervals, sampled every frame |
+| Foot ground error: planted foot sole vs `groundY` | −.005..+.01 m (no sink/float) | Walk, kneel, knees, plant |
+| **Hand-target distance** at contact hold | ≤ tolerance per §8.6 (default .02 m) | Contact windows |
+| Non-contact gaps | ≥ §8.6.10 minima | F240, B17, B27, B01 |
+| Palm pair distance hands-meet | ≤ .02 m | F565–720, B09 stroll |
+| Branch paw clearance | ≥ .03 m | F1775 |
+| Ribbon switch continuity | ≤ .005 m world delta | F1060/1072/1095 |
+| Joint limits / elbow flip | Within §8.2 limits; elbow pole side constant per contact | All frames sampled |
+| Reach saturation | Clamped-reach frames reported; 0 during contact holds | Contact windows |
+| Root speed variance in walk | CV ≤ .35 excluding start/stop 12 f | Walk intervals |
+| Mouth discipline | Mouth > .05 only inside speaker's `SUBS` line; Lucien always 0 | All frames |
+| Blink discipline | No blink dip within ±6 f of contact/dialogue accents | Schedule check |
+| Bandage state | Wraps visible count = 0 before F2085, monotonic 1→4 to F2160, 4 after; leg = FR | Sampled |
+| Magic lock | Kael aura/palm/gem = 0; palmGlow opacity 0 | All frames |
+| Determinism | Seek-away-and-back hash identical (extend QA frames F121, F565, F2280) | QA browser |
+| Animation eval time | Median seek+eval reported; >2× regression investigated | QA browser |
+
+Metrics that fail must print frame, actor, value, threshold — a red gate
+with no diagnosis is a bug in the gate.
+
+### 11.4 Implementation order (for the Wave 3 implementer)
+
+1. `makeTrack2` + `EASE` + linter; re-author existing tracks mechanically
+   (modes: cuts marked, `_lin` converted); stills unchanged except spline
+   smoothing — review strip by strip.
+2. Beat-1 transcription + legacy deletion + seam proof (§2.3).
+3. Pose v2 channels + emotion/breath/tension layer + acting-chart keys.
+4. Locomotion: arc length, footstep planner, gait pose, variants;
+   retime walk roots to §6.7; fox gait.
+5. Anchors + IK solver + contacts in order: hands-meet, branch, bandage,
+   fox-palm, ribbon, wall, shield, minor contacts; prop coupling.
+6. Secondary drive; gaze/blink/mouth (`faceOf2`).
+7. `__bwmAnimDebug` + QA metrics + contact strips; tune by stills.
+
+Each step lands with its verification green; do not batch all seven into
+one unreviewable change. Wave 2 rig anchors/proportions should land before
+step 5 if possible; if not, anchors attach to current rig groups and move
+with Wave 2 (contact targets reference anchors, never literals).
+
+---
+
+## 12. Risks and dependencies
+
+| # | Risk | Impact | Mitigation in this spec |
+|---|---|---|---|
+| R-1 | Wave 2 changes rig proportions/anchors after contacts tuned | Every contact breaks silently (A-08 consequence) | Contacts reference anchors + tolerances + automated distance metrics; re-run §11.3 after any rig change |
+| R-2 | Spline overshoot on sparse existing keys (91 Kael keys over 4320 f) | Poses drift from approved stills; ringing on face channels | Channel-class clamps (§4.4), tension per segment, strip review step 1 before acting changes |
+| R-3 | Root retiming for gait (§6.7) fights camera track (Wave 5) | Couple/Kael leave frame or arrive early | Retiming budget ±10% speed; camera keys are spline too — flag beats needing Wave 5 pass (B06, B12, B26) |
+| R-4 | IK pole flips / elbow pops on reach extremes (branch, shield) | Visible joint snap | Fixed pole per contact, joint limits, continuity metric, reach-assist before clamp |
+| R-5 | Sticky-field conversion misses a leak | Pose from previous set bleeds into next (e.g. laugh in chamber) | Cut reset lists + linter + per-beat pose snapshot diff in QA |
+| R-6 | Face repaint cost (A-04) masks animation perf; quantisation changes look | Perf budget misjudged; banding in expression | Budget separates animation JS; quantise 1/200 (below visible threshold), stills check |
+| R-7 | Fox head-on-palm: fox rig has no neck IK, head is rigid group | Head intersects palm or floats | Follower target + body lie blend + offset sphere (§8.6.4); tolerance .015 m; Wave 2 jaw/neck help if available |
+| R-8 | Stair geometry vs descent root keys disagree | Feet float/sink on treads | Ground function from set code (§6.4), planner snaps to treads, root y re-authored |
+| R-9 | Subtitle timing ruling (C-4) changes line ends | Mouth envelopes shift | Mouth derives from `SUBS` only; one-line data change propagates |
+| R-10 | Acting-chart values treated as exact instead of targets | Mechanical, over-keyed acting | Chart gives ranges/patterns; stills + human eye are final gate; pauses and holds matter more than decimals |
+
+**Dependencies:** Wave 2 (anchors, `jaw/smileAsym`, bandage wrap meshes,
+cloak tear, fox jaw), Wave 4 (ripples/dust keyed to contact events, wall/
+parapet final geometry), Wave 5 (camera spline/lens, head-cheat
+re-verification), Wave 6 (subtitle source of truth, QA hook wiring,
+face-cache). None block starting step 1–2 (§11.4).
+
+---
+
+## Appendix A. Existing track key inventory (re-authoring checklist)
+
+`kaelTrack` 91 keys F121–4320; `elaraTrack` 24 keys F121–4320 (visible
+≤720 + memory); `lucienTrack` 10 keys F121–4320 (visible ≤720);
+`foxTrack` 37 keys F1371–4320; `camTrack` 79 keys F121–4320. Cuts to mark:
+960→961, 1000→1001, 1040→1041, 1130→1131, 1370→1371, 2760→2761,
+2880→2881, 3120→3121, 3720→3721 (all actors + camera as applicable).
+`_lin` segments to convert: Kael 1040/1412/2520/2945/3120, Elara 720/1040,
+Lucien 720, fox 2465/2520/2945/3120. Beat-1 keys to add: §2.3.
+Prop tracks to move into contacts: `ribbon` (4428), `trapBranch` (4439);
+prop tracks staying in `updateEpisode`: inscription glow, door, crystal,
+watcher, chamber shadow.
+
+## Appendix B. Glossary
+
+- **Beat** — 120-frame story unit (36 total). **Shot** — SHOT-LIST camera
+  unit inside a beat. **Contact** — §8 constraint with window/tolerance.
+  **Duty factor** — fraction of gait cycle a foot is in stance.
+  **Footfall** — planned world placement of one step. **Hold** — authored
+  pause (segment mode). **Mono channel** — interpolation may not reverse
+  direction inside a segment. **Phase-lock** — two actors share gait phase.
+  **Reach assist** — torso help for out-of-reach contact targets.
+  **Sticky field** — partial-pose inheritance in `makeTrack` (being tamed,
+  §4.5). **Step / stride** — one footfall distance / two steps (full cycle).
