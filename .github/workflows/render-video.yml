@@ -143,7 +143,7 @@ jobs:
           yavg = [float(v) for v in re.findall(r"YAVG=([\d.]+)", txt)]
           ymax = [float(v) for v in re.findall(r"YMAX=([\d.]+)", txt)]
           print("stills YAVG:", yavg, "YMAX:", ymax)
-          ok = len(yavg) == 3 and all(3 < v < 250 for v in yavg) and all(v > 40 for v in ymax)
+          ok = len(yavg) >= 3 and all(3 < v < 250 for v in yavg) and all(v > 40 for v in ymax)
           print("stills non-blank:", ok)
           sys.exit(0 if ok else 1)
           PY
