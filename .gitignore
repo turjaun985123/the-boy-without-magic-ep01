@@ -5,3 +5,4 @@ output/
 *.png
 *.jpg
 .DS_Store
+qa-output/
