@@ -2,6 +2,11 @@ name: Render Episode 01 video
 
 on:
   workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Assemble only: reuse chunk artifacts from this run id (blank = full render)"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -9,10 +14,9 @@ on:
       - "subtitles.srt"
       - "render/**"
       - "package.json"
-      - ".github/workflows/render-video.yml"
 
 concurrency:
-  group: render-video
+  group: render-video-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -21,6 +25,7 @@ jobs:
   # the player's own frame-paced beat render. The assemble job re-times
   # every beat to exact 24 fps and concatenates the full 180 s film.
   chunk:
+    if: inputs.source_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -51,6 +56,7 @@ jobs:
 
   assemble:
     needs: chunk
+    if: always() && (needs.chunk.result == 'success' || inputs.source_run_id != '')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -65,6 +71,8 @@ jobs:
           pattern: chunk-*
           path: output/chunks
           merge-multiple: true
+          run-id: ${{ inputs.source_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Re-time beats to 24 fps and concatenate full film
         run: |
           ls output/chunks/ | sort
@@ -77,8 +85,16 @@ jobs:
           mkdir -p output/segments
           : > output/concat.txt
           for i in $(seq -w 1 36); do
+            # MediaRecorder drops some frames under encoder load. The WebM
+            # timestamps are wall-clock render times, so scale them onto
+            # the beat's exact 5 s: present frames keep their true film
+            # time, fps=24 fills the gaps, tpad/trim locks 120 frames.
+            # MediaRecorder WebM has no duration metadata; use last packet pts
+            D=$(ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 "output/chunks/beat-$i.webm" | tail -1 | tr -d ',')
+            case "$D" in ''|*[!0-9.]*) echo "beat-$i: no packet pts ($D)"; exit 1;; esac
+            echo "beat-$i webm duration ${D}s"
             ffmpeg -y -v error -i "output/chunks/beat-$i.webm" \
-              -vf "setpts=N/(24*TB),fps=24,tpad=stop_mode=clone:stop_duration=5,format=yuv420p" \
+              -vf "setpts=(PTS-STARTPTS)*5/$D,fps=24,tpad=stop_mode=clone:stop_duration=2,trim=end_frame=120,setpts=N/(24*TB),format=yuv420p" \
               -frames:v 120 -c:v libx264 -preset medium -crf 19 -r 24 \
               "output/segments/beat-$i.mp4"
             echo "file 'segments/beat-$i.mp4'" >> output/concat.txt
@@ -130,7 +146,7 @@ jobs:
           yavg = [float(v) for v in re.findall(r"YAVG=([\d.]+)", txt)]
           ymax = [float(v) for v in re.findall(r"YMAX=([\d.]+)", txt)]
           print("stills YAVG:", yavg, "YMAX:", ymax)
-          ok = len(yavg) >= 3 and all(3 < v < 250 for v in yavg) and all(v > 40 for v in ymax)  # signalstats emits duplicate metadata lines
+          ok = len(yavg) >= 3 and all(3 < v < 250 for v in yavg) and all(v > 40 for v in ymax)
           print("stills non-blank:", ok)
           sys.exit(0 if ok else 1)
           PY
