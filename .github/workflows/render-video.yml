@@ -16,49 +16,74 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  render:
+  # Software WebGL renders far slower than real time, so the 36 beats are
+  # rendered in parallel: 12 chunk jobs x 3 beats (360 frames) each, using
+  # the player's own frame-paced beat render. The assemble job re-times
+  # every beat to exact 24 fps and concatenates the full 180 s film.
+  chunk:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Render beats ${{ matrix.chunk }} (3 beats)
+        run: |
+          mkdir -p output
+          START=$(( ${{ matrix.chunk }} * 3 ))
+          node render/render-beats.mjs "$START,$((START+1)),$((START+2))" output
+          ls -lh output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: output/beat-*.webm
+          if-no-files-found: error
+          retention-days: 3
 
+  assemble:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
       - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -1
-
-      - name: Install Playwright Chromium
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: output/chunks
+          merge-multiple: true
+      - name: Re-time beats to 24 fps and concatenate full film
         run: |
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
-
-      - name: Render full film WebM in headless Chromium
-        run: |
-          mkdir -p output
-          node render/render.mjs output/film.webm
-          ls -lh output/
-
-      - name: Encode H.264 MP4 at exact constant 24 fps
-        run: |
-          ffprobe -v error -select_streams v:0 \
-            -show_entries stream=width,height,avg_frame_rate,nb_frames,duration \
-            -of default=noprint_wrappers=1 output/film.webm || true
-          # The capture is frame-paced; on software WebGL its wall-clock can
-          # run long. Re-time by frame index so all 4320 frames land on the
-          # exact 180 s / 24 fps timeline, and add a silent AAC track so the
-          # MP4 drops cleanly into an editor for the later voice mix.
-          ffmpeg -y -i output/film.webm \
+          ls output/chunks/ | sort
+          COUNT=$(ls output/chunks/beat-*.webm | wc -l)
+          echo "beat webms: $COUNT"
+          test "$COUNT" -eq 36
+          mkdir -p output/segments
+          : > output/concat.txt
+          for i in $(seq -w 1 36); do
+            ffmpeg -y -v error -i "output/chunks/beat-$i.webm" \
+              -vf "setpts=N/(24*TB),fps=24,format=yuv420p" \
+              -frames:v 120 -c:v libx264 -preset medium -crf 19 -r 24 \
+              "output/segments/beat-$i.mp4"
+            echo "file 'segments/beat-$i.mp4'" >> output/concat.txt
+          done
+          ffmpeg -y -v error -f concat -safe 0 -i output/concat.txt \
             -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 \
-            -filter_complex "[0:v]setpts=N/(24*TB),fps=24,format=yuv420p[v]" \
-            -map "[v]" -map 1:a -shortest \
-            -c:v libx264 -preset medium -crf 19 -r 24 \
-            -c:a aac -b:a 128k \
-            -movflags +faststart \
+            -map 0:v -map 1:a -shortest \
+            -c:v copy -c:a aac -b:a 128k -movflags +faststart \
             output/episode-01.mp4
           ls -lh output/episode-01.mp4
 
@@ -73,27 +98,23 @@ jobs:
               -show_entries format=duration,size \
               -of default=noprint_wrappers=1 output/episode-01.mp4
           } | tee output/ffprobe-report.txt
-
           python3 - <<'PY'
           import re, sys
           txt = open("output/ffprobe-report.txt").read()
           def num(key):
               m = re.search(rf"^{key}=([\d.]+)", txt, re.M)
               return float(m.group(1)) if m else None
-          dur = num("duration")
-          w, h = num("width"), num("height")
-          frames = num("nb_read_frames")
+          dur, w, h, frames = num("duration"), num("width"), num("height"), num("nb_read_frames")
           ok = True
           if not (175 <= dur <= 185):
-              print(f"FAIL duration {dur}s not in 175-185"); ok = False
+              print(f"FAIL duration {dur}s"); ok = False
           if (w, h) != (1920, 1080):
               print(f"FAIL resolution {w}x{h}"); ok = False
           if not frames or frames < 4200:
-              print(f"FAIL frame count {frames} (< 4200 of 4320)"); ok = False
+              print(f"FAIL frame count {frames}"); ok = False
           print(f"duration={dur}s res={w}x{h} frames={frames}")
           sys.exit(0 if ok else 1)
           PY
-
           for t in 10 90 170; do
             echo "--- still at ${t}s ---"
             ffmpeg -v info -ss $t -i output/episode-01.mp4 -frames:v 1 \
