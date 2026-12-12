@@ -387,6 +387,15 @@
        a real-time Three.js scene. Deterministic: same frame, same rain.
        ===================================================================== */
     var W = 1920, H = 1080, FPS = 24, FRAMES = 4320;
+    /* Output frame rate for the WebM render (?fps=30). The timeline is
+       authored at 24 fps, but scene state is a continuous function of
+       frame position, so rendering at 30 fps evaluates 5400 genuinely
+       distinct states at t = i/30 — not duplicated 24 fps frames. */
+    var RENDER_FPS = (function () {
+      var m = /[?&]fps=(24|30)\b/.exec(location.search || "");
+      return m ? +m[1] : FPS;
+    })();
+    window.__bwmRenderFps = RENDER_FPS;
 
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -4833,7 +4842,10 @@
       renderer.setSize(1920, 1080, false);
       renderFrame(f);
       var out = document.createElement("canvas");
-      out.width = 1920; out.height = 1080;
+      /* software WebGL: composite+encode at 1280x720 (the internal
+         render size) and let the editor/CI upscale — encoding 1080p
+         in software drops frames and takes minutes per beat */
+      out.width = SOFT ? 1280 : 1920; out.height = SOFT ? 720 : 1080;
       var x = out.getContext("2d");
       x.drawImage(canvas, 0, 0, 1920, 1080);
       x.drawImage(overlay, 0, 0, 1920, 1080);
@@ -4852,9 +4864,12 @@
       frame: function (f, out) {
         renderFrame(f);
         var x = out.getContext("2d");
+        x.save();
+        x.scale(out.width / 1920, out.height / 1080);
         x.drawImage(canvas, 0, 0, 1920, 1080);
         x.drawImage(overlay, 0, 0, 1920, 1080);
         drawSubtitle(x, f);
+        x.restore();
       },
       end: function () { sizeRenderer(); }
     };
@@ -5118,7 +5133,9 @@
       renderWebM(mime);
     });
     async function renderWebM(mime) {
-      var range = rangeOf(), first = range[0], last = range[1], total = last - first + 1;
+      var range = rangeOf(), first = range[0], last = range[1];
+      var total = Math.round((last - first + 1) / FPS * RENDER_FPS);
+      var step = FPS / RENDER_FPS; /* authored frames per output frame */
       var controls = Array.prototype.slice.call(document.querySelectorAll(
         ".transport button, .transport input, .shots button, .beats button, .exports button"));
       rendering = true;
@@ -5133,47 +5150,49 @@
         var wait = Math.max(0, stamp - performance.now());
         return new Promise(function (r) { setTimeout(r, wait); });
       }
-      function progress(f) {
-        var done = f - first + 1;
-        frame = f;
-        updateSubtitle(f, subsOn);
-        scrub.value = f;
-        scrub.style.setProperty("--fill", ((f - 1) / (FRAMES - 1) * 100) + "%");
-        frameNo.textContent = "F" + pad(f);
-        renderMessage("Rendering F" + pad(f) + " · " + Math.round(done / total * 100) + "%",
-          done / total * 100);
+      function progress(f, done) {
+        frame = clamp(Math.round(f), 1, FRAMES);
+        if (done % 5 !== 0 && done !== total) return; /* DOM is not free */
+        updateSubtitle(frame, subsOn);
+        scrub.value = frame;
+        scrub.style.setProperty("--fill", ((frame - 1) / (FRAMES - 1) * 100) + "%");
+        frameNo.textContent = "F" + pad(frame);
+        renderMessage("Rendering " + RENDER_FPS + " fps · frame " + done + "/" + total +
+          " · " + Math.round(done / total * 100) + "%", done / total * 100);
       }
       try {
         filmComposite.begin();
         var stream = out.captureStream(0);
         var track = stream.getVideoTracks()[0];
         if (!track.requestFrame) { /* older engines: let the canvas clock run */
-          stream = out.captureStream(FPS);
+          stream = out.captureStream(RENDER_FPS);
           track = stream.getVideoTracks()[0];
         }
         var chunks = [];
         var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 16000000 });
         rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         var stopped = new Promise(function (r) { rec.onstop = r; });
-        /* every frame of the shot, in order, paced at exactly 24 fps so
-           the silent video and the .srt share one timeline */
+        /* every output frame evaluated at its own timestamp, paced at
+           RENDER_FPS so the silent video and the .srt share one timeline */
         filmComposite.frame(first, out);
-        progress(first);
+        progress(first, 1);
         rec.start(500);
         var t0 = performance.now();
         if (track.requestFrame) track.requestFrame();
         for (var i = 1; i < total; i++) {
-          filmComposite.frame(first + i, out);
-          progress(first + i);
-          await sleepUntil(t0 + i * 1000 / FPS);
+          var f = clamp(first + i * step, 1, FRAMES);
+          filmComposite.frame(f, out);
+          progress(f, i + 1);
+          await sleepUntil(t0 + i * 1000 / RENDER_FPS);
           if (track.requestFrame) track.requestFrame();
         }
-        await sleepUntil(t0 + total * 1000 / FPS); /* the last frame holds its full beat */
+        await sleepUntil(t0 + total * 1000 / RENDER_FPS); /* last frame holds */
         rec.stop();
         await stopped;
         downloadBlob(new Blob(chunks, { type: "video/webm" }),
           "the-boy-without-magic_ep01_" +
-          (mode === "beat" ? "beat-" + ("0" + (selBeat + 1)).slice(-2) : "full-3min") + ".webm");
+          (mode === "beat" ? "beat-" + ("0" + (selBeat + 1)).slice(-2) : "full-3min") +
+          (RENDER_FPS !== FPS ? "-" + RENDER_FPS + "fps" : "") + ".webm");
         renderMessage("Done — silent WebM downloaded.", 100);
       } catch (e) {
         renderMessage("The render failed in this browser.", 0);
