@@ -353,6 +353,29 @@
     renderer.shadowMap.type = THREE.PCFShadowMap;
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0a1226);
+    /* Wave 4: procedural PMREM environments (night/warm/chamber) so
+       envMapIntensity/metalness actually reflect something (A-11).
+       Guarded: if PMREM is unavailable in the bundle, film still runs. */
+    var ENV_MAPS = {};
+    try {
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      [["night", "#16264d", "#0a1226", "#5fb4ff"], ["warm", "#ffe3b0", "#e9c294", "#fff2d8"],
+       ["chamber", "#1a2c4d", "#04060e", "#8fd0ff"]].forEach(function (cfg) {
+        var ec = document.createElement("canvas"); ec.width = 256; ec.height = 128;
+        var ex = ec.getContext("2d");
+        var eg = ex.createLinearGradient(0, 0, 0, 128);
+        eg.addColorStop(0, cfg[1]); eg.addColorStop(.55, cfg[2]); eg.addColorStop(1, "#05070f");
+        ex.fillStyle = eg; ex.fillRect(0, 0, 256, 128);
+        ex.fillStyle = cfg[3]; ex.beginPath(); ex.arc(190, 34, 13, 0, 7); ex.fill();
+        ex.globalAlpha = .5; ex.beginPath(); ex.arc(60, 52, 7, 0, 7); ex.fill(); ex.globalAlpha = 1;
+        var et = new THREE.CanvasTexture(ec);
+        et.mapping = THREE.EquirectangularReflectionMapping;
+        et.colorSpace = THREE.SRGBColorSpace;
+        ENV_MAPS[cfg[0]] = pmrem.fromEquirectangular(et).texture;
+        et.dispose();
+      });
+      scene.environment = ENV_MAPS.night;
+    } catch (eEnv) { ENV_MAPS = {}; }
     scene.fog = new THREE.FogExp2(0x141f3a, 0.0115);
     camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 420);
 
@@ -870,7 +893,7 @@
         scene.add(M(new THREE.BoxGeometry(1.3, 5.5, 5.6), stoneDark, px2, -4.6, .35));
       /* wet slabs, each one real geometry with its own tone and settle */
       var slabGeo = new THREE.RoundedBoxGeometry(.74, .09, .56, 2, .024);
-      var slabMat = std(0xffffff, .34, { map: slabTex, metalness: .08, envMapIntensity: .9 });
+      var slabMat = std(0xffffff, .30, { map: slabTex, metalness: 0, envMapIntensity: .85 }); /* wet dielectric */
       var cols = [], rowsZ = [];
       for (var sx = -8.7; sx <= 8.7; sx += .78) cols.push(sx);
       for (var sz = -2.35; sz <= 3.05; sz += .60) rowsZ.push(sz);
@@ -4094,6 +4117,8 @@
         cfg = Object.assign({}, cfg, { hemi: lerp(1.35, .95, d), mi: lerp(3.4, 2.2, d),
           exp: lerp(1.18, 1.02, d) });
       }
+      if (ENV_MAPS.night) scene.environment =
+        s === "M" ? ENV_MAPS.warm : (s === "D" && f > 3720 ? ENV_MAPS.chamber : ENV_MAPS.night);
       scene.background.setHex(cfg.bg);
       scene.fog.color.setHex(cfg.fog); scene.fog.density = cfg.den;
       hemi.intensity = cfg.hemi;
