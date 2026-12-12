@@ -1,0 +1,90 @@
+name: QA (master-upgrade)
+
+# Fast QA gate for the master upgrade. Deliberately isolated from
+# render-video.yml:
+#   - triggers only on pushes to master-upgrade (render-video listens to
+#     main) plus manual dispatch, so it can never start, cancel, or
+#     queue behind a render run;
+#   - its own concurrency group (qa-master-upgrade), cancel-in-progress
+#     only ever cancels an older QA run;
+#   - reads the repo, uploads a small artifact, writes nothing back.
+# When master-upgrade merges to main, retarget the branch below (or add
+# a pull_request trigger) — until then this stays off main entirely.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master-upgrade]
+    paths:
+      - "index.html"
+      - "subtitles.srt"
+      - "package.json"
+      - "qa/**"
+      - ".github/workflows/qa.yml"
+
+concurrency:
+  group: qa-master-upgrade
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    # Budget: checkout+node ~0.5m, static QA seconds, Playwright install
+    # 1-3m, browser QA 1-2m, tile+upload seconds. Target < 10 min;
+    # 12 is the hard stop so a hung seek fails instead of burning time.
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Fail fast on syntax/subtitle/contract problems before paying
+      # for a browser install. No dependencies needed.
+      - name: Static QA (syntax, player contract, subtitles)
+        run: node qa/check-static.mjs
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Browser QA (load, deterministic seek, contact sheet)
+        run: node qa/qa.mjs qa-output
+
+      # Best-effort single-image contact sheet. The per-frame PNGs and
+      # contact-sheet.html are already in the artifact, so a tile
+      # failure warns instead of failing an otherwise-green QA.
+      - name: Assemble contact sheet (ffmpeg tile)
+        if: always()
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          if ls qa-output/frames/F*.png >/dev/null 2>&1; then
+            ffmpeg -y -v error -pattern_type glob -i 'qa-output/frames/F*.png' \
+              -filter_complex 'scale=480:270,tile=4x4:margin=8:padding=8' \
+              -frames:v 1 qa-output/contact-sheet.png \
+              && ls -lh qa-output/contact-sheet.png \
+              || echo "::warning::contact-sheet tile failed; per-frame PNGs still in artifact"
+          else
+            echo "::warning::no frames captured; skipping contact sheet"
+          fi
+          if [ -f qa-output/summary.txt ]; then
+            { echo '## Ep01 QA'; echo '```'; cat qa-output/summary.txt; echo '```'; } \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Frames/video are never committed — artifacts only.
+      - name: Upload QA artifact (contact sheet + report)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep01-qa-${{ github.run_number }}
+          path: qa-output/
+          if-no-files-found: warn
+          retention-days: 14
