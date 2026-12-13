@@ -210,3 +210,24 @@ silhouette in the crack is narrow (violet sliver + strike read,
 full figure does not), B22 Kael head still occupies the left
 third beside (not over) the case. No merge, no final render in
 this round.
+
+## Final round (director APPROVED-WITH-NOTES, HEAD `1e9655c`)
+
+Director verdict on round 3e: **APPROVED-WITH-NOTES** — cleared for
+final 30 fps render and merge to `main`. Final CI numbers, QA run
+49158082834 (artifact `ep02-qa-41`, 135 contact stills), all 4320
+authored frames: static/browser QA **34/34 PASS**; frame QA headline
+**70 FAIL / 1127 WARN** (aggregated findings: 49 FAIL runs / 99 WARN
+— the green headline must not be quoted without this line).
+Collision: max penetration post-resolve **0**, authored **0**; max
+resolver correction 0.116 m (fox dais support raise, beat 34);
+camera surface distance min 0.375 m (rule ≥0.35); no occlusion,
+yaw-spin, fox-attach, glow-law or case/tube FAILs.
+
+Remaining FAILs are gait/pose polish, accepted as residuals for this
+merge: 39 sole-slide runs (worst 2.02 m/s, beat 12), 2 sole
+penetration frames (beat 20, −16/−24 mm), 8 joint pops (worst
+elbow 33.7°/frame, beat 24). WARNs include fox-shoulder attach
+0.15 m (beat 16), platform-sync offsets, prop-visibility toggles.
+Silent film, simple nameless subtitles, fox glow law (0 except the
+single 0.12 beat-20 pulse) and Kael-no-magic locks unchanged.
