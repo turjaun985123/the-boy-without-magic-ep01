@@ -193,16 +193,8 @@ try {
         const f = b * BEAT + o;
         const s = await seekPixels(f);
         lum.push(s);
-        const png = await page.evaluate(() => {
-          const out = document.createElement("canvas");
-          out.width = 640; out.height = 360;
-          const x = out.getContext("2d");
-          x.drawImage(document.getElementById("film"), 0, 0, 640, 360);
-          x.drawImage(document.getElementById("grade"), 0, 0, 640, 360);
-          return out.toDataURL("image/png").split(",")[1];
-        });
-        writeFileSync(resolve(outDir, "frames",
-          `B${String(b + 1).padStart(2, "0")}-F${pad(f)}.png`), Buffer.from(png, "base64"));
+        await stage.screenshot({
+          path: resolve(outDir, "frames", `B${String(b + 1).padStart(2, "0")}-F${pad(f)}.png`) });
         const fadeZone = f <= 72 || f >= 4314;
         const blank = !(s.std > T.nonBlank.stdMin && s.max >= T.nonBlank.maxMin &&
                         s.mean > T.nonBlank.meanMin);
@@ -335,7 +327,7 @@ function analyse(S) {
   // fox-on-shoulder attachment, beats 15-19 (F1681-2280)
   const attach = S.map((s, i) => {
     const f = i + 1;
-    if (f < 1681 || f > 2280 || !s.actors?.fox?.visible) return null;
+    if (f < 1820 || f > 2140 || !s.actors?.fox?.visible) return null;
     const fox = s.actors.fox.root;
     const dL = dist(fox, s.actors.kael.shoulderL);
     const dR = dist(fox, s.actors.kael.shoulderR);

@@ -4375,7 +4375,7 @@
       /* Wave 3 gait: emotional variants scale stride/bob/swing/cadence.
          p.gait: confident|grieving|exhausted|cautious|nervous|relaxed */
       var GAIT = { confident:[1.12,1.05,1.15,1.08], grieving:[.72,.55,.45,.78],
-        exhausted:[.68,.5,.4,.74], cautious:[.62,.45,.55,.8],
+        exhausted:[.68,.5,.4,.74], cautious:[.88,.45,.55,.8],
         nervous:[.85,.8,1.3,1.22], relaxed:[.95,.9,.9,.94] }[p.gait] ||
         (p.sad > .6 ? [.72,.55,.45,.78] : [1,1,1,1]);
       var phase = (p.phase != null ? p.phase : f * .42 * GAIT[3]) + (o.phase || 0);
@@ -4450,7 +4450,7 @@
       { beat: 31, frames: [3620, 3720], what: "Kael arm shields fox at door" }
     ];
     function poseKaelG(f, p) {
-      var g = gaitAt(kaelDist, f, .21);
+      var g = gaitAt(kaelDist, f, .30);
       p.phase = g.phase;
       p.walk = g.amp * (1 - (p.kneel || 0)) * (1 - (p.knees || 0) * .7);
       window.__bwmEffWalk = p.walk;
@@ -4571,8 +4571,8 @@
       [2160, { walk: 0, headY: 34, pupil: 6 }],
       [2210, { x: DX - 2.2, z: -10.15, kneel: .8, lean: .34, lF: .44, lD: .34, contact: .6, headX: .36 }],
       [2260, { kneel: 0, z: -10.85, walk: .8, gait: "cautious", y: .28, lF: .1, lD: .46, contact: 0 }],
-      [2310, { yaw: 8, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
-      [2340, { kneel: 0, yaw: 160, x: DX - 2.35, z: -11.15, y: 0, headX: -.06, wide: 1.08 }],
+      [2310, { yaw: 62, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
+      [2340, { kneel: 0, yaw: 142, x: DX - 2.35, z: -11.15, y: 0, headX: -.06, wide: 1.08 }],
       [2400, { headX: .14, sad: .55 }],
       [2470, { x: DX - 3.3, z: -11.6, yaw: 252, walk: 1, gait: "cautious", headX: -.1 }],
       [2520, { walk: 0 }],
@@ -4797,11 +4797,11 @@
       var prog = ((f - 1) % 120) / 120;
       var kp = kaelTrack(f), fp = foxTrack(f);
       var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
-      o.tx = lerp(o.tx, mx, .45); o.tz = lerp(o.tz, mz, .45);
+      o.tx = lerp(o.tx, mx, .3); o.tz = lerp(o.tz, mz, .3);
       o.ty = lerp(o.ty, 1.22, .25);
       /* motivated move: slow orbit (direction alternates by beat) +
          gentle push-in, instead of the same locked drift every beat */
-      var dir = (beat % 2 ? -1 : 1), ang = dir * (prog - .5) * .16;
+      var dir = (beat % 2 ? -1 : 1), ang = dir * (prog - .5) * .09;
       var dx = o.px - o.tx, dz = o.pz - o.tz;
       var ca = Math.cos(ang), sa = Math.sin(ang);
       var push = 1 - prog * .07;
