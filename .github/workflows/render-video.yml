@@ -1,40 +1,161 @@
-name: Render Episode 01 video
+name: Render THE BOY WITHOUT MAGIC video
+
+# One episode per run. Episode selection:
+#   - workflow_dispatch: the `episode` input (default ep02, the active
+#     episode; dispatch ep01 explicitly to re-render Episode 1);
+#   - push to main: the plan job diffs the push and renders only the
+#     episode whose paths changed (ep01: index.html, src/**,
+#     subtitles.srt; ep02: episode-02/index.html,
+#     episode-02/subtitles.srt, episode-02/src/**). A push touching
+#     both episodes, or only shared render plumbing (render/**,
+#     package.json, this workflow), renders ep02 and warns that ep01
+#     was not rendered — dispatch ep01 manually if it needs proving.
+#     episode-02/script/** deliberately does not trigger a render.
+# Pushes to the episode-02 branch do not render (36 jobs is too heavy
+# per push); QA gates that branch, and a render can be dispatched
+# against it manually. Merging to main renders the merged episode.
+#
+# Silent film: no audio track content. The assemble step adds a silent
+# AAC track only for player compatibility, exactly as Episode 1 ships.
+
+run-name: Render ${{ inputs.episode || 'push-selected episode' }} @ ${{ inputs.fps || '30' }} fps
 
 on:
   workflow_dispatch:
     inputs:
-      source_run_id:
-        description: "Assemble only: reuse chunk artifacts from this run id (blank = full render)"
+      episode:
+        description: "Episode to render"
         required: false
-        default: ""
+        default: "ep02"
+        type: choice
+        options: ["ep02", "ep01"]
       fps:
         description: "Output frame rate (30 = 5400 true frames, 24 = authored 4320)"
         required: false
         default: "30"
         type: choice
         options: ["30", "24"]
+      source_run_id:
+        description: "Assemble only: reuse chunk artifacts from this run id (blank = full render; must be a run of the same episode)"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
       - "index.html"
       - "src/**"
       - "subtitles.srt"
+      - "episode-02/index.html"
+      - "episode-02/src/**"
+      - "episode-02/subtitles.srt"
       - "render/**"
       - ".github/workflows/render-video.yml"
       - "package.json"
 
 concurrency:
-  group: render-video-${{ github.ref }}
+  # Per ref + requested episode, so dispatching ep01 never queues
+  # behind (or silently replaces the pending slot of) an ep02 render.
+  # Push runs share the "push" slot per ref, as before.
+  group: render-video-${{ github.ref }}-${{ inputs.episode || 'push' }}
   cancel-in-progress: false
 
 jobs:
+  # Decide which single episode this run renders (see header). Also
+  # resolves the episode's output paths so chunk/assemble stay generic.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      episode: ${{ steps.select.outputs.episode }}
+      label: ${{ steps.select.outputs.label }}
+      mp4: ${{ steps.select.outputs.mp4 }}
+      srt: ${{ steps.select.outputs.srt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select episode
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_EPISODE: ${{ inputs.episode }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          FPS: ${{ inputs.fps || '30' }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          episode=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            episode="$INPUT_EPISODE"
+          else
+            files=""
+            if [ -n "$BEFORE" ] \
+               && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+               && git merge-base --is-ancestor "$BEFORE" "$SHA"; then
+              files=$(git diff --name-only "$BEFORE" "$SHA")
+            elif git rev-parse -q --verify "$SHA^" >/dev/null; then
+              # New/rewritten ref: diff against first parent (for a
+              # merge commit that is exactly the merged changes).
+              files=$(git diff --name-only "$SHA^" "$SHA")
+            fi
+            echo "changed files in push:"
+            printf '%s\n' "$files"
+            ep01=0; ep02=0; shared=0
+            if printf '%s\n' "$files" | grep -Eq '^(index\.html|subtitles\.srt|src/)'; then ep01=1; fi
+            if printf '%s\n' "$files" | grep -Eq '^episode-02/(index\.html|subtitles\.srt|src/)'; then ep02=1; fi
+            if printf '%s\n' "$files" | grep -Eq '^(render/|package\.json$|\.github/workflows/render-video\.yml$)'; then shared=1; fi
+            if [ "$ep02" = 1 ] && [ "$ep01" = 0 ]; then
+              episode=ep02
+            elif [ "$ep01" = 1 ] && [ "$ep02" = 0 ]; then
+              episode=ep01
+            else
+              episode=ep02
+              if [ "$ep01" = 1 ] && [ "$ep02" = 1 ]; then
+                echo "::warning::push touched both episodes; rendering ep02 only — dispatch ep01 manually if it needs proving"
+              elif [ "$shared" = 1 ]; then
+                echo "::warning::push touched only shared render plumbing; rendering ep02 only — dispatch ep01 manually if it needs proving"
+              else
+                echo "::warning::could not classify push paths; defaulting to ep02"
+              fi
+            fi
+          fi
+          case "$episode" in
+            ep01) label="Episode 01"; mp4="output/episode-01.mp4"; srt="subtitles.srt"; html="index.html" ;;
+            ep02) label="Episode 02"; mp4="output/episode-02.mp4"; srt="episode-02/subtitles.srt"; html="episode-02/index.html" ;;
+            *) echo "::error::unknown episode '$episode'"; exit 1 ;;
+          esac
+          # Integration-order guard: this CI can land before the Ep02
+          # player does. A push that selects a missing player falls
+          # back to ep01 with a warning instead of failing 36 chunk
+          # jobs; an explicit dispatch fails fast here. Assemble-only
+          # runs (source_run_id) do not need the player.
+          if [ -z "$SOURCE_RUN_ID" ] && [ ! -f "$html" ]; then
+            if [ "$EVENT" = "workflow_dispatch" ]; then
+              echo "::error::$html not found in this ref; cannot render $episode"
+              exit 1
+            fi
+            echo "::warning::$html not in this ref yet; falling back to ep01 render"
+            episode=ep01; label="Episode 01"
+            mp4="output/episode-01.mp4"; srt="subtitles.srt"; html="index.html"
+          fi
+          {
+            echo "episode=$episode"
+            echo "label=$label"
+            echo "mp4=$mp4"
+            echo "srt=$srt"
+          } >> "$GITHUB_OUTPUT"
+          echo "Selected $episode ($label) at ${FPS} fps" | tee -a "$GITHUB_STEP_SUMMARY"
+
   # Software WebGL renders far slower than real time (a chamber beat took
   # 21.6 min at 24 fps), so each of the 36 beats is its own parallel job
   # using the player's own frame-paced beat render at the chosen fps
   # (30 fps = 150 genuinely evaluated frames per 5 s beat). The assemble
   # job re-times every beat to the exact fps and concatenates 180 s.
   chunk:
+    needs: plan
     if: inputs.source_run_id == ''
+    name: beat ${{ matrix.chunk }} (${{ needs.plan.outputs.episode }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -53,8 +174,9 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Render beat ${{ matrix.chunk }} at ${{ inputs.fps || '30' }} fps
+      - name: Render beat ${{ matrix.chunk }} (${{ needs.plan.outputs.episode }}) at ${{ inputs.fps || '30' }} fps
         env:
+          EPISODE: ${{ needs.plan.outputs.episode }}
           RENDER_FPS: ${{ inputs.fps || '30' }}
         run: |
           mkdir -p output
@@ -68,10 +190,16 @@ jobs:
           retention-days: 3
 
   assemble:
-    needs: chunk
-    if: always() && (needs.chunk.result == 'success' || inputs.source_run_id != '')
+    needs: [plan, chunk]
+    if: always() && needs.plan.result == 'success' && (needs.chunk.result == 'success' || inputs.source_run_id != '')
+    name: assemble (${{ needs.plan.outputs.episode }})
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      EPISODE: ${{ needs.plan.outputs.episode }}
+      LABEL: ${{ needs.plan.outputs.label }}
+      MP4: ${{ needs.plan.outputs.mp4 }}
+      FPS: ${{ inputs.fps || '30' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
@@ -87,11 +215,9 @@ jobs:
           run-id: ${{ inputs.source_run_id || github.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Re-time beats to ${{ inputs.fps || '30' }} fps and concatenate full film
-        env:
-          FPS: ${{ inputs.fps || '30' }}
         run: |
           FPB=$((5 * FPS))
-          echo "fps=$FPS frames/beat=$FPB total=$((36 * FPB))"
+          echo "episode=$EPISODE fps=$FPS frames/beat=$FPB total=$((36 * FPB))"
           ls output/chunks/ | sort
           COUNT=$(ls output/chunks/beat-*.webm | wc -l)
           echo "beat webms: $COUNT"
@@ -123,23 +249,21 @@ jobs:
             -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 \
             -map 0:v -map 1:a -shortest \
             -c:v copy -c:a aac -b:a 128k -movflags +faststart \
-            output/episode-01.mp4
-          ls -lh output/episode-01.mp4
+            "$MP4"
+          ls -lh "$MP4"
           echo "captured_frames=$CAPTURED held_filled=$((36 * FPB - CAPTURED)) total_frames=$((36 * FPB)) fps=$FPS" | tee output/capture-stats.txt
 
       - name: Verify MP4 (ffprobe + non-blank stills)
-        env:
-          FPS: ${{ inputs.fps || '30' }}
         run: |
           {
-            echo "THE BOY WITHOUT MAGIC — Episode 01 render report (${FPS} fps)"
+            echo "THE BOY WITHOUT MAGIC — $LABEL render report (${FPS} fps)"
             echo "commit: $GITHUB_SHA"
             cat output/capture-stats.txt
             echo
             ffprobe -v error -count_frames -select_streams v:0 \
               -show_entries stream=codec_name,width,height,avg_frame_rate,r_frame_rate,nb_read_frames,duration \
               -show_entries format=duration,size \
-              -of default=noprint_wrappers=1 output/episode-01.mp4
+              -of default=noprint_wrappers=1 "$MP4"
           } | tee output/ffprobe-report.txt
           FPS="$FPS" python3 - <<'PY'
           import os, re, sys
@@ -151,6 +275,9 @@ jobs:
           dur, w, h, frames = num("duration"), num("width"), num("height"), num("nb_read_frames")
           rate = re.search(r"^avg_frame_rate=(\d+)/(\d+)", txt, re.M)
           ok = True
+          # Frame count and rate are exact (5400 @ 30 fps, 4320 @ 24 fps);
+          # container duration gets a 0.1 s window because the silent AAC
+          # track's priming samples shift format duration off 180.000.
           if not (179.9 <= dur <= 180.1):
               print(f"FAIL duration {dur}s"); ok = False
           if (w, h) != (1920, 1080):
@@ -164,7 +291,7 @@ jobs:
           PY
           for t in 10 90 170; do
             echo "--- still at ${t}s ---"
-            ffmpeg -v info -ss $t -i output/episode-01.mp4 -frames:v 1 \
+            ffmpeg -v info -ss $t -i "$MP4" -frames:v 1 \
               -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG,metadata=print:key=lavfi.signalstats.YMIN,metadata=print:key=lavfi.signalstats.YMAX" \
               -f null - 2>&1 | grep -E "YAVG|YMIN|YMAX" | tee -a output/ffprobe-report.txt
           done
@@ -182,9 +309,9 @@ jobs:
       - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: the-boy-without-magic-ep01-video-${{ inputs.fps || '30' }}fps
+          name: the-boy-without-magic-${{ needs.plan.outputs.episode }}-video-${{ inputs.fps || '30' }}fps
           path: |
-            output/episode-01.mp4
-            subtitles.srt
+            ${{ needs.plan.outputs.mp4 }}
+            ${{ needs.plan.outputs.srt }}
             output/ffprobe-report.txt
           if-no-files-found: error
