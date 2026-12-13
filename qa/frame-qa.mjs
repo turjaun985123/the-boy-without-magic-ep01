@@ -188,8 +188,10 @@ try {
   if (CONTACT) {
     const stage = page.locator(".stage");
     const lum = [];
+    const CLOSE_BEATS = new Set([8, 11, 12, 15, 19, 22, 27, 28, 34]);
     for (let b = 0; b < 36; b++) {
-      for (let o = 20; o <= 120; o += 40) {
+      const offsets = CLOSE_BEATS.has(b + 1) ? [20, 45, 60, 85, 100, 115] : [20, 60, 100];
+      for (const o of offsets) {
         const f = b * BEAT + o;
         const s = await seekPixels(f);
         lum.push(s);
@@ -394,6 +396,97 @@ function analyse(S) {
     }
   });
   void at;
+
+  // ---- M19-M22 collision metrics (COLLISION-AUDIT.md S3.4) ----
+  // Sampled every authored frame via the hook's collision block:
+  // authoredClear = staging clearance before the resolver, clear =
+  // post-resolve (what renders). Max post penetration must be 0.
+  const coll = { maxPenetrationPost: 0, maxPenetrationAuthored: 0,
+                 maxCorrection: 0, minCameraSurface: 9, actors: {} };
+  for (const who of ["kael", "fox", "lucien", "cam"]) {
+    let worstPost = null, worstAuth = null, worstCorr = null, worstSup = null;
+    S.forEach((smp, i) => {
+      const c = smp.collision?.[who];
+      if (!c || !c.visible) return;
+      if (c.clear != null && (!worstPost || c.clear < worstPost.clear))
+        worstPost = { frame: i + 1, clear: c.clear, id: c.worstId };
+      if (c.authoredClear != null && (!worstAuth || c.authoredClear < worstAuth.clear))
+        worstAuth = { frame: i + 1, clear: c.authoredClear, id: c.authoredId };
+      if (c.correction != null && (!worstCorr || c.correction > worstCorr.correction))
+        worstCorr = { frame: i + 1, correction: c.correction, id: c.authoredId };
+      if (c.authoredSupport != null && (!worstSup || c.authoredSupport < worstSup.v))
+        worstSup = { frame: i + 1, v: c.authoredSupport, id: c.supportId };
+      if (who === "cam" && c.surface != null)
+        coll.minCameraSurface = Math.min(coll.minCameraSurface, c.surface);
+    });
+    coll.actors[who] = { worstPost, worstAuthored: worstAuth, worstCorrection: worstCorr,
+                         worstAuthoredSupport: worstSup };
+    if (worstPost) coll.maxPenetrationPost =
+      Math.max(coll.maxPenetrationPost, -worstPost.clear);
+    if (worstAuth) coll.maxPenetrationAuthored =
+      Math.max(coll.maxPenetrationAuthored, -worstAuth.clear);
+    if (worstCorr) coll.maxCorrection = Math.max(coll.maxCorrection, worstCorr.correction);
+    // M19: post-resolve penetration FAIL; authored penetration WARN
+    // (staging debt the resolver had to move), correction magnitude gated
+    if (worstPost && worstPost.clear < -0.005)
+      find("FAIL", `M19-${who}-penetration`, worstPost.frame,
+        `post-resolve penetration ${(-worstPost.clear).toFixed(3)}m vs ${worstPost.id}`);
+    if (worstAuth && worstAuth.clear < -0.005)
+      find("WARN", `M19-${who}-authored-penetration`, worstAuth.frame,
+        `authored penetration ${(-worstAuth.clear).toFixed(3)}m vs ${worstAuth.id} (resolver-corrected)`);
+    if (worstCorr && worstCorr.correction > 0.25 && who !== "cam")
+      find("FAIL", `M19-${who}-correction`, worstCorr.frame,
+        `resolver moved root ${worstCorr.correction.toFixed(3)}m vs ${worstCorr.id} (staging relies on clipping)`);
+    else if (worstCorr && worstCorr.correction > 0.08)
+      find("WARN", `M19-${who}-correction`, worstCorr.frame,
+        `resolver correction ${worstCorr.correction.toFixed(3)}m vs ${worstCorr.id}`);
+    // M20: support sink (authored WARN, post FAIL) + sustained float WARN
+    if (worstSup && worstSup.v < -0.02)
+      find("WARN", `M20-${who}-authored-support-sink`, worstSup.frame,
+        `authored root ${(-worstSup.v).toFixed(3)}m below ${worstSup.id} top (resolver-raised)`);
+    S.forEach((smp, i) => {
+      const c = smp.collision?.[who];
+      if (c?.visible && c.support != null && c.support < -0.02 && !c.carried)
+        find("FAIL", `M20-${who}-support-penetration`, i + 1,
+          `root ${(-c.support).toFixed(3)}m below support top post-resolve`);
+    });
+    if (who !== "cam") sustained(`M20-${who}-support-float`, "WARN",
+      S.map((smp) => { const c = smp.collision?.[who];
+        return (c?.visible && !c.carried && c.support != null) ? c.support : null; }),
+      0.08, (r) => `root floats ${r.worst.toFixed(2)}m above support, F${r.from}+${r.len}`);
+    // soft colliders (shard ring, rocks, scroll): WARN only
+    let worstSoft = null;
+    S.forEach((smp, i) => { const c = smp.collision?.[who];
+      if (c?.visible && c.softClear != null && (!worstSoft || c.softClear < worstSoft.clear))
+        worstSoft = { frame: i + 1, clear: c.softClear, id: c.softId }; });
+    if (worstSoft && worstSoft.clear < -0.005)
+      find("WARN", `M19-${who}-soft-clearance`, worstSoft.frame,
+        `soft collider ${worstSoft.id} clearance ${worstSoft.clear.toFixed(3)}m`);
+    coll.actors[who].worstSoft = worstSoft;
+  }
+  // M21: camera surface distance >= 0.35m everywhere (near plane 0.1)
+  if (coll.minCameraSurface < 0.35) {
+    let wf = 1, wv = 9;
+    S.forEach((smp, i) => { const c = smp.collision?.cam;
+      if (c?.visible && c.surface != null && c.surface < wv) { wv = c.surface; wf = i + 1; } });
+    find("FAIL", "M21-camera-clearance", wf,
+      `camera surface distance ${wv.toFixed(3)}m < 0.35m rule`);
+  }
+  // M22: occlusion runs > 24 consecutive frames inside a beat (WARN)
+  for (const who of ["kael", "fox"]) {
+    let run = null;
+    const flush = () => { if (run && run.len > 24)
+      find("WARN", `M22-occlusion-${who}`, run.from,
+        `${who} occluded by ${run.id} for ${run.len}f from F${run.from}`); run = null; };
+    S.forEach((smp, i) => {
+      const occ = smp.collision?.occlusion?.[who];
+      const beat = Math.floor(i / BEAT);
+      if (occ && run && run.id === occ && run.beat === beat) run.len++;
+      else { flush(); if (occ) run = { id: occ, len: 1, from: i + 1, beat }; }
+    });
+    flush();
+  }
+  report.collision = coll;
 }
 
 // ---------- report ----------
