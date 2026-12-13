@@ -3735,8 +3735,8 @@
       ep2.violetSeam.position.set(0, .14, -1.8); doorSet.add(ep2.violetSeam);
       ep2.violetLight = new THREE.PointLight(0x9a5cff, 0, 8, 2);
       ep2.violetLight.position.set(.55, 1.7, -1.05); doorSet.add(ep2.violetLight);
-      ep2.spell = glowSprite(0xb07fff, 2.7, 2.7, 0);
-      ep2.spell.position.set(.98, 1.9, -2.38); doorSet.add(ep2.spell);
+      ep2.spell = glowSprite(0xb07fff, 1.7, 2.4, 0);
+      ep2.spell.position.set(.85, 1.85, -2.95); doorSet.add(ep2.spell);
       /* violet backlight OUTSIDE the door, behind Lucien: his dark
          figure silhouettes against it in the crack (b34-36) */
       ep2.crackGlow = glowSprite(0x8a4fff, 2.3, 3.6, 0);
@@ -3778,7 +3778,7 @@
         var hx = kp.x - DX + Math.sin(yr) * .34 + Math.cos(yr) * .3;
         var hz = kp.z + Math.cos(yr) * .34 - Math.sin(yr) * .3;
         var carry = ss((f - 2720) / 90) * (1 - ss((f - 3060) / 80));
-        var rest = f < 3000 ? [-2.8, .55, -11.25] : [-3.3, .55, -12.18];
+        var rest = f < 3000 ? [-2.8, .55, -11.25] : [-4.15, .55, -12.3];
         ep2.lantern.position.set(lerp(rest[0], hx, carry),
           lerp(rest[1], .98 + Math.sin(f * .3) * .015 * carry, carry),
           lerp(rest[2], hz, carry));
@@ -3813,10 +3813,10 @@
            clear east of the glass -> carry hand -> drawer (b33) */
         var kp2 = resolvedKael(f), yr2 = kp2.yaw * DEG;
         var casePos = [-4.35, 1.55, -11.55];
-        var gripPos = [-4.15, 1.68, -11.52];
-        var clearPos = [-3.82, 2.02, -11.38];
+        var gripPos = [-4.02, 1.66, -11.48];
+        var clearPos = [-4.05, 2.05, -11.7];
         var handPos = [kp2.x - DX + Math.sin(yr2) * .42, 1.3, kp2.z + Math.cos(yr2) * .42];
-        var grip = ss((f - 3332) / 16), lift = ss((f - 3346) / 18),
+        var grip = ss((f - 3324) / 16), lift = ss((f - 3342) / 18),
             carry = ss((f - 3372) / 46);
         var pocket = ss((f - 3880) / 50);
         var kx = lerp(lerp(lerp(casePos[0], gripPos[0], grip), clearPos[0], lift), handPos[0], carry),
@@ -4289,11 +4289,12 @@
       [720, { headX: .04, sad: .6 }],
       [790, { x: DX + 2.45, z: -6.0, yaw: 92, walk: 1, gait: "cautious", rF: .34, rD: .18, curlR: .2, spreadR: .8 }],
       [840, { walk: 0, headX: .18, sad: .85, rF: .2, rD: .4 }],
-      [880, { x: DX + 1.95, z: -6.3, yaw: 112, kneel: .55, lean: .3, headX: .3, rF: .3, rD: .52, curlR: .2, spreadR: .6, contact: .3, armRY: 25 }],
-      [912, { x: DX + 1.62, z: -6.48, yaw: 100, kneel: .85, lean: .4, rF: .45, rD: .8, curlR: .25, spreadR: .5, contact: .45, wristR: -.3 }],
-      [938, { rF: .48, rD: .82, headX: .34 }],
-      [960, { rF: .4, rD: .72, headX: .24, browL: .9, contact: .35 }],
-      [990, { x: DX + 2.05, z: -6.32, yaw: 108, kneel: .65, wristR: .1, armRY: 18 }],
+      [855, { x: DX + 2.15, z: -6.25, y: .05, yaw: 112, kneel: .35, lean: .28, headX: .3, rF: .26, rD: .4, curlR: .2, spreadR: .6, contact: .3, armRY: 25 }],
+      [888, { x: DX + 1.8, z: -6.45, y: .04, yaw: 104, kneel: .72, lean: .4, rF: .32, rD: .44, contact: .4 }],
+      [915, { x: DX + 1.62, z: -6.48, y: -.07, yaw: 100, kneel: .9, lean: .46, rF: .34, rD: .46, curlR: .25, spreadR: .5, contact: .5, wristR: -.35 }],
+      [940, { rF: .36, rD: .47, headX: .36 }],
+      [960, { y: -.03, rF: .3, rD: .42, headX: .24, browL: .9, contact: .4 }],
+      [990, { x: DX + 2.05, z: -6.32, y: 0, yaw: 108, kneel: .65, wristR: .1, armRY: 30 }],
       [1010, { x: DX + 2.28, z: -6.5, yaw: 102, rF: .44, rD: .3, contact: .8, wide: 1.16, headX: -.12 }],
       [1060, { rF: .14, rD: .44, contact: 0, lean: .2, headX: .3, sad: .9 }],
       [1080, { kneel: .4 }],
@@ -4306,11 +4307,12 @@
       [1300, { x: DX + 1.38, z: -3.35, yaw: 8, _lin: true }],
       [1318, { x: DX + 1.3, z: -2.98, yaw: 6, walk: 0, lean: -.02, rF: .42, rD: .34, lF: -.06, contact: .4, wide: 1.2, browL: 1 }],
       [1320, { lean: .1, headX: .24, sad: .95 }],
-      [1350, { x: DX + 1.5, z: -4.55, yaw: 55, walk: 1, gait: "nervous", _lin: true }],
-      [1385, { x: DX + 1.98, z: -5.88, yaw: 92, gait: "cautious", _lin: true }],
-      [1412, { x: DX + 2.42, z: -6.35, yaw: 96, walk: 0, kneel: .72, lean: .38, rF: .52, rD: .5, contact: .9, headX: .3, armRY: 8, spreadR: .9, curlR: .08, wristR: -.45 }],
-      [1440, { rF: .5, rD: .48, contact: .85 }],
-      [1500, { kneel: 0, x: DX + .55, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12, wristR: .12, armRY: 16 }],
+      [1350, { x: DX + 1.42, z: -4.3, yaw: 55, walk: 1, gait: "nervous", _lin: true }],
+      [1385, { x: DX + 1.95, z: -5.8, yaw: 92, gait: "cautious", _lin: true }],
+      [1412, { x: DX + 2.38, z: -6.32, yaw: 96, walk: 0, kneel: .72, lean: .38, rF: .46, rD: .34, contact: .9, headX: .3, armRY: 8, spreadR: .9, curlR: .08, wristR: -.45, _lin: true }],
+      [1440, { rF: .44, rD: .33, contact: .85, _lin: true }],
+      [1472, { x: DX + 1.5, z: -6.55, yaw: 168, kneel: .22, walk: .8, gait: "cautious", lean: .2, rF: .24, rD: .4, contact: .2, _lin: true }],
+      [1500, { kneel: 0, x: DX + .55, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12, wristR: .12, armRY: 16, _lin: true }],
       [1560, { headY: -30, pupil: -5, y: .12 }],
       [1620, { x: DX - 2.2, z: -7.15, y: .29, yaw: 180, walk: .6, gait: "cautious", headX: .42, gaze: 5, rF: .24, rD: .36 }],
       [1680, { walk: 0, lean: .18, headX: .36 }],
@@ -4323,17 +4325,19 @@
       [2040, { lean: .22, knees: .15, torsoZ: 0, mouth0: 0, headX: .2 }],
       [2100, { x: DX - 1.95, z: -9.75, yaw: 205, walk: .7, gait: "cautious", y: .3, lF: .3, lD: .3, contact: .5 }],
       [2160, { walk: 0, headY: 34, pupil: 6 }],
-      [2205, { x: DX - 2.5, z: -10.3, y: .3, yaw: 122, kneel: .82, lean: .36, lF: .46, lD: .3, rF: .46, rD: .3, contact: .75, headX: .36, armLY: -24, armRY: 24 }],
+      [2188, { x: DX - 2.32, z: -10.05, y: .34, yaw: 148, kneel: .58, lean: .32, lF: .44, lD: .3, rF: .44, rD: .3, contact: .7, headX: .36, armLY: -24, armRY: 24 }],
+      [2205, { x: DX - 2.5, z: -10.3, y: .32, yaw: 122, kneel: .82, lean: .36, lF: .46, lD: .3, rF: .46, rD: .3, contact: .75, headX: .36 }],
       [2235, { yaw: 128, lean: .42, lF: .52, rF: .52, lD: .22, rD: .22, contact: .85 }],
       [2255, { yaw: 118, lean: .3, lF: .38, rF: .38, lD: .42, rD: .42, contact: .4 }],
       [2280, { kneel: .3, x: DX - 2.58, z: -10.72, yaw: 112, lean: .18, lF: .24, rF: .24, lD: .46, rD: .46, contact: .2, headX: .28 }],
-      [2310, { x: DX - 2.2, z: -11.18, y: .3, yaw: 60, _lin: true, kneel: .65, lean: .32, rF: .44, rD: .38, lF: .42, lD: .4, contact: .65, headX: .34, armLY: -6, armRY: 12 }],
+      [2310, { x: DX - 2.2, z: -11.18, y: .32, yaw: 60, _lin: true, kneel: .65, lean: .32, rF: .44, rD: .38, lF: .42, lD: .4, contact: .65, headX: .34, armLY: 14, armRY: 30 }],
       /* step OFF platform 5 before dropping: root y holds until the
          footprint is cleared, then steps down beside the lantern */
-      [2328, { kneel: 0, yaw: 72, x: DX - 2.45, z: -11.55, y: 0 }],
-      [2352, { yaw: 142, x: DX - 2.75, z: -11.75, y: 0, headX: -.06, wide: 1.08 }],
+      [2328, { kneel: 0, yaw: 72, x: DX - 2.45, z: -11.55, y: .15 }],
+      [2352, { yaw: 142, x: DX - 2.75, z: -11.75, y: .06, headX: -.06, wide: 1.08 }],
+      [2385, { y: 0 }],
       [2400, { headX: .14, sad: .55 }],
-      [2470, { x: DX - 3.25, z: -11.35, yaw: 252, walk: 1, gait: "cautious", headX: -.1 }],
+      [2470, { x: DX - 3.25, z: -11.35, yaw: 252, walk: 1, gait: "cautious", headX: -.1, _lin: true }],
       [2520, { walk: 0 }],
       [2580, { x: DX - 3.52, z: -11.12, yaw: 262, lean: .14, headX: .1, rF: .3, rD: .3, sad: .9, tear: .4 }],
       [2640, { headX: .26, eyesShut: .35 }],
@@ -4345,16 +4349,16 @@
       [2940, { yaw: 12, headY: -12, wide: 1.14, pupil: -3 }],
       [3000, { headX: .2, sad: .8 }],
       [3060, { yaw: 150, headX: -.08, browL: .9, mouth0: .06 }],
-      [3105, { x: DX - 2.88, z: -11.35, yaw: 162, walk: .7, gait: "cautious", headX: .18 }],
-      [3120, { headX: .24 }],
-      [3150, { x: DX - 2.72, z: -11.0, y: 0, yaw: 128, kneel: .6, lean: .34, headX: .38, rF: .46, rD: .58, contact: .6, eyesShut: .2, armRY: 14 }],
-      [3185, { yaw: 122, kneel: .85, lean: .42, eyesShut: .3, headX: .48, sad: 1, tear: .8, shoulder: .06, rF: .48, rD: .62 }],
-      [3240, { yaw: 150, kneel: .45, headX: .32, gaze: 4, tear: .3, rF: .34, rD: .44 }],
-      [3270, { x: DX - 3.05, z: -11.18, y: 0, yaw: 215, kneel: .08, walk: 1, gait: "cautious", _lin: true }],
-      [3295, { x: DX - 3.45, z: -11.25, yaw: 244, kneel: 0, walk: 0, lean: .14, headX: .2, _lin: true }],
+      [3120, { headX: .24, y: .04 }],
+      [3150, { x: DX - 2.72, z: -11.0, y: .07, yaw: 128, kneel: .62, lean: .34, headX: .38, rF: .44, rD: .5, contact: .6, eyesShut: .2, armRY: 14 }],
+      [3185, { yaw: 122, kneel: .85, lean: .42, eyesShut: .3, headX: .48, sad: 1, tear: .8, shoulder: .06, rF: .46, rD: .54 }],
+      [3240, { yaw: 150, kneel: .58, y: .08, headX: .32, gaze: 4, tear: .3, rF: .34, rD: .42 }],
+      [3264, { x: DX - 3.02, z: -11.16, y: .09, yaw: 205, kneel: .42, walk: 1, gait: "cautious", _lin: true }],
+      [3282, { x: DX - 3.32, z: -11.24, y: .04, yaw: 238, kneel: .1, walk: .7, gait: "cautious", _lin: true }],
+      [3295, { x: DX - 3.45, z: -11.25, y: 0, yaw: 244, kneel: 0, walk: 0, lean: .14, headX: .2, _lin: true }],
       [3315, { yaw: 168, headY: -8, pupil: -4, wide: 1.14, rF: .18, rD: .42, _lin: true }],
-      [3336, { yaw: 250, headY: 6, pupil: 3, rF: .5, rD: -.2, contact: .8, lean: .3, curlR: .6, spreadR: .22, headX: .26, armRY: 10, _lin: true }],
-      [3358, { yaw: 246, rF: .48, rD: -.48, contact: .9, lean: .18, headX: .14 }],
+      [3336, { yaw: 250, headY: 6, pupil: 3, rF: .46, rD: -.24, contact: .8, lean: .3, curlR: .6, spreadR: .22, headX: .26, armRY: 10, _lin: true }],
+      [3358, { yaw: 248, rF: .4, rD: -.44, contact: .9, lean: .16, headX: .1 }],
       [3390, { yaw: 238, rF: .44, rD: .28, contact: .85, lean: .14, headX: .22 }],
       /* route south of the pillar base, then step UP onto the dais */
       [3420, { x: DX - 2.9, z: -11.55, yaw: 205, walk: 1, gait: "cautious", rF: .3, rD: .36, contact: .5 }],
@@ -4417,8 +4421,8 @@
       [720, { sit: .7, headY: 18 }],
       [800, { x: DX + 2.32, z: -6.45, yaw: 92, walk: 1, sit: 0, headX: .3, glow: 0 }],
       [855, { x: DX + 2.26, z: -6.58, yaw: 215, walk: .6, lie: 0, sit: .3, paw: 1.3, headX: .3, glow: 0 }],
-      [895, { x: DX + 2.22, z: -6.62, yaw: 245, walk: 0, sit: .52, paw: 1.55, headX: .36, headY: -14, glow: 0 }],
-      [960, { sit: .5, paw: 1.45, headY: -22, glow: 0 }],
+      [895, { x: DX + 2.22, z: -6.62, yaw: 245, walk: 0, sit: .6, paw: 1.85, headX: .36, headY: -14, glow: 0 }],
+      [960, { sit: .58, paw: 1.7, yaw: 228, headY: -22, glow: 0 }],
       [1010, { x: DX + 2.25, z: -7.08, yaw: 62, sit: .5, paw: 1, headY: -18 }],
       [1080, { lie: .4, tremble: .45 }],
       [1200, { sit: .5, ear: .3, glow: 0 }],
@@ -4432,8 +4436,8 @@
       [1560, { x: DX + .25, z: -6.85, yaw: 205, walk: 1, sit: 0, paw: 1, glow: 0 }],
       [1620, { x: DX - 1.15, z: -6.95, walk: 0, sit: .7, headY: 24, glow: 0 }],
       [1680, { tremble: .6 }],
-      [1695, { x: DX - 1.72, z: -7.58, yaw: 232, walk: 1, sit: 0, lie: 0, glow: 0 }],
-      [1728, { x: DX - 2.08, z: -7.72, y: .3, yaw: 262, walk: .7, sit: 0, lie: 0, paw: 1.2, glow: 0 }],
+      [1695, { x: DX - 1.72, z: -7.58, y: .3, yaw: 232, walk: 1, sit: 0, lie: 0, glow: 0 }],
+      [1728, { x: DX - 2.08, z: -7.72, y: .34, yaw: 262, walk: .7, sit: 0, lie: 0, paw: 1.2, glow: 0 }],
       [1752, { x: DX - 2.52, z: -7.46, y: .72, yaw: 318, walk: .3, sit: 0, lie: .18, paw: 1.15, tailCurl: .8, glow: 0 }],
       [1778, { x: DX - 2.48, y: 1.22, z: -7.32, yaw: 338, lie: .45, tailCurl: 1, paw: 1.1 }],
       [1800, { x: DX - 2.44, y: 1.58, z: -7.28, yaw: 345, walk: 0, lie: .6, tailCurl: 1, tremble: .3, paw: 1.1 }],
@@ -4461,8 +4465,8 @@
       [3120, { x: DX - 2.14, z: -10.85, yaw: 262, lie: .45, headY: 14, tremble: .5, glow: 0 }],
       [3155, { x: DX - 2.3, z: -11.35, yaw: 152, lie: .42, sit: .18, paw: 1.35, headY: -10, ear: .45, glow: 0 }],
       [3240, { lie: .45, eyeOpen: .75, headY: -6, paw: 1.3, glow: 0 }],
-      [3285, { x: DX - 2.38, z: -10.82, yaw: 215, walk: 1, lie: 0, sit: .15, eyeOpen: 1, paw: 1.1 }],
-      [3312, { x: DX - 2.35, z: -10.65, yaw: 248, walk: 0, sit: .68, headY: -18, ear: .8 }],
+      [3285, { x: DX - 2.25, z: -10.85, yaw: 215, walk: 1, lie: 0, sit: .15, eyeOpen: 1, paw: 1.1 }],
+      [3312, { x: DX - 2.15, z: -10.75, yaw: 248, walk: 0, sit: .68, headY: -18, ear: .8 }],
       [3360, { sit: .68, headY: -26, ear: .85, glow: 0 }],
       [3378, { x: DX - 2.45, z: -10.85, yaw: 185, walk: 1, sit: 0 }],
       [3385, { x: DX - 2.0, z: -9.85, y: .28, yaw: 178, walk: 1, sit: 0, glow: 0 }],
@@ -4506,8 +4510,8 @@
       [1200, DX + 2.6, 1.92, -3.35, DX + 2.0, 1.3, -6.3],
       [1201, DX + 2.72, 2.36, -8.68, DX + 0.55, 1.15, -3.2],
       [1320, DX + 2.7, 2.26, -7.32, DX + 0.55, 1.2, -2.65, true],
-      [1321, DX - 1.9, 2.1, -4.4, DX + 2.0, 0.9, -5.9],
-      [1440, DX + 0.35, 1.85, -4.6, DX + 2.35, 0.85, -6.55, true],
+      [1321, DX - 1.6, 2.05, -6.4, DX + 1.95, 0.9, -5.7],
+      [1440, DX + 0.55, 1.75, -8.85, DX + 2.3, 0.82, -6.5, true],
       [1441, DX + 2.8, 2.05, -3.4, DX + 0.2, 1.2, -7.6],
       [1560, DX + 2.58, 1.92, -3.05, DX + 0.2, 1.2, -7.6],
       [1561, DX + -0.4, 2.05, -4.6, DX + -2.1, 1.0, -7.4],
@@ -4538,8 +4542,8 @@
       [3120, DX + -4.62, 1.96, -7.98, DX + -1.1, 1.55, -10.4, true],
       [3121, DX + -0.35, 2.0, -13.5, DX + -2.52, 0.66, -11.12],
       [3240, DX + -0.5, 1.94, -13.35, DX + -2.55, 0.68, -11.1, true],
-      [3241, DX + -0.9, 1.85, -13.5, DX + -3.4, 0.92, -11.15],
-      [3360, DX + -1.05, 1.8, -13.35, DX + -3.5, 0.98, -11.2, true],
+      [3241, DX + -0.55, 1.85, -13.7, DX + -3.55, 0.95, -11.2],
+      [3360, DX + -0.7, 1.8, -13.55, DX + -3.6, 1.0, -11.22, true],
       [3361, DX + 2.2, 2.05, -5.8, DX + -0.5, 1.9, -9.8],
       [3480, DX + 2.02, 1.92, -5.45, DX + -0.5, 1.9, -9.8],
       [3481, DX + 2.0, 2.05, -6.0, DX + -0.7, 1.6, -9.6],
@@ -4550,8 +4554,8 @@
       [3840, DX + 1.66, 1.92, -6.05, DX + -0.7, 1.6, -9.7],
       [3841, DX + 0.4, 1.6, -7.3, DX + -1.05, 0.88, -8.85],
       [3960, DX + 0.22, 1.5, -7.55, DX + -1.08, 0.85, -8.88, true],
-      [3961, DX + -2.4, 2.45, -11.4, DX + 0.1, 0.85, -4.8],
-      [4080, DX + -2.65, 2.5, -12.1, DX + -0.05, 0.8, -5.3, true],
+      [3961, DX + 2.85, 2.3, -11.6, DX + -0.35, 1.05, -5.6],
+      [4080, DX + 2.6, 2.25, -12.2, DX + -0.3, 1.0, -5.8, true],
       [4081, DX + 2.95, 2.25, -10.65, DX + -0.45, 1.32, -6.5],
       [4200, DX + 2.8, 2.18, -10.35, DX + -0.42, 1.34, -6.35, true],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
