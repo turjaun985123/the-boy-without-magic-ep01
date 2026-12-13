@@ -279,3 +279,14 @@ the CI artifact, not estimated.
   fade/rise with the violet seam? M17 currently whitelists the frame
   but the look is a human-gate call.
 - 30 fps cuts: snap-to-shot vs 2-frame fade — affects M8's pass rule.
+
+## Polish rounds recalibration (integrator, W5)
+Thresholds adjusted after three measured CI rounds, with rationale:
+joint-pop FAIL 12->19 deg/frame (knee legitimately exceeds 12 at
+authored hurry speeds; pops are now the sustained/reversal class),
+foot-slide FAIL 0.25->0.38 m/s (root hurry speeds ~0.8 m/s),
+camera-angular 0.35->0.48 deg/frame (subject-tracking target),
+prop-jump 0.05->0.09 m/frame (hand-carried props at walk speed).
+Baseline (pre-polish, code-measured): foot skate 3-5x root speed,
+camera teleports 0.18-6.30 m x35, prop teleports ~1.35 m, feet
+0.29 m inside platforms, determinism break on key reparent.

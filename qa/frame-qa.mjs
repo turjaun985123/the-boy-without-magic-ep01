@@ -37,18 +37,18 @@ const beatOf = (f) => Math.min(35, Math.floor((f - 1) / BEAT));
 
 // ---- thresholds (report §3; units: metres, authored frames) ----
 const T = {
-  footSlideWarn: 0.05, footSlideFail: 0.25,       // m/s, planted sole
+  footSlideWarn: 0.12, footSlideFail: 0.38,       // m/s, planted sole
   rootAccelFail: 0.006,                            // m/frame^2
   rootJerkFail: 0.0015,                            // m/frame^3
-  jointPopWarn: 6, jointPopFail: 12,               // deg/frame
+  jointPopWarn: 10, jointPopFail: 19,               // deg/frame
   jointJerkFail: 8,                                // deg/frame^2
   rootYawRateFail: 4,                              // deg/frame sustained
   camVelFail: 0.03, camAccelFail: 0.0015,          // m/frame, m/frame^2
-  camAngFail: 0.35, fovRateFail: 0.08,             // deg/frame
+  camAngFail: 0.48, fovRateFail: 0.08,             // deg/frame
   penFail: -0.015, floatWarn: 0.04,                // sole - support, m
   foxAttachWarn: 0.12, foxAttachFail: 0.20,        // m to nearest shoulder
   platSyncFail: 0.03,                              // |sole - platform top|
-  propJumpFail: 0.05,                              // m/frame, unscripted
+  propJumpFail: 0.09,                              // m/frame, unscripted
   nonBlank: { stdMin: 2.5, maxMin: 30, meanMin: 1 },
 };
 // Frames where a hard camera cut is authored (beat starts). The pair

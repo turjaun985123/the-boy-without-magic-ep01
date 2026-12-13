@@ -4032,7 +4032,7 @@
       ep2.memory.material.opacity = K(f, [[1, 0], [975, 0], [1025, .85], [1065, .7], [1085, 0], [4320, 0]]);
       /* trial platforms rise beat 13, respond to weight, tilt b17, ledge b18 */
       ep2.platforms.forEach(function (plat, i) {
-        var rise = ss((f - (1441 + i * 9)) / 70);
+        var rise = ss((f - (1441 + i * 9)) / 70) * (1 - ss((f - 2380) / 110));
         var kpS = kaelTrack(f);
         var prox = Math.exp(-Math.pow((kpS.z - plat.userData.z) / .42, 2))
                  * Math.exp(-Math.pow((kpS.x - DX + 2.2) / .8, 2));
@@ -4479,6 +4479,8 @@
       elara.head.face.draw(faceOf(f, p, "elara", 47));
     }
     function poseLucienG(f, p) {
+      var g2 = gaitAt(lucienDist, f, .30); p.phase = g2.phase; p.walk = g2.amp;
+      window.__bwmEffWalkL = p.walk;
       poseBody(f, lucien, p, { chestX: 1.05, chestZ: .74, breath: 5.2, phase: .8 });
       waveCloth(lucien.hairFall, f, .03, Math.sin(f * .15) * .02 - (p.walk || 0) * .05, 4.2, .01);
       swayLocks(lucien.locks, f, 0, 4.2);
@@ -4593,8 +4595,8 @@
       [3390, { rF: .42, rD: .3, contact: .8, lean: .2, headX: .24 }],
       [3360 + 84, { rF: .3, rD: .36, contact: .5 }],
       [3420, { x: DX - 2.7, z: -10.4, yaw: 205, walk: 1, gait: "cautious" }],
-      [3480, { x: DX - 1.1, z: -8.7, yaw: 178, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
-      [3540, { walk: 0, headX: -.04 }],
+      [3480, { x: DX - 2.0, z: -9.6, yaw: 178, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
+      [3540, { walk: 0, headX: -.04, x: DX - 1.1, z: -8.7 }],
       [3600, { headX: .08, browL: .85 }],
       [3660, { headX: .18, sad: .7 }],
       [3720, { headY: -16, pupil: -4 }],
@@ -4779,7 +4781,7 @@
       }
       return cum;
     }
-    var kaelDist = distTable(kaelTrack), foxDist = distTable(foxTrack);
+    var kaelDist = distTable(kaelTrack), foxDist = distTable(foxTrack), lucienDist = distTable(lucienTrack);
     function gaitAt(cum, f, strideAmp) {
       var fi = clamp(Math.round(f), 1, 4320);
       var d = cum[fi-1] + (cum[fi] - cum[fi-1]) * (f - fi);
@@ -5234,6 +5236,7 @@
                  pawBL: _qaPos(fox.legBL.knee), pawBR: _qaPos(fox.legBR.knee) }
         },
         pose: {
+          lucien: { walk: window.__bwmEffWalkL || 0, kneel: 0, knees: 0 },
           kael: { walk: window.__bwmEffWalk || 0, kneel: kp.kneel || 0,
                   knees: kp.knees || 0, yaw: kp.yaw },
           fox: { walk: fp.walk || 0, lie: fp.lie || 0, sit: fp.sit || 0 }
