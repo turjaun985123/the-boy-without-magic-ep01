@@ -143,10 +143,15 @@ Bandage always visible in Ep2 (L3958–3962). Blink `blinkEvery(f,31,97)`.
 only walk-swings. Beat 8/12 pawing needs the new channel specified in
 assets.md §Missing; until it exists, stage sniff + head-bob contact
 (see shots.json beat 8 fallback acceptance).
-Fox `glow` = pale-blue emission + point light (L3965–3969). Director
-law: **glow = 0 in all Ep2 shots** except a single 0.12 pulse allowed
-beat 20 shot B (mercy light answering, not fox magic). Current track
-values 0.08–0.15 in beats 5/20/30 must be zeroed.
+Fox `glow` = pale-blue emission. Director law, reaffirmed in the
+collision-round review (the .35–.45 glow floor was REJECTED — it made
+the fox a translucent blown-white ghost and washed out the bandage):
+**glow = 0 in all Ep2 shots** except a single 0.12 pulse in beat 20
+(mercy light answering, not fox magic). Enforced in code (track values
+zeroed, `poseFox` clamps to .12) and in frame QA (`fox-glow-law`).
+Fox readability is staging instead: opaque darker fur, bandage-side
+camera, a soft key/rim point light on the fox (not emission), darker
+backing behind it.
 
 ### Set/prop procedural actions (`updateEp2` L3671–3784, `updateEpisode`)
 
@@ -204,7 +209,7 @@ never depends on a face falling into shadow; readability is achieved
 by angle and distance, not by lighting falloff. Motivated sources
 that do exist in world space: crystal point (0, 3.1, −10.2) range 17,
 door light (0, 2.1, −1.1), name light (5.2, 2.6, −6.2), lantern point
-range 7, violet light (0, 1.6, −1.2), fox light (glow-gated, keep off),
+range 7, violet light (0, 1.6, −1.2), fox soft key/rim light (staging light, not fox emission; glow stays 0),
 per-head face fill 0.34 range 1.35.
 Per-shot `lighting` in shots.json names the motivated source that must
 read as key; intensities are caps, not targets (crystal pulse ≤ 15
@@ -301,10 +306,12 @@ first, asset tweaks second (full specs in assets.md):
 2. **Key/pendant close staging** (beats 22, 28, insert 33A): camera
    0.85–1.40 m from case glass, FOV 30–32°, lookAt on the object, not
    on Kael. Object must occupy ≥ 30% of frame height. That requires
-   the asset spec: key total length 0.49 → **0.62 m** (ring r 0.11 →
-   0.155, tube 0.024 → 0.032), pendant ring r 0.13 → 0.17; emissive
-   intensity key 0.45 → **1.15** pale blue 0x8fd0ff, pendant 0.5 →
-   1.0 warm-gold; glass opacity 0.22 → **0.10**, roughness 0.08,
+   the asset spec: crescent bow/ring with pointed horns (pendant over
+   an open hand with fingers; key with straight shaft + two teeth),
+   **shaded metal** (metalness .8+, emissive ≤ .55 — the emissive-white
+   U/Y silhouettes were rejected in director review), dark backing
+   panel inside the glass so no archive tube reads through the case;
+   glass opacity **0.10**, roughness 0.08,
    depthWrite false, renderOrder above contents; a 0.35 m pale rim
    glow sprite behind the object inside the case (not in front).
    Hand contact: fingers close on ring, key parents to hand anchor,

@@ -3848,15 +3848,15 @@
       /* memory in stone: faceless guardian + child, falling ash (beat 9) */
       var memTex = textTex(512, 640, function (x, w, h) {
         var g = x.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, "#3d4a68"); g.addColorStop(1, "#141c30");
+        g.addColorStop(0, "#93a9c9"); g.addColorStop(1, "#33415f");
         x.fillStyle = g; x.fillRect(0, 0, w, h);
-        x.fillStyle = "rgba(220,235,255,.9)";
+        x.fillStyle = "rgba(14,20,36,.94)";
         x.beginPath(); /* cloaked guardian silhouette, no face */
         x.moveTo(256, 92); x.quadraticCurveTo(330, 150, 338, 330);
         x.quadraticCurveTo(344, 500, 372, 600); x.lineTo(140, 600);
         x.quadraticCurveTo(168, 500, 174, 330); x.quadraticCurveTo(182, 150, 256, 92);
         x.fill();
-        x.fillStyle = "rgba(190,215,250,.95)";
+        x.fillStyle = "rgba(226,238,255,.95)";
         x.beginPath(); x.ellipse(292, 330, 62, 40, -.5, 0, 7); x.fill(); /* carried child bundle */
         x.beginPath(); x.arc(338, 306, 24, 0, 7); x.fill();
         var r = rng(930);
@@ -3867,7 +3867,7 @@
       });
       ep2.memory = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.7),
         new THREE.MeshBasicMaterial({ map: memTex, transparent: true, opacity: 0,
-          depthWrite: false, blending: THREE.AdditiveBlending }));
+          depthWrite: false }));
       /* director set fix: image forms above the touched panel, not
          floating mid-chamber at x=5.0 */
       ep2.memory.position.set(2.86, 2.15, -6.6); ep2.memory.rotation.y = -Math.PI / 2;
@@ -3898,10 +3898,15 @@
       ep2.archive.rotation.y = Math.PI / 2.6; doorSet.add(ep2.archive);
       box(ep2.archive, 5.6, 5.2, .5, stoneDarkMat, 0, 2.6, -.3);
       var tubeMats = [std(0x8a6b48, .85), std(0x6d7ea3, .7), std(0x9a7c52, .85)];
+      ep2.tubeCentres = [];
       for (var ti = 0; ti < 18; ti++) {
+        /* director blocker: no tube on the case sightline (cols 2-3,
+           lower rows) — a tube behind the glass read as passing
+           through the case/pendant/key in every insert still */
+        if ((ti % 6 === 2 || ti % 6 === 3) && ti < 12) continue;
         var tube = cyl(ep2.archive, .11, .11, .95, tubeMats[ti % 3],
           -2.2 + (ti % 6) * .52, 1.15 + Math.floor(ti / 6) * .85, .12, 12);
-        tube.rotation.z = Math.PI / 2;
+        tube.rotation.z = Math.PI / 2; ep2.tubeCentres.push(tube);
         cyl(ep2.archive, .125, .125, .07, std(0xc9a24d, .45, { metalness: .7 }),
           -2.2 + (ti % 6) * .52 + .42, 1.15 + Math.floor(ti / 6) * .85, .12, 12).rotation.z = Math.PI / 2;
       }
@@ -3944,24 +3949,56 @@
         box(ep2.caseGroup, .035, .74, .035, brassMat, sx * .31, 1.4, sz * .31); }); });
       box(ep2.caseGroup, .66, .035, .66, brassMat, 0, 1.05, 0);
       box(ep2.caseGroup, .66, .035, .66, brassMat, 0, 1.75, 0);
-      ep2.caseLid = box(ep2.caseGroup, .7, .07, .7, brassMat, 0, 1.79, 0);
-      ep2.caseGlow = glowSprite(0x8fd0ff, 1.1, 1.1, 0);
-      ep2.caseGlow.position.set(0, 1.42, -.18); ep2.caseGroup.add(ep2.caseGlow);
+      /* dark backing inside the glass: pendant/key silhouette reads
+         against it, archive tubes behind the case are occluded */
+      box(ep2.caseGroup, .58, .68, .03, std(0x111a2c, .95), 0, 1.4, -.27);
+      /* hinged lid: pivot on the back (local -x) edge, never floats */
+      ep2.caseLidPivot = new THREE.Group();
+      ep2.caseLidPivot.position.set(-.35, 1.79, 0); ep2.caseGroup.add(ep2.caseLidPivot);
+      ep2.caseLid = box(ep2.caseLidPivot, .7, .07, .7, brassMat, .35, 0, 0);
+      [-.22, .22].forEach(function (hz) {
+        var hinge = cyl(ep2.caseGroup, .028, .028, .12, brassMat, -.35, 1.79, hz, 10);
+        hinge.rotation.x = Math.PI / 2;
+      });
+      ep2.caseGlow = glowSprite(0x8fd0ff, .72, .72, 0);
+      ep2.caseGlow.position.set(0, 1.42, -.2); ep2.caseGroup.add(ep2.caseGlow);
       ep2.caseLight = new THREE.PointLight(0x8fd0ff, 0, 3, 2);
       ep2.caseLight.position.set(-4.0, 1.5, -11.2); doorSet.add(ep2.caseLight);
-      ep2.pendant = new THREE.Group(); ep2.pendant.position.set(0, 1.32, 0);
-      ep2.pendant.scale.setScalar(1.7); ep2.caseGroup.add(ep2.pendant);
-      var pendMat = std(0xd8b878, .38, { metalness: .35, emissive: 0x9a6a1e, emissiveIntensity: 1.4 });
-      var pendRing = new THREE.Mesh(new THREE.TorusGeometry(.13, .022, 10, 36, 4.4), pendMat);
-      pendRing.rotation.z = 2.2; ep2.pendant.add(pendRing);
-      var pendHand = ball(.055, pendMat, 1.25, .7, .6);
-      pendHand.position.set(0, -.1, 0); ep2.pendant.add(pendHand);
-      ep2.key = new THREE.Group(); ep2.key.position.set(0, 1.58, .12); ep2.caseGroup.add(ep2.key);
-      var keyMat = std(0xc7d2e8, .38, { metalness: .35, emissive: 0x4a7ab0, emissiveIntensity: 1.3 });
-      var keyRing = new THREE.Mesh(new THREE.TorusGeometry(.11, .024, 10, 36, 4.4), keyMat);
-      keyRing.rotation.z = 2.2; ep2.key.add(keyRing);
-      box(ep2.key, .045, .3, .045, keyMat, 0, -.24, 0);
-      box(ep2.key, .11, .045, .045, keyMat, .045, -.36, 0);
+      /* crescent (horns up) over an open hand, shaded metal — not
+         emissive white; silhouette must read at insert distance */
+      ep2.pendant = new THREE.Group(); ep2.pendant.position.set(0, 1.42, .02);
+      ep2.pendant.scale.setScalar(1.55); ep2.caseGroup.add(ep2.pendant);
+      var pendMat = std(0x9a7434, .34, { metalness: .85, emissive: 0x2e1c06, emissiveIntensity: .5 });
+      var pendDark = std(0x6d5020, .42, { metalness: .8, emissive: 0x1c1002, emissiveIntensity: .4 });
+      var pendRing = new THREE.Mesh(new THREE.TorusGeometry(.135, .027, 10, 40, 3.6), pendMat);
+      pendRing.rotation.z = 2.91; ep2.pendant.add(pendRing);
+      [-1, 1].forEach(function (sd) { /* pointed crescent horns */
+        var horn = M(new THREE.ConeGeometry(.027, .1, 10), pendMat, sd * .142, .075, 0);
+        horn.rotation.z = -sd * .48; ep2.pendant.add(horn);
+      });
+      var pendPalm = ball(.056, pendDark, 1.35, .55, .65);
+      pendPalm.position.set(0, -.185, .012); ep2.pendant.add(pendPalm);
+      [-.048, -.016, .016, .048].forEach(function (fx) { /* open fingers */
+        var fing = cyl(ep2.pendant, .0105, .0125, .088, pendDark, fx, -.122, .012, 8);
+        fing.rotation.z = fx * 4.2;
+      });
+      var pendThumb = cyl(ep2.pendant, .0105, .0125, .07, pendDark, .072, -.162, .012, 8);
+      pendThumb.rotation.z = -.85;
+      /* crescent bow + straight shaft + two teeth, shaded steel-blue */
+      ep2.key = new THREE.Group(); ep2.key.position.set(0, 1.6, .12); ep2.caseGroup.add(ep2.key);
+      var keyMat = std(0x8fa6c2, .32, { metalness: .85, emissive: 0x142c46, emissiveIntensity: .55 });
+      var keyDark = std(0x5d718c, .4, { metalness: .8, emissive: 0x0c1c30, emissiveIntensity: .45 });
+      var keyRing = new THREE.Mesh(new THREE.TorusGeometry(.115, .027, 10, 40, 3.6), keyMat);
+      keyRing.rotation.z = 2.91; ep2.key.add(keyRing);
+      [-1, 1].forEach(function (sd) {
+        var khorn = M(new THREE.ConeGeometry(.027, .095, 10), keyMat, sd * .122, .068, 0);
+        khorn.rotation.z = -sd * .48; ep2.key.add(khorn);
+      });
+      var keyCollar = new THREE.Mesh(new THREE.TorusGeometry(.045, .016, 8, 20), keyDark);
+      keyCollar.position.set(0, -.145, 0); keyCollar.rotation.x = Math.PI / 2; ep2.key.add(keyCollar);
+      box(ep2.key, .042, .32, .042, keyMat, 0, -.3, 0);
+      box(ep2.key, .115, .04, .04, keyDark, .055, -.415, 0);
+      box(ep2.key, .085, .04, .04, keyDark, .04, -.345, 0);
       ep2.key.visible = false;
       /* self-unrolling scroll with the record text */
       var scrollTex = textTex(640, 300, function (x, w, h) {
@@ -4042,12 +4079,12 @@
       ep2.aurel.position.set(0, -.2, .012); ep2.map.add(ep2.aurel);
       ep2.mapGlow = glowSprite(0x8fd0ff, 1.6, 1.2, 0); doorSet.add(ep2.mapGlow);
       /* violet seam under the door + spell strike (Lucien only) */
-      ep2.violetSeam = glowSprite(0x9a5cff, 2.6, .5, 0);
+      ep2.violetSeam = glowSprite(0x9a5cff, 3.3, .68, 0);
       ep2.violetSeam.position.set(0, .14, -1.8); doorSet.add(ep2.violetSeam);
       ep2.violetLight = new THREE.PointLight(0x9a5cff, 0, 8, 2);
       ep2.violetLight.position.set(0, 1.6, -1.2); doorSet.add(ep2.violetLight);
-      ep2.spell = glowSprite(0xb07fff, 3.6, 3.6, 0);
-      ep2.spell.position.set(0, 2.2, -1.7); doorSet.add(ep2.spell);
+      ep2.spell = glowSprite(0xb07fff, 2.7, 2.7, 0);
+      ep2.spell.position.set(.82, 2.0, -2.12); doorSet.add(ep2.spell);
     })();
 
     function updateEp2(f, pulse) {
@@ -4058,7 +4095,7 @@
       var panelG = K(f, [[1, .12], [860, .15], [920, .95], [1080, .55], [1380, .3], [1420, .9], [1560, .25], [4320, .12]]);
       ep2.panelFace.material.emissiveIntensity = .18 + panelG * 1.1;
       ep2.panelGlow.material.opacity = panelG * .65;
-      ep2.memory.material.opacity = K(f, [[1, 0], [975, 0], [1025, .85], [1065, .7], [1085, 0], [4320, 0]]);
+      ep2.memory.material.opacity = K(f, [[1, 0], [975, 0], [1025, .92], [1065, .8], [1085, 0], [4320, 0]]);
       /* trial platforms rise beat 13, respond to weight, tilt b17, ledge b18 */
       ep2.platforms.forEach(function (plat, i) {
         var rise = ss((f - (1441 + i * 9)) / 70) * (1 - ss((f - 2380) / 110));
@@ -4085,7 +4122,7 @@
         var hx = kp.x - DX + Math.sin(yr) * .34 + Math.cos(yr) * .3;
         var hz = kp.z + Math.cos(yr) * .34 - Math.sin(yr) * .3;
         var carry = ss((f - 2720) / 90) * (1 - ss((f - 3260) / 90));
-        var rest = f < 3000 ? [-2.8, .55, -11.25] : [-3.15, .55, -11.65];
+        var rest = f < 3000 ? [-2.8, .55, -11.25] : [-3.3, .55, -12.18];
         ep2.lantern.position.set(lerp(rest[0], hx, carry),
           lerp(rest[1], .98 + Math.sin(f * .3) * .015 * carry, carry),
           lerp(rest[2], hz, carry));
@@ -4097,35 +4134,40 @@
       ep2.archive.position.x = archP.x;
       var caseG = K(f, [[1, 0], [2400, .12], [2521, .3], [2640, .3], [2760, .12],
                         [3241, .3], [3360, .3], [3480, .1], [4320, .08]]);
-      ep2.caseGlow.material.opacity = ep2.caseGroup.visible ? caseG : 0;
-      ep2.caseLight.intensity = ep2.caseGroup.visible ? caseG * 10 : 0;
+      ep2.caseGlow.material.opacity = ep2.caseGroup.visible ? caseG * .4 : 0;
+      ep2.caseLight.intensity = ep2.caseGroup.visible ? caseG * 4 : 0;
       /* scroll unrolls itself beat 23 */
       ep2.scroll.scale.x = K(f, [[1, .06], [2660, .06], [2725, 1], [4320, 1]]);
       ep2.scroll.rotation.z = Math.sin(f * .045) * .015;
       /* case: pendant b22, self-opens b28 revealing key, key taken */
       var caseOpen = K(f, [[1, 0], [3260, 0], [3315, 1], [4320, 1]]);
-      ep2.caseLid.position.y = 1.79 + caseOpen * .34;
-      ep2.caseLid.rotation.z = caseOpen * -.5;
-      /* pendant sinks/fades as case opens; key revealed beneath it */
-      var pendOut = ss((f - 3270) / 45);
+      ep2.caseLidPivot.rotation.z = caseOpen * 1.85; /* hinged, swings back */
+      /* pendant sinks into the pedestal slot as the lid opens; the
+         key is revealed behind/above it, never both floating */
+      var pendOut = ss((f - 3275) / 40);
       ep2.pendant.visible = pendOut < 1;
-      ep2.pendant.scale.setScalar(1.7);
-      ep2.pendant.position.y = 1.32 - pendOut * .3;
-      ep2.pendant.rotation.y = Math.sin(f * .02) * .3;
+      ep2.pendant.scale.setScalar(1.55);
+      ep2.pendant.position.y = 1.42 - pendOut * .42;
+      ep2.pendant.rotation.y = Math.sin(f * .02) * .07;
       if (ep2.key.parent !== doorSet) doorSet.add(ep2.key);
-      ep2.key.visible = f >= 3270;
+      ep2.key.visible = f >= 3295;
       { /* case -> hand (take b28-29) -> drawer lock (b33), all blended */
         var kp2 = resolvedKael(f), yr2 = kp2.yaw * DEG;
         /* key staged INSIDE the glass (case-local lz ~.13), ring centre
            high enough that the teeth clear the slab at scale 1.35 */
-        var casePos = [-4.22, 1.58, -11.48];
-        var handPos = [kp2.x - DX + Math.sin(yr2) * .36, 1.16, kp2.z + Math.cos(yr2) * .36];
-        var take = ss((f - 3360) / 55), pocket = ss((f - 3880) / 50);
-        var kx = lerp(casePos[0], handPos[0], take), ky = lerp(casePos[1], handPos[1], take),
-            kz = lerp(casePos[2], handPos[2], take);
+        var casePos = [-4.14, 1.6, -11.4];
+        var handPos = [kp2.x - DX + Math.sin(yr2) * .42, 1.3, kp2.z + Math.cos(yr2) * .42];
+        /* staged take: hand enters over the open lid (f3348), fingers
+           on the bow, key lifts clear of the glass (y 1.98) before it
+           travels to the hand — no path through the glass wall */
+        var lift = ss((f - 3348) / 34), carry = ss((f - 3382) / 42);
+        var pocket = ss((f - 3880) / 50);
+        var kx = lerp(casePos[0], handPos[0], carry),
+            ky = lerp(lerp(casePos[1], 1.98, lift), handPos[1], carry),
+            kz = lerp(casePos[2], handPos[2], carry);
         ep2.key.position.set(lerp(kx, -1.2, pocket), lerp(ky, .52, pocket), lerp(kz, -9.35, pocket));
-        ep2.key.rotation.set(.15 * take, .65 + take * .35, .1 * take);
-        var ks = 1.35 - take * .35 - pocket * .25; ep2.key.scale.set(ks, ks, ks);
+        ep2.key.rotation.set(.12 * carry, .65 + carry * .3, .08 * carry);
+        var ks = 1.3 - carry * .3 - pocket * .25; ep2.key.scale.set(ks, ks, ks);
       }
       /* guardian projection beats 29-32, dissolves to motes */
       var wit = K(f, [[1, 0], [3380, 0], [3480, .62], [3720, .58], [3780, .42], [3840, 0], [4320, 0]]);
@@ -4158,9 +4200,9 @@
       ep2.mapGlow.position.copy(ep2.map.position);
       ep2.mapGlow.material.opacity = K(f, [[1, 0], [3900, .18], [4235, .15], [4290, .55], [4320, .3]]);
       /* violet trace b25, spell strike b34, aura flare b36 (Lucien only) */
-      ep2.violetSeam.material.opacity = K(f, [[1, 0], [2900, 0], [2960, .75], [3240, .45], [3960, .6], [4320, .85]]);
+      ep2.violetSeam.material.opacity = K(f, [[1, 0], [2900, 0], [2960, .95], [3240, .55], [3960, .7], [4320, .9]]);
       ep2.violetLight.intensity = K(f, [[1, 0], [2900, 0], [2980, 7], [3240, 4], [3960, 6], [4030, 16], [4200, 9], [4320, 15]]);
-      ep2.spell.material.opacity = K(f, [[1, 0], [3975, 0], [4005, .95], [4060, .25], [4320, .1]]);
+      ep2.spell.material.opacity = K(f, [[1, 0], [3975, 0], [4002, 1], [4045, .45], [4080, .18], [4320, .1]]);
     }
 
 
@@ -4171,7 +4213,7 @@
     var fox = (function () {
       var root = new THREE.Group(); scene.add(root);
       var furTex = ctex(256, 256, function (x, w, h) {
-        x.fillStyle = "#a7b4ca"; x.fillRect(0, 0, w, h);
+        x.fillStyle = "#8595b0"; x.fillRect(0, 0, w, h);
         var r = rng(610);
         for (var i = 0; i < 2600; i++) {
           var px = r() * w, py = r() * h, len = 7 + r() * 15;
@@ -4189,8 +4231,8 @@
           x.fillStyle = g; x.beginPath(); x.arc(gx, gy, gr, 0, 7); x.fill();
         }
       });
-      var fur = rimify(new THREE.MeshStandardMaterial({ map: furTex, roughness: .62 }), 0x9fc4ee, .9, 3);
-      var furPale = rimify(new THREE.MeshStandardMaterial({ color: 0xd6e0ee, roughness: .7 }), 0x9fc4ee, .7, 3);
+      var fur = rimify(new THREE.MeshStandardMaterial({ map: furTex, roughness: .68 }), 0x9fc4ee, .42, 3);
+      var furPale = rimify(new THREE.MeshStandardMaterial({ color: 0xb7c5da, roughness: .74 }), 0x9fc4ee, .34, 3);
       var furDark = std(0x46536e, .7);
       var body = new THREE.Group(); root.add(body);
       var chest = ball(.155, fur, .92, 1, 1.55); chest.position.set(0, .3, .02); body.add(chest);
@@ -4218,7 +4260,7 @@
         var socket = ball(.034, furDark, 1, 1.15, .6);
         socket.position.set(s * .055, .028, .082); socket.rotation.y = s * .5; head.add(socket);
         var eye = ball(.027, new THREE.MeshStandardMaterial({ color: 0x9fdcff, roughness: .15,
-          emissive: 0x3f8fc9, emissiveIntensity: 1.15 }), .92, 1.18, .65);
+          emissive: 0x3f8fc9, emissiveIntensity: .65 }), .92, 1.18, .65);
         eye.position.set(s * .057, .03, .09); eye.rotation.y = s * .5; head.add(eye);
         var pupil = ball(.011, new THREE.MeshBasicMaterial({ color: 0x06101e }), .55, 1.5, .5);
         pupil.position.set(s * .066, .03, .106); pupil.rotation.y = s * .5; head.add(pupil);
@@ -4272,10 +4314,10 @@
       /* the bandage: a strip of Kael's cloak, wrapped and knotted.
          It appears in beat 18 and never leaves the paw again. */
       var bandage = new THREE.Group(); bandage.position.set(0, -.1, .004); legFR.knee.add(bandage);
-      var clothMat = std(0x5a4028, .95, { side: THREE.DoubleSide }); /* cloak-strip cloth, not tan */
+      var clothMat = std(0x453014, .95, { side: THREE.DoubleSide }); /* cloak-strip cloth, not tan */
       for (var b = 0; b < 4; b++) {
-        var wrap = M(new THREE.CylinderGeometry(.043 - b * .0015, .044 - b * .0015, .03, 14, 1, true),
-          b % 2 ? std(0x7a5c3e, .92, { side: THREE.DoubleSide }) : clothMat, 0, .035 - b * .024, 0);
+        var wrap = M(new THREE.CylinderGeometry(.049 - b * .0015, .050 - b * .0015, .034, 14, 1, true),
+          b % 2 ? std(0x77552f, .92, { side: THREE.DoubleSide }) : clothMat, 0, .038 - b * .026, 0);
         wrap.rotation.z = (b % 2 ? .12 : -.09); bandage.add(wrap);
       }
       var knotB = ball(.018, clothMat, 1.2, .8, .8); knotB.position.set(.032, .02, .012); bandage.add(knotB);
@@ -4286,8 +4328,8 @@
       bandage.visible = false;
       var glow = glowSprite(0x7fc4f0, 1.15, .85, 0); glow.position.set(0, .3, 0); root.add(glow);
       var core = glowSprite(0xcfeaff, .5, .38, 0); core.position.set(0, .3, .05); root.add(core);
-      var light = new THREE.PointLight(0x8fd0ff, 0, 3.4, 2);
-      light.position.set(0, .42, .2); root.add(light);
+      var light = new THREE.PointLight(0xbfd4f2, 0, 2.6, 2);
+      light.position.set(0, .78, .38); root.add(light);
       var pool = new THREE.Mesh(new THREE.PlaneGeometry(1.15, .8),
         new THREE.MeshBasicMaterial({ map: glowTex, color: 0x02040a, transparent: true,
           opacity: .62, depthWrite: false }));
@@ -4353,10 +4395,12 @@
       fox.bandage.children.forEach(function (ch, ci) {
         ch.visible = true;
       });
-      var gl = p.glow || 0;
+      /* director law: glow = 0 (0.12 pulse beat 20 only). Readability
+         is staging + this soft key/rim light, never fox emission. */
+      var gl = Math.min(p.glow || 0, .12);
       fox.glow.material.opacity = gl * .62;
       fox.core.material.opacity = gl * .8;
-      fox.light.intensity = gl * 7.5;
+      fox.light.intensity = 1.35 + gl * 7.5;
       fox.glow.scale.set(1.15 + gl * .7, .85 + gl * .5, 1);
     }
 
@@ -4490,7 +4534,7 @@
       { beat: 31, frames: [3620, 3720], what: "Kael arm shields fox at door" }
     ];
     function poseKaelG(f, p) {
-      var g = gaitAt(kaelDist, f, .30);
+      var g = gaitAt(kaelDist, f, .47);
       p.phase = g.phase;
       p.walk = g.amp * (1 - (p.kneel || 0)) * (1 - (p.knees || 0) * .7);
       window.__bwmEffWalk = p.walk;
@@ -4519,7 +4563,7 @@
       elara.head.face.draw(faceOf(f, p, "elara", 47));
     }
     function poseLucienG(f, p) {
-      var g2 = gaitAt(lucienDist, f, .30); p.phase = g2.phase; p.walk = g2.amp;
+      var g2 = gaitAt(lucienDist, f, .47); p.phase = g2.phase; p.walk = g2.amp;
       window.__bwmEffWalkL = p.walk;
       poseBody(f, lucien, p, { chestX: 1.05, chestZ: .74, breath: 5.2, phase: .8 });
       waveCloth(lucien.hairFall, f, .03, Math.sin(f * .15) * .02 - (p.walk || 0) * .05, 4.2, .01);
@@ -4585,21 +4629,23 @@
       [720, { headX: .04, sad: .6 }],
       [790, { x: DX + 2.45, z: -6.0, yaw: 92, walk: 1, gait: "cautious", rF: .34, rD: .18, curlR: .2, spreadR: .8 }],
       [840, { walk: 0, headX: .18, sad: .85, rF: .2, rD: .4 }],
-      [905, { x: DX + 2.3, z: -6.55, kneel: .8, lean: .34, headX: .3, rF: .4, rD: .42, curlR: .1, spreadR: .9, contact: .5 }],
+      [905, { x: DX + 1.8, z: -6.02, yaw: 122, kneel: .8, lean: .34, headX: .3, rF: .42, rD: .4, curlR: .12, spreadR: .85, contact: .5, armRY: 34 }],
       [960, { headX: .22, browL: .9 }],
-      [1010, { rF: .44, rD: .3, contact: .8, wide: 1.16, headX: -.12 }],
+      [990, { x: DX + 2.05, z: -6.32, yaw: 108, kneel: .65 }],
+      [1010, { x: DX + 2.28, z: -6.5, yaw: 102, rF: .44, rD: .3, contact: .8, wide: 1.16, headX: -.12 }],
       [1060, { rF: .14, rD: .44, contact: 0, lean: .2, headX: .3, sad: .9 }],
       [1080, { kneel: .4 }],
       [1140, { kneel: 0, x: DX + 1.9, z: -6.25, yaw: 150, headX: .06, wide: 1.1 }],
       [1200, { headY: 26, pupil: 5 }],
       /* beat 11: stop east of the door sweep disc (hinge r 2.12 + capsule) */
-      [1260, { x: DX + 1.55, z: -4.35, yaw: 8, walk: 1, gait: "nervous", lean: .16, rF: .3, rD: .3 }],
-      [1310, { x: DX + 1.3, z: -2.95, walk: 0, lean: -.04, rF: -.06, lF: -.06, wide: 1.2, browL: 1 }],
+      [1215, { x: DX + 1.82, z: -5.7, yaw: 42, walk: 1, gait: "nervous", lean: .16, rF: .3, rD: .3, _lin: true }],
+      [1265, { x: DX + 1.58, z: -4.25, yaw: 16, _lin: true }],
+      [1300, { x: DX + 1.38, z: -3.35, yaw: 8, _lin: true }],
+      [1318, { x: DX + 1.3, z: -2.98, yaw: 6, walk: 0, lean: -.02, rF: .42, rD: .34, lF: -.06, contact: .4, wide: 1.2, browL: 1 }],
       [1320, { lean: .1, headX: .24, sad: .95 }],
-      [1350, { x: DX + 1.65, z: -4.9, yaw: 60, walk: 1, gait: "nervous" }],
-      [1380, { x: DX + 2.3, z: -6.5, yaw: 94, walk: 1, gait: "cautious" }],
-      [1395, { x: DX + 2.32, z: -6.52, walk: .5 }],
-      [1410, { walk: 0, kneel: .7, lean: .36, rF: .42, rD: .4, contact: .7, headX: .3 }],
+      [1350, { x: DX + 1.5, z: -4.55, yaw: 55, walk: 1, gait: "nervous", _lin: true }],
+      [1385, { x: DX + 1.95, z: -5.85, yaw: 95, gait: "cautious", _lin: true }],
+      [1410, { x: DX + 2.25, z: -6.05, yaw: 108, walk: 0, kneel: .7, lean: .36, rF: .44, rD: .38, contact: .7, headX: .3 }],
       [1440, { rF: .3, rD: .3, contact: .3 }],
       [1500, { kneel: 0, x: DX + .7, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12 }],
       [1560, { headY: -30, pupil: -5, y: .12 }],
@@ -4613,12 +4659,13 @@
       [2040, { lean: .22, knees: .15, torsoZ: 0, mouth0: 0, headX: .2 }],
       [2100, { x: DX - 1.95, z: -9.75, yaw: 205, walk: .7, gait: "cautious", y: .3, lF: .3, lD: .3, contact: .5 }],
       [2160, { walk: 0, headY: 34, pupil: 6 }],
-      [2210, { x: DX - 2.2, z: -10.15, kneel: .8, lean: .34, lF: .44, lD: .34, contact: .6, headX: .36 }],
-      [2260, { kneel: 0, z: -10.85, walk: .8, gait: "cautious", y: .28, lF: .1, lD: .46, contact: 0 }],
-      [2310, { yaw: 110, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
+      [2210, { x: DX - 2.48, z: -10.02, yaw: 138, kneel: .8, lean: .34, lF: .44, lD: .34, rF: .42, rD: .36, contact: .6, headX: .36 }],
+      [2240, { x: DX - 2.3, z: -10.55, yaw: 172, kneel: .35 }],
+      [2260, { kneel: 0, x: DX - 2.05, z: -10.95, yaw: 182, walk: .8, gait: "cautious", y: .26, lF: .1, lD: .46, contact: 0 }],
+      [2310, { x: DX - 2.02, z: -11.3, y: .29, yaw: 18, kneel: .7, lean: .32, rF: .44, rD: .38, lF: .42, lD: .4, contact: .65, headX: .34 }],
       /* step OFF platform 5 before dropping: root y holds until the
          footprint is cleared, then steps down beside the lantern */
-      [2328, { kneel: 0, yaw: 140, x: DX - 2.66, z: -11.4, y: .29 }],
+      [2328, { kneel: 0, yaw: 118, x: DX - 2.45, z: -11.55, y: 0 }],
       [2352, { yaw: 142, x: DX - 2.75, z: -11.75, y: 0, headX: -.06, wide: 1.08 }],
       [2400, { headX: .14, sad: .55 }],
       [2470, { x: DX - 3.25, z: -11.35, yaw: 252, walk: 1, gait: "cautious", headX: -.1 }],
@@ -4634,12 +4681,14 @@
       [3000, { headX: .2, sad: .8 }],
       [3060, { yaw: 150, headX: -.08, browL: .9, mouth0: .06 }],
       [3120, { headX: .06 }],
-      [3180, { yaw: 6, eyesShut: .25, headX: .22, sad: 1, tear: .8, shoulder: .06 }],
-      [3240, { yaw: 150, headX: .34, gaze: 4, tear: .3 }],
-      [3270, { x: DX - 2.9, z: -11.55, yaw: 215, walk: .8, gait: "cautious" }],
-      [3300, { x: DX - 3.52, z: -11.12, yaw: 260, walk: .8, gait: "cautious" }],
-      [3340, { walk: 0, headY: 26, pupil: 5 }],
-      [3390, { rF: .42, rD: .3, contact: .8, lean: .2, headX: .24 }],
+      [3145, { x: DX - 2.88, z: -10.5, yaw: 96, kneel: .5, lean: .3, headX: .36, rF: .4, rD: .42, contact: .5, eyesShut: .2 }],
+      [3180, { yaw: 92, kneel: .85, lean: .4, eyesShut: .3, headX: .48, sad: 1, tear: .8, shoulder: .06 }],
+      [3240, { yaw: 122, kneel: .5, headX: .34, gaze: 4, tear: .3 }],
+      [3270, { x: DX - 2.95, z: -11.35, yaw: 222, kneel: 0, walk: .8, gait: "cautious" }],
+      [3300, { x: DX - 3.52, z: -11.12, yaw: 256, walk: .5, gait: "cautious" }],
+      [3318, { yaw: 158, walk: 0, headY: -6, pupil: -4, wide: 1.14 }],
+      [3348, { yaw: 254, headY: 8, pupil: 3, rF: .48, rD: .16, contact: .75, lean: .2, curlR: .55, spreadR: .25, headX: .26 }],
+      [3390, { yaw: 250, rF: .44, rD: .3, contact: .85, lean: .16, headX: .24 }],
       /* route south of the pillar base, then step UP onto the dais */
       [3420, { x: DX - 2.9, z: -11.55, yaw: 205, walk: 1, gait: "cautious", rF: .3, rD: .36, contact: .5 }],
       [3460, { x: DX - 2.3, z: -10.75, y: 0, yaw: 190, walk: .8, gait: "cautious" }],
@@ -4667,16 +4716,16 @@
 
     /* LUCIEN — violet, and only violet */
     var lucienTrack = makeTrack(Object.assign({}, humanBase, {
-      x: DX + .35, y: .13, z: -.55, yaw: 178, lean: .02, headX: .02, headY: -6, sad: -.3,
+      x: DX + .7, y: .13, z: -.62, yaw: 178, lean: .02, headX: .02, headY: -6, sad: -.3,
       browK: .35, wide: .98, pupil: -2, aura: .7, palm: .2, rF: .22, rD: .34, curlR: .3, spreadR: .7
     }), [
       [1, {}],
       /* threshold silhouette: climbs the door steps to the top step,
          outside the sealed slab; he never crosses z=-1.95 */
-      [3940, { aura: .15, x: DX + .35, z: -.55, y: .13 }],
-      [3965, { z: -.82, y: .25, walk: 1 }],
-      [3985, { z: -1.18, y: .37, walk: 1 }],
-      [4020, { aura: 1.25, palm: .85, rF: .44, rD: .18, lean: .06, z: -1.35, y: .37, walk: 1 }],
+      [3940, { aura: .15, x: DX + .7, z: -.62, y: .13 }],
+      [3965, { z: -1.02, y: .25, walk: 1 }],
+      [3985, { z: -1.32, y: .37, walk: 1 }],
+      [4020, { aura: 1.3, palm: .9, rF: .44, rD: .16, lean: .06, x: DX + .7, z: -1.45, y: .37, walk: 0 }],
       [4080, { aura: 1.05, palm: .4, rF: .3, rD: .3, walk: 0 }],
       [4200, { aura: 1.15 }],
       [4260, { aura: 1.7, palm: .9, lean: .08 }],
@@ -4695,55 +4744,65 @@
       [360, { walk: 0, sit: .6 }],
       [450, { x: DX + 1.15, z: -5.35, yaw: 120, walk: 1, sit: 0 }],
       [480, { walk: 0, sit: .8, headY: -24 }],
-      [545, { lie: .55, ear: .95, tremble: .9, glow: .08 }],
+      [545, { lie: .55, ear: .95, tremble: .9, glow: 0 }],
       [600, { lie: .3, tremble: .5, glow: 0 }],
       [720, { sit: .7, headY: 18 }],
-      [800, { x: DX + 2.32, z: -6.45, yaw: 92, walk: 1, sit: 0, headX: .3, glow: .38 }],
-      [860, { walk: 0, lie: .2, headX: .42, glow: .35 }],
-      [960, { sit: .6, headY: -30, glow: .3 }],
+      [800, { x: DX + 2.32, z: -6.45, yaw: 92, walk: 1, sit: 0, headX: .3, glow: 0 }],
+      [860, { walk: 0, lie: .2, headX: .42, glow: 0 }],
+      [960, { sit: .38, headY: -30, glow: 0 }],
+      [1010, { x: DX + 2.25, z: -7.08, yaw: 62, sit: .5, headY: -18 }],
       [1080, { lie: .4, tremble: .45 }],
-      [1200, { sit: .5, ear: .3, glow: .18 }],
-      [1260, { x: DX + 1.72, z: -2.92, yaw: 6, walk: 1, sit: 0, tremble: .7, glow: .25 }],
-      [1310, { walk: 0, lie: .3, ear: .9, glow: .3 }],
-      [1380, { x: DX + 2.32, z: -6.45, yaw: 92, walk: 1, lie: 0, glow: .35 }],
+      [1200, { sit: .5, ear: .3, glow: 0 }],
+      [1225, { x: DX + 2.05, z: -5.2, yaw: 28, walk: 1, sit: 0, lie: 0, tremble: .7, glow: 0 }],
+      [1275, { x: DX + 1.85, z: -3.6, yaw: 12, walk: 1 }],
+      [1310, { x: DX + 1.72, z: -2.92, yaw: 6, walk: 0, lie: .3, ear: .9, tremble: .7, glow: 0 }],
+      [1355, { x: DX + 2.1, z: -5.05, yaw: 38, walk: 1, lie: 0, sit: 0, glow: 0 }],
+      [1400, { x: DX + 2.35, z: -7.18, yaw: 58, walk: 0, sit: .45, headX: .3 }],
       [1410, { walk: 0, headX: .44, paw: 1 }],
-      [1440, { sit: .5 }],
-      [1560, { x: DX + .25, z: -6.85, yaw: 205, walk: 1, sit: 0, glow: .2 }],
-      [1620, { x: DX - 1.15, z: -6.95, walk: 0, sit: .7, headY: 24, glow: .25 }],
+      [1440, { sit: .55 }],
+      [1560, { x: DX + .25, z: -6.85, yaw: 205, walk: 1, sit: 0, glow: 0 }],
+      [1620, { x: DX - 1.15, z: -6.95, walk: 0, sit: .7, headY: 24, glow: 0 }],
       [1680, { tremble: .6 }],
-      [1740, { x: DX - 2.05, z: -7.2, y: .55, yaw: 190, walk: .6, sit: 0, lie: .15, glow: .35 }],
-      [1800, { x: DX - 2.38, y: 1.32, z: -7.25, yaw: 186, walk: 0, lie: .45, tailCurl: 1, tremble: .3 }],
-      [1860, { z: -8.2, y: 1.6 }],
-      [1920, { z: -8.8, y: 1.62 }],
-      [1980, { z: -9.3, y: 1.35, tremble: .9, ear: .9, glow: .35 }],
-      [2040, { y: 1.55, tremble: .45 }],
-      [2160, { x: DX - 1.95, z: -9.75, y: 1.58 }],
-      [2210, { x: DX - 2.2, z: -10.2, y: .32, lie: .25, sit: .4, tremble: .5, glow: .4 }],
-      [2310, { x: DX - 2.25, z: -10.75, y: .3, walk: .7, sit: 0, lie: 0 }],
-      [2328, { x: DX - 2.45, z: -11.3, y: .3, yaw: 150, walk: .7 }],
-      [2342, { x: DX - 2.75, z: -11.38, y: .29, yaw: 120, walk: .5 }],
-      [2352, { x: DX - 2.95, z: -11.35, y: 0, yaw: 95, walk: 0, sit: .7, glow: .35 }],
-      [2400, { glow: .3, headY: -20 }],
-      [2520, { x: DX - 2.95, z: -11.75, yaw: 250, walk: 1, sit: 0, glow: .3 }],
-      [2640, { walk: 0, sit: .8, glow: .3 }],
-      [2760, { lie: .4, glow: .32 }],
-      [2790, { x: DX - 2.6, z: -11.2, yaw: 0, walk: 1, lie: 0, glow: .35 }],
-      [2820, { x: DX - 2.45, z: -10.55, yaw: 30, walk: 1, lie: 0, ear: .8, glow: .35 }],
+      [1695, { x: DX - 1.72, z: -7.58, yaw: 232, walk: 1, sit: 0, lie: 0, glow: 0 }],
+      [1740, { x: DX - 2.52, z: -7.32, y: .52, yaw: 196, walk: .5, sit: 0, lie: .12, glow: 0 }],
+      [1775, { x: DX - 2.42, y: 1.05, z: -7.26, yaw: 188, lie: .35, tailCurl: 1 }],
+      [1800, { x: DX - 2.33, y: 1.61, z: -7.22, yaw: 184, walk: 0, lie: .45, tailCurl: 1, tremble: .3 }],
+      [1860, { x: DX - 2.33, z: -8.2, y: 1.6 }],
+      [1920, { x: DX - 2.33, z: -8.8, y: 1.62 }],
+      [1980, { x: DX - 2.33, z: -9.3, y: 1.52, tremble: .9, ear: .9, glow: 0 }],
+      [2040, { y: 1.58, tremble: .45 }],
+      [2160, { x: DX - 2.08, z: -9.75, y: 1.6 }],
+      [2210, { x: DX - 1.85, z: -10.38, y: .3, yaw: 158, lie: .15, sit: .5, tremble: .5, glow: 0 }],
+      [2260, { sit: .65, headY: -18 }],
+      [2310, { x: DX - 1.92, z: -10.88, y: .52, yaw: 178, walk: .5, sit: 0, lie: .2 }],
+      [2328, { x: DX - 2.32, z: -11.32, y: .34, yaw: 150, walk: .6 }],
+      [2352, { x: DX - 2.95, z: -11.35, y: 0, yaw: 95, walk: 0, sit: .7, glow: .12 }],
+      [2400, { glow: 0, headY: -20 }],
+      [2520, { x: DX - 2.95, z: -11.75, yaw: 250, walk: 1, sit: 0, glow: 0 }],
+      [2640, { walk: 0, sit: .8, glow: 0 }],
+      [2760, { lie: .4, glow: 0 }],
+      [2790, { x: DX - 2.6, z: -11.2, yaw: 0, walk: 1, lie: 0, glow: 0 }],
+      [2820, { x: DX - 2.45, z: -10.55, yaw: 30, walk: 1, lie: 0, ear: .8, glow: 0 }],
       [2880, { walk: 0, lie: .35, tremble: .5 }],
       [3000, { ear: .95, headY: -34 }],
-      [3120, { tremble: .6, glow: .45 }],
-      [3180, { headY: 28, ear: .4, glow: .45 }],
-      [3240, { lie: .5, eyeOpen: .7, glow: .45 }],
-      [3360, { sit: .6, headY: -18, glow: .32 }],
-      [3385, { x: DX - 2.0, z: -9.85, y: .28, yaw: 178, walk: 1, sit: 0, glow: .35 }],
-      [3405, { x: DX - 1.75, z: -9.55, y: .3, yaw: 178, walk: 1, sit: 0, glow: .35 }],
-      [3440, { x: DX - 1.15, z: -9.0, y: .3, yaw: 178, walk: 1, sit: 0, glow: .35 }],
-      [3480, { x: DX - .35, z: -8.55, y: .3, yaw: 178, walk: 1, sit: 0, glow: .35 }],
-      [3540, { walk: 0, sit: .8, glow: .35, y: .3 }],
-      [3840, { glow: .3, lie: .3, y: .3 }],
-      [3960, { x: DX - .4, z: -8.75, y: .3, sit: .5, glow: .32 }],
+      [3120, { x: DX - 2.32, z: -10.78, yaw: 262, lie: .45, headY: 14, tremble: .5, glow: 0 }],
+      [3180, { headY: 8, ear: .4, lie: .5, glow: 0 }],
+      [3240, { lie: .5, eyeOpen: .7, headY: 6, glow: 0 }],
+      [3275, { x: DX - 2.62, z: -11.25, yaw: 218, walk: 1, lie: 0, sit: 0, eyeOpen: 1 }],
+      [3312, { x: DX - 2.82, z: -11.78, yaw: 248, walk: 0, sit: .65, headY: -14 }],
+      [3360, { sit: .65, headY: -22, glow: 0 }],
+      [3378, { x: DX - 2.45, z: -10.85, yaw: 185, walk: 1, sit: 0 }],
+      [3385, { x: DX - 2.0, z: -9.85, y: .28, yaw: 178, walk: 1, sit: 0, glow: 0 }],
+      [3405, { x: DX - 1.75, z: -9.55, y: .3, yaw: 178, walk: 1, sit: 0, glow: 0 }],
+      [3440, { x: DX - 1.15, z: -9.0, y: .3, yaw: 178, walk: 1, sit: 0, glow: 0 }],
+      [3480, { x: DX - .35, z: -8.55, y: .3, yaw: 178, walk: 1, sit: 0, glow: 0 }],
+      [3540, { walk: 0, sit: .8, glow: 0, y: .3 }],
+      [3840, { glow: 0, lie: .3, y: .3 }],
+      [3905, { x: DX - 1.02, z: -8.12, y: .3, yaw: 196, walk: 1, sit: 0, lie: 0 }],
+      [3960, { x: DX - 1.58, z: -8.42, y: .3, yaw: 172, walk: 0, sit: .7, glow: 0 }],
+      [4050, { x: DX - 1.42, z: -8.88, yaw: 24, sit: .35, lie: .15 }],
       [4020, { ear: .95, tremble: .8, headY: -28 }],
-      [4140, { x: DX - .15, z: -8.6, y: .3, yaw: 10, walk: .8, sit: 0, glow: .35 }],
+      [4140, { x: DX - 1.02, z: -8.58, y: .3, yaw: 16, walk: .8, sit: 0, lie: 0, glow: 0 }],
       [4200, { walk: 0, lie: .35, tremble: .5 }],
       [4320, { ear: .8, headY: -20 }]
     ]);
@@ -4766,48 +4825,48 @@
       [720, DX + 2.39, 1.92, -2.85, DX + 1.0, 1.5, -6.4],
       [721, DX + 2.6, 2.05, -3.4, DX + 3.4, 1.5, -6.2],
       [840, DX + 2.45, 1.92, -3.15, DX + 3.4, 1.5, -6.2],
-      [841, DX + 1.55, 1.15, -7.85, DX + 2.45, 0.55, -6.55],
-      [960, DX + 1.7, 1.05, -7.7, DX + 2.45, 0.55, -6.55],
-      [961, DX + 1.55, 1.9, -3.95, DX + 2.75, 1.45, -6.6],
-      [1080, DX + 1.45, 1.85, -3.8, DX + 2.75, 1.45, -6.6],
+      [841, DX + 0.55, 1.12, -8.2, DX + 2.35, 0.62, -6.5],
+      [960, DX + 0.75, 1.05, -8.05, DX + 2.38, 0.6, -6.52],
+      [961, DX + 0.55, 1.8, -6.5, DX + 2.65, 1.5, -6.6],
+      [1080, DX + 0.7, 1.72, -6.55, DX + 2.6, 1.45, -6.6],
       [1081, DX + 2.75, 2.05, -3.55, DX + 2.0, 1.3, -6.3],
       [1200, DX + 2.6, 1.92, -3.35, DX + 2.0, 1.3, -6.3],
-      [1201, DX + 2.5, 2.05, -5.2, DX + 1.2, 1.3, -3.6],
-      [1320, DX + 2.4, 1.92, -3.6, DX + 1.05, 1.35, -2.7],
-      [1321, DX + 2.5, 2.05, -3.6, DX + 1.6, 1.0, -5.2],
-      [1440, DX + 2.35, 1.92, -3.35, DX + 2.35, 0.85, -6.55],
+      [1201, DX + 4.25, 2.2, -6.35, DX + 0.75, 1.2, -3.6],
+      [1320, DX + 4.05, 2.1, -5.0, DX + 0.65, 1.25, -2.75],
+      [1321, DX + 1.95, 2.25, -7.95, DX + 1.7, 0.95, -4.7],
+      [1440, DX + 0.4, 1.6, -8.35, DX + 2.2, 0.72, -6.5],
       [1441, DX + 2.8, 2.05, -3.4, DX + 0.2, 1.2, -7.6],
       [1560, DX + 2.58, 1.92, -3.05, DX + 0.2, 1.2, -7.6],
       [1561, DX + -0.4, 2.05, -4.6, DX + -2.1, 1.0, -7.4],
       [1680, DX + -0.37, 1.92, -4.25, DX + -2.1, 1.0, -7.4],
-      [1681, DX + -0.95, 1.7, -5.55, DX + -2.25, 1.25, -7.2],
-      [1800, DX + -0.88, 1.62, -5.35, DX + -2.25, 1.25, -7.2],
+      [1681, DX + -4.75, 1.85, -6.15, DX + -2.25, 0.98, -7.25],
+      [1800, DX + -4.6, 1.95, -6.35, DX + -2.3, 1.12, -7.25],
       [1801, DX + -5.2, 2.05, -8.6, DX + -2.2, 1.25, -8.6],
       [1920, DX + -4.78, 1.92, -8.25, DX + -2.2, 1.25, -8.6],
       [1921, DX + -4.9, 2.05, -9.8, DX + -2.1, 1.15, -9.3],
       [2040, DX + -4.51, 1.92, -9.45, DX + -2.1, 1.15, -9.3],
       [2041, DX + -4.4, 2.05, -8.9, DX + -1.9, 1.2, -9.8],
       [2160, DX + -4.15, 1.92, -8.65, DX + -1.9, 1.2, -9.8],
-      [2161, DX + -0.55, 1.6, -9.3, DX + -2.15, 0.85, -10.6],
-      [2280, DX + -0.48, 1.52, -9.15, DX + -2.15, 0.85, -10.6],
+      [2161, DX + -5.45, 1.98, -11.3, DX + -2.15, 0.95, -10.6],
+      [2280, DX + -5.35, 1.92, -11.75, DX + -2.25, 0.9, -11.05],
       [2281, DX + -1.15, 1.85, -12.9, DX + -2.65, 0.9, -11.3],
       [2400, DX + -1.05, 1.78, -12.7, DX + -2.65, 0.9, -11.3],
       [2401, DX + -0.85, 2.05, -8.35, DX + -3.6, 1.5, -11.7],
       [2520, DX + -0.78, 1.95, -8.2, DX + -3.6, 1.5, -11.7],
-      [2521, DX + -2.55, 1.8, -12.2, DX + -4.35, 1.32, -11.55],
-      [2640, DX + -2.45, 1.72, -12.05, DX + -4.35, 1.32, -11.55],
-      [2641, DX + -2.05, 1.95, -10.45, DX + -3.55, 1.3, -12.35],
-      [2760, DX + -1.95, 1.88, -10.3, DX + -3.55, 1.3, -12.35],
+      [2521, DX + -2.3, 1.68, -12.65, DX + -4.22, 1.38, -11.5],
+      [2640, DX + -2.42, 1.62, -12.5, DX + -4.22, 1.38, -11.5],
+      [2641, DX + -2.55, 1.72, -13.35, DX + -3.7, 1.28, -12.4],
+      [2760, DX + -2.65, 1.68, -13.2, DX + -3.65, 1.3, -12.42],
       [2761, DX + -1.6, 2.05, -8.2, DX + -2.55, 1.2, -10.75],
       [2880, DX + -1.5, 1.95, -8.05, DX + -2.55, 1.2, -10.75],
-      [2881, DX + -2.1, 2.05, -8.1, DX + -2.55, 1.25, -10.75],
-      [3000, DX + -2.0, 1.92, -7.9, DX + -2.55, 1.25, -10.75],
-      [3001, DX + -2.9, 2.05, -6.0, DX + -0.6, 1.9, -8.8],
-      [3120, DX + -2.75, 1.92, -5.85, DX + -0.6, 1.9, -8.8],
-      [3121, DX + -3.9, 2.35, -8.6, DX + -2.65, 0.8, -10.65],
-      [3240, DX + -3.75, 2.25, -8.45, DX + -2.6, 0.78, -10.62],
-      [3241, DX + -2.55, 1.85, -11.9, DX + -4.18, 1.5, -11.48],
-      [3360, DX + -2.45, 1.78, -11.8, DX + -4.18, 1.5, -11.48],
+      [2881, DX + 2.35, 1.98, -11.25, DX + -0.9, 1.15, -8.6],
+      [3000, DX + 2.2, 1.92, -10.95, DX + -0.85, 1.18, -8.55],
+      [3001, DX + -4.95, 1.95, -8.95, DX + -1.15, 1.5, -10.35],
+      [3120, DX + -4.85, 1.9, -9.1, DX + -1.1, 1.55, -10.4],
+      [3121, DX + -0.65, 1.6, -8.85, DX + -2.6, 0.68, -10.65],
+      [3240, DX + -0.8, 1.52, -9.0, DX + -2.62, 0.64, -10.68],
+      [3241, DX + -2.2, 1.7, -12.75, DX + -4.05, 1.48, -11.45],
+      [3360, DX + -2.32, 1.64, -12.6, DX + -4.02, 1.5, -11.42],
       [3361, DX + 2.2, 2.05, -5.8, DX + -0.5, 1.9, -9.8],
       [3480, DX + 2.02, 1.92, -5.45, DX + -0.5, 1.9, -9.8],
       [3481, DX + 2.0, 2.05, -6.0, DX + -0.7, 1.6, -9.6],
@@ -4816,12 +4875,12 @@
       [3720, DX + 2.12, 1.92, -5.85, DX + -0.6, 1.8, -9.9],
       [3721, DX + 1.8, 2.05, -6.4, DX + -0.7, 1.6, -9.7],
       [3840, DX + 1.66, 1.92, -6.05, DX + -0.7, 1.6, -9.7],
-      [3841, DX + 1.4, 2.05, -6.8, DX + -1.1, 1.0, -9.2],
-      [3960, DX + 1.29, 1.92, -6.45, DX + -1.1, 1.0, -9.2],
-      [3961, DX + 3.05, 2.0, -6.15, DX + 0.15, 1.5, -2.3],
-      [4080, DX + 2.35, 1.95, -7.0, DX + -0.1, 1.4, -4.9],
-      [4081, DX + 2.6, 2.05, -9.8, DX + -0.5, 1.35, -5.2],
-      [4200, DX + 2.4, 1.92, -9.55, DX + -0.5, 1.35, -5.2],
+      [3841, DX + 0.4, 1.6, -7.3, DX + -1.05, 0.88, -8.85],
+      [3960, DX + 0.22, 1.5, -7.55, DX + -1.08, 0.85, -8.88],
+      [3961, DX + 2.95, 1.95, -6.35, DX + 0.72, 1.5, -2.05],
+      [4080, DX + 2.6, 2.05, -7.65, DX + -0.25, 1.28, -5.7],
+      [4081, DX + 2.95, 2.25, -10.65, DX + -0.45, 1.32, -6.5],
+      [4200, DX + 2.8, 2.18, -10.35, DX + -0.42, 1.34, -6.35],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
       [4320, DX + 1.10, 1.92, -5.55, DX + -0.45, 1.25, -8.2]
       ].map(function (k) {
@@ -4839,7 +4898,7 @@
        tracks are unaudited, enabling it there is a separate audit. */
     function doorAngleAt(f) {
       return K(f, [[1, 1.52], [1200, 1.52], [1285, .55], [1320, 0],
-                   [3960, 0], [4010, .16], [4080, .3], [4320, .3]]);
+                   [3960, 0], [4010, .3], [4080, .42], [4320, .42]]);
     }
     function archPoseAt(f) {
       var a = ss((f - 2420) / 95);
@@ -4908,8 +4967,10 @@
         obb("case-pedestal", -4.35, -11.55, .36, .36, .65, 0, .955);
         obb("case-slab", -4.35, -11.55, .42, .42, .65, .945, 1.035);
         obb("case-glass", -4.35, -11.55, .31, .31, .65, 1.04, 1.76);
-        var lidY = 1.79 + K(f, [[1, 0], [3260, 0], [3315, .34], [4320, .34]]);
-        obb("case-lid", -4.35, -11.55, .35, .35, .65, lidY - .035, lidY + .035);
+        var lidOpen = K(f, [[1, 0], [3260, 0], [3315, 1], [4320, 1]]);
+        obb("case-lid", -4.35 - .34 * lidOpen, -11.55 + .1 * lidOpen,
+            .35 - .27 * lidOpen, .35, .65,
+            1.755 - .42 * lidOpen, 1.825 + .05 * lidOpen);
       }
       var cy = crystalYAt(f);
       cyl("crystal", 0, -10.2, .52, cy - 1.38, cy + 1.38);
@@ -5065,9 +5126,11 @@
       var attach = ss((f - 1760) / 45) * (1 - ss((f - 2140) / 60));
       if (attach > 0) {
         var yr = kp.yaw * DEG;
-        var sx = kp.x - Math.cos(yr) * .3, sz = kp.z + Math.sin(yr) * .3;
+        /* fox settles on the west/left shoulder: bandage side to the
+           B15-B19 west camera, root within .19 m of the shoulder joint */
+        var sx = kp.x + Math.cos(yr) * .13, sz = kp.z - Math.sin(yr) * .13;
         fp.x = lerp(fp.x, sx, attach); fp.z = lerp(fp.z, sz, attach);
-        fp.y = lerp(fp.y || 0, (kp.y || 0) + 1.34, attach);
+        fp.y = lerp(fp.y || 0, (kp.y || 0) + 1.32, attach);
         fp.yaw = lerp(fp.yaw, kp.yaw, attach);
         fp.lie = Math.max(fp.lie || 0, attach * .5);
       }
@@ -5196,8 +5259,10 @@
       var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
       /* authored close shots (fox/panel/case/door) get little or no
          formula drift: it fought their clearance and framing */
-      var W8 = { 7: [.12, .4], 10: [.05, .5], 11: [.15, .6], 14: [.2, .6],
-                 18: [.2, .6], 21: [0, .3], 26: [.08, .4], 27: [0, .3], 33: [0, .3] }[beat];
+      var W8 = { 7: [0, .25], 8: [0, .2], 10: [0, .2], 11: [0, .2],
+                 14: [0, .2], 18: [0, .2], 21: [0, .15], 22: [0, .2],
+                 24: [0, .2], 25: [0, .2], 26: [0, .2], 27: [0, .15],
+                 32: [0, .2], 33: [0, .15], 34: [0, .2] }[beat];
       var blend = W8 ? W8[0] : .3, orbitK = W8 ? W8[1] : 1;
       o.tx = lerp(o.tx, mx, blend); o.tz = lerp(o.tz, mz, blend);
       o.ty = lerp(o.ty, 1.22, blend ? .25 : 0);
@@ -5209,7 +5274,7 @@
       var push = 1 - prog * .07 * orbitK;
       o.px = o.tx + (dx * ca - dz * sa) * push;
       o.pz = o.tz + (dx * sa + dz * ca) * push;
-      o.py += Math.sin(prog * Math.PI) * .12;
+      o.py += Math.sin(prog * Math.PI) * .12 * (W8 ? .35 : 1);
       return o;
     };
     scene.add(fill.target); scene.add(faceKey.target);
@@ -5386,7 +5451,8 @@
       var base = KC(f, [[1,46],[240,42],[360,44],[600,40],[840,38],[1080,40],[1320,44],
         [1560,46],[1920,42],[2400,40],[2880,38],[3240,36],[3600,40],[3960,42],[4320,36]]);
       var beat = beatOf(clamp(Math.round(f),1,4320));
-      var over = { 7: 34, 14: 38, 18: 36, 21: 34, 26: 33, 27: 31 }[beat];
+      var over = { 7: 34, 10: 42, 11: 40, 14: 38, 18: 38, 21: 34, 22: 36,
+                   25: 40, 26: 34, 27: 32, 32: 34, 33: 42, 34: 40 }[beat];
       if (over == null) return base;
       var prog = ((f - 1) % 120) / 120;
       return lerp(base, over, prog);
@@ -5661,7 +5727,8 @@
           scroll: { visible: true, pos: _qaPos(ep2.scroll),
                     scaleX: ep2.scroll.scale.x },
           archive: { visible: ep2.archive.visible, pos: _qaPos(ep2.archive),
-                     rotY: ep2.archive.rotation.y },
+                     rotY: ep2.archive.rotation.y,
+                     tubes: (ep2.tubeCentres || []).map(function (t) { return _qaPos(t); }) },
           map: { visible: ep2.map.visible, pos: _qaPos(ep2.map),
                  scaleX: ep2.map.scale.x, aurel: ep2.aurel.material.opacity },
           drawer: { visible: true, pos: _qaPos(ep2.drawer) },

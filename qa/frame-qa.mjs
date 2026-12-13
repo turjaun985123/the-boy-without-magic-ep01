@@ -492,6 +492,33 @@ function analyse(S) {
     flush();
   }
   report.collision = coll;
+
+  // ---- director round 2 guards ----
+  // Fox glow law: 0 everywhere, single 0.12 pulse in beat 20 only.
+  S.forEach((smp, i) => {
+    const f = i + 1, gl = smp.pose?.fox?.glow ?? 0;
+    const inPulse = f >= 2281 && f <= 2400;
+    if (gl > 0.125 || (gl > 0.005 && !inPulse))
+      find("FAIL", "fox-glow-law", f,
+        `fox glow ${gl.toFixed(3)} outside beat-20 0.12 pulse allowance`);
+  });
+  // Case/tube clearance: no archive tube centre within 0.80 m (XZ,
+  // y-overlapping the glass) of the case centre while both visible —
+  // a tube on that line reads as passing through the glass case.
+  let worstTube = null;
+  S.forEach((smp, i) => {
+    const cs = smp.props?.case, tubes = smp.props?.archive?.tubes;
+    if (!cs?.visible || !smp.props?.archive?.visible || !tubes) return;
+    for (const t of tubes) {
+      if (t[1] < 0.75 || t[1] > 2.05) continue; // glass band y1.04-1.76 + tube r
+      const d = Math.hypot(t[0] - cs.pos[0], t[2] - cs.pos[2]);
+      if (!worstTube || d < worstTube.d) worstTube = { d, frame: i + 1 };
+    }
+  });
+  report.caseTubeClearance = worstTube;
+  if (worstTube && worstTube.d < 0.8)
+    find("FAIL", "case-tube-clearance", worstTube.frame,
+      `archive tube centre ${worstTube.d.toFixed(2)}m from case centre (<0.80m, reads through glass)`);
 }
 
 // ---------- report ----------
