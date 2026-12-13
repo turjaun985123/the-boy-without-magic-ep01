@@ -142,3 +142,71 @@ arch-shoulder facade under-coverage noted in code; Ep1 not yet
 sharing the layer; full 72-shot restage not done — convicted beats
 re-authored to director clearances, director review loop next.
 No merge, no final render in this wave.
+
+## Director round 2 (blockers B08/B11/B12/B15/B19/B22/B27/B28/B34)
+
+Commits `a8d5be6`, `3f64175`, `cec8af1`, `e139639`, `a083420`,
+`e52d118` on `episode-02-collision-director`. QA workflow green on
+every push: 49143436150, 49144701841, 49145881102, 49146940579,
+49148213627, 49149336178 (ep01 + ep02 legs). Frame QA is
+`continue-on-error`; its FAIL count went 93 (director baseline,
+run 49141463857) → 220 → 140 → 91 → 119 → 85 → **84 FAIL /
+1235 WARN** (run 49149336178, artifact `ep02-qa-35`, 135 contact
+stills: 6/beat on 8/11/12/15/19/22/27/28/34). Remaining FAILs are
+sole-slide (43 runs), sole-penetration frames and 4 joint pops;
+no camera, yaw-spin, occlusion, fox-attach, glow-law or
+case/tube FAILs remain. The green headline must still not be
+quoted without the frame-QA line above.
+
+Collision numbers, run 49149336178 (`frame-report.json`), all
+4320 frames: **max penetration post-resolve 0, authored 0**;
+max resolver correction 0.065 m (Lucien door-steps support raise;
+Kael/fox/camera correction 0 on every frame); camera surface
+distance min 0.375 m (rule ≥0.35); no M22 occlusion runs.
+
+What changed: B08 bandage-side two-shot insert (Kael kneels NW of
+fox, panel in frame, cloak clear); B11 wide lane shot (door +
+dart + stop, fox lane offset east of Kael); B12 lead-back wide
+into panel two-shot, fox beside not under Kael, opaque; B15 west
+side angle, forearm offer, fox climbs to the west/left shoulder
+(attach offset .13 m, lean/knees-compensated — fox-shoulder
+0.29 m FAIL → 0.14 m WARN); B19 west side two-shot, fox set on
+slab east of Kael, both-hands lift-across; B22/B28 lower archive
+tube rows removed (empty shelves) + dark backing inside the
+glass so no tube reads through the case, hinged case lid
+(pivot + hinges, collider follows), pendant rebuilt as shaded
+gold crescent (horns up) over an open hand with fingers, key as
+shaded steel crescent bow + shaft + two teeth, emissive ≤0.55
+(was blown white U/Y), staged B28 take: fox-check turn, hand
+enters over the open lid to the bow, key lifts to y1.98 clear of
+the glass before travelling to the hand; B27 off the pillar
+axis, Kael kneels beside (not over) the fox, forehead near fox,
+bandage to camera, lantern set down before the beat; B34 Lucien
+centred in the door crack (door cracks to 0.42 rad, never
+opens, never crosses z=-1.95), violet strike on the crack,
+camera pulls wide to include Kael/map/fox reaction; B35/B26
+headroom/distance pass; authored camera beats are linear
+(`_lin`, no hermite neighbour-tangent whip) with formula drift
+off. Notes: B09 memory image dark guardian on pale ash, normal
+blending; B23 scroll profile shot, scroll moved clear of insert
+sightlines; B25 wide hide+seam frame, seam strengthened; B33
+closer key/drawer insert, fox sits upright beside Kael. Gait:
+stride matched to root speed and walk amplitude proportional
+to speed (sole-slide B11 peak 2.06 → 1.04 m/s, knee pops
+20 → 2).
+
+**Fox glow floor removed.** Track glow = 0 everywhere except the
+single 0.12 pulse in beat 20; `poseFox` clamps to .12; frame QA
+guards it (`fox-glow-law`) plus `case-tube-clearance`.
+Readability is staging: opaque darker fur, bandage-side camera,
+soft key/rim light on the fox, darker backing. Style-bible §4/§9
+updated accordingly; the earlier report section claiming a
+.35–.45 glow floor is superseded by this round.
+
+Honest residuals for director re-review: sole-slide FAIL runs
+remain (43, worst B28 2.03 m/s), sole penetration frames in
+beats 19/20, 4 joint pops, fox-shoulder WARN 0.14 m, Lucien
+silhouette in the crack is narrow (violet sliver + strike read,
+full figure does not), B22 Kael head still occupies the left
+third beside (not over) the case. No merge, no final render in
+this round.
