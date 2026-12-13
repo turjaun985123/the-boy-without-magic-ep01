@@ -4086,7 +4086,7 @@
       ep2.violetSeam = glowSprite(0x9a5cff, 3.3, .68, 0);
       ep2.violetSeam.position.set(0, .14, -1.8); doorSet.add(ep2.violetSeam);
       ep2.violetLight = new THREE.PointLight(0x9a5cff, 0, 8, 2);
-      ep2.violetLight.position.set(0, 1.6, -1.2); doorSet.add(ep2.violetLight);
+      ep2.violetLight.position.set(.55, 1.7, -1.05); doorSet.add(ep2.violetLight);
       ep2.spell = glowSprite(0xb07fff, 2.7, 2.7, 0);
       ep2.spell.position.set(.98, 1.9, -2.38); doorSet.add(ep2.spell);
     })();
@@ -4652,7 +4652,7 @@
       [1385, { x: DX + 1.95, z: -5.85, yaw: 95, gait: "cautious", _lin: true }],
       [1410, { x: DX + 2.25, z: -6.05, yaw: 108, walk: 0, kneel: .7, lean: .36, rF: .44, rD: .38, contact: .7, headX: .3 }],
       [1440, { rF: .3, rD: .3, contact: .3 }],
-      [1500, { kneel: 0, x: DX + .7, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12 }],
+      [1500, { kneel: 0, x: DX + .55, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12 }],
       [1560, { headY: -30, pupil: -5, y: .12 }],
       [1620, { x: DX - 2.2, z: -7.15, y: .29, yaw: 180, walk: .6, gait: "cautious", headX: .42, gaze: 5, rF: .24, rD: .36 }],
       [1680, { walk: 0, lean: .18, headX: .36 }],
@@ -4723,16 +4723,16 @@
 
     /* LUCIEN — violet, and only violet */
     var lucienTrack = makeTrack(Object.assign({}, humanBase, {
-      x: DX + .7, y: .13, z: -.62, yaw: 178, lean: .02, headX: .02, headY: -6, sad: -.3,
+      x: DX + .55, y: .13, z: -.62, yaw: 178, lean: .02, headX: .02, headY: -6, sad: -.3,
       browK: .35, wide: .98, pupil: -2, aura: .7, palm: .2, rF: .22, rD: .34, curlR: .3, spreadR: .7
     }), [
       [1, {}],
       /* threshold silhouette: climbs the door steps to the top step,
          outside the sealed slab; he never crosses z=-1.95 */
-      [3940, { aura: .15, x: DX + .7, z: -.62, y: .13 }],
+      [3940, { aura: .15, x: DX + .55, z: -.62, y: .13 }],
       [3965, { z: -1.02, y: .25, walk: 1 }],
       [3985, { z: -1.32, y: .37, walk: 1 }],
-      [4020, { aura: 1.3, palm: .9, rF: .44, rD: .16, lean: .06, x: DX + .7, z: -1.45, y: .37, walk: 0 }],
+      [4020, { aura: 1.3, palm: .9, rF: .44, rD: .16, lean: .06, x: DX + .55, z: -1.45, y: .37, walk: 0 }],
       [4080, { aura: 1.05, palm: .4, rF: .3, rD: .3, walk: 0 }],
       [4200, { aura: 1.15 }],
       [4260, { aura: 1.7, palm: .9, lean: .08 }],
@@ -4760,9 +4760,9 @@
       [1010, { x: DX + 2.25, z: -7.08, yaw: 62, sit: .5, headY: -18 }],
       [1080, { lie: .4, tremble: .45 }],
       [1200, { sit: .5, ear: .3, glow: 0 }],
-      [1225, { x: DX + 2.05, z: -5.2, yaw: 28, walk: 1, sit: 0, lie: 0, tremble: .7, glow: 0 }],
-      [1275, { x: DX + 1.85, z: -3.6, yaw: 12, walk: 1 }],
-      [1310, { x: DX + 1.72, z: -2.92, yaw: 6, walk: 0, lie: .3, ear: .9, tremble: .7, glow: 0 }],
+      [1225, { x: DX + 2.38, z: -5.38, yaw: 24, walk: 1, sit: 0, lie: 0, tremble: .7, glow: 0 }],
+      [1275, { x: DX + 2.18, z: -3.68, yaw: 10, walk: 1 }],
+      [1310, { x: DX + 1.98, z: -2.95, yaw: 6, walk: 0, lie: .3, ear: .9, tremble: .7, glow: 0 }],
       [1355, { x: DX + 2.1, z: -5.05, yaw: 38, walk: 1, lie: 0, sit: 0, glow: 0 }],
       [1400, { x: DX + 2.35, z: -7.18, yaw: 58, walk: 0, sit: .45, headX: .3 }],
       [1410, { walk: 0, headX: .44, paw: 1 }],
