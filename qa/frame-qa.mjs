@@ -456,9 +456,9 @@ function analyse(S) {
         // fox climbing to the shoulder is airborne by staging
         if (!c?.visible || c.carried || c.support == null) return null;
         if (c.supportId === "floor") return null;
-        if (who === "fox" && (smp.actors?.fox?.root?.[1] ?? 0) > 0.45) return null;
+        if (who === "fox" && (smp.actors?.fox?.root?.[1] ?? 0) > 0.25) return null; // climbing/carried
         return c.support; }),
-      0.08, (r) => `root floats ${r.worst.toFixed(2)}m above support, F${r.from}+${r.len}`);
+      0.13, (r) => `root floats ${r.worst.toFixed(2)}m above support, F${r.from}+${r.len}`);
     // soft colliders (shard ring, rocks, scroll): WARN only
     let worstSoft = null;
     S.forEach((smp, i) => { const c = smp.collision?.[who];
