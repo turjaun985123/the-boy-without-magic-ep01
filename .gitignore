@@ -6,3 +6,8 @@ output/
 *.jpg
 .DS_Store
 qa-output/
+
+# Generated audio stems (rebuild with npm run audio:score / audio:mix)
+audio/*.wav
+audio/__pycache__/
+audio/.*-filter.txt
