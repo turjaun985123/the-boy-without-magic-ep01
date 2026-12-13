@@ -4660,6 +4660,7 @@
       x.restore();
       if (f >= 4314) { x.fillStyle = "rgba(0,0,0," + (ss((f - 4314) / 6) * .55) + ")"; x.fillRect(0, 0, W, H); }
       if (f >= 4320) { x.fillStyle = "#000"; x.fillRect(0, 0, W, H); } /* the cut to black */
+      window.__bwmQaGrade = { fadeIn: fadeIn, fadeOut: f >= 4320 ? 1 : (f >= 4314 ? ss((f - 4314) / 6) * .55 : 0) };
     }
     function sizeRenderer() {
       var w = stageEl.clientWidth || 1280;
@@ -4709,6 +4710,123 @@
         x.restore();
       },
       end: function () { sizeRenderer(); }
+    };
+    var _qaV = new THREE.Vector3(), _qaQ = new THREE.Quaternion();
+    function _qaPos(obj) {
+      obj.getWorldPosition(_qaV);
+      return [+_qaV.x.toFixed(4), +_qaV.y.toFixed(4), +_qaV.z.toFixed(4)];
+    }
+    function _qaSole(leg) {
+      /* ankle world pos + rotated sole offset (foot ball centre
+         (0,-.046,.04), radius .052*.56=.029 -> sole ~(0,-.075,.04)) */
+      var p = _qaPos(leg.ankle);
+      leg.ankle.getWorldQuaternion(_qaQ);
+      var o = new THREE.Vector3(0, -.075, .04).applyQuaternion(_qaQ);
+      return [+(p[0] + o.x).toFixed(4), +(p[1] + o.y).toFixed(4),
+              +(p[2] + o.z).toFixed(4)];
+    }
+    function _qaHuman(rig) {
+      var d = 180 / Math.PI;
+      return {
+        visible: rig.root.visible,
+        root: _qaPos(rig.root), torso: _qaPos(rig.torso),
+        head: _qaPos(rig.head.group),
+        shoulderL: _qaPos(rig.armL.sh), shoulderR: _qaPos(rig.armR.sh),
+        elbowL: _qaPos(rig.armL.el), elbowR: _qaPos(rig.armR.el),
+        wristL: _qaPos(rig.armL.wr), wristR: _qaPos(rig.armR.wr),
+        hipL: _qaPos(rig.legL.hip), hipR: _qaPos(rig.legR.hip),
+        kneeL: _qaPos(rig.legL.knee), kneeR: _qaPos(rig.legR.knee),
+        ankleL: _qaPos(rig.legL.ankle), ankleR: _qaPos(rig.legR.ankle),
+        soleL: _qaSole(rig.legL), soleR: _qaSole(rig.legR),
+        angles: {
+          rootYaw: rig.root.rotation.y * d,
+          torsoX: rig.torso.rotation.x * d, torsoY: rig.torso.rotation.y * d,
+          headX: rig.head.group.rotation.x * d,
+          headY: rig.head.group.rotation.y * d,
+          shoulderLX: rig.armL.sh.rotation.x * d,
+          shoulderRX: rig.armR.sh.rotation.x * d,
+          elbowLX: rig.armL.el.rotation.x * d,
+          elbowRX: rig.armR.el.rotation.x * d,
+          hipLX: rig.legL.hip.rotation.x * d,
+          hipRX: rig.legR.hip.rotation.x * d,
+          kneeLX: rig.legL.knee.rotation.x * d,
+          kneeRX: rig.legR.knee.rotation.x * d
+        }
+      };
+    }
+    /* Seek to authored frame f (integer 1..4320), render it exactly as
+       the player does, and return plain-data rig/camera/prop state. */
+    window.__bwmQaSample = function (f) {
+      show(f);
+      scene.updateMatrixWorld(true);
+      var cam = camTrack(frame), kp = kaelTrack(frame), fp = foxTrack(frame);
+      return {
+        frame: frame, beat: beatOf(frame),
+        camera: { pos: _qaPos(camera), target: [cam.tx, cam.ty, cam.tz],
+                  fov: camera.fov },
+        actors: {
+          kael: _qaHuman(kael), lucien: _qaHuman(lucien),
+          elara: { visible: elara.root.visible, root: _qaPos(elara.root) },
+          fox: { visible: fox.root.visible, root: _qaPos(fox.root),
+                 body: _qaPos(fox.body), head: _qaPos(fox.head),
+                 pawFL: _qaPos(fox.legFL.knee), pawFR: _qaPos(fox.legFR.knee),
+                 pawBL: _qaPos(fox.legBL.knee), pawBR: _qaPos(fox.legBR.knee) }
+        },
+        pose: {
+          kael: { walk: kp.walk || 0, kneel: kp.kneel || 0,
+                  knees: kp.knees || 0, yaw: kp.yaw },
+          fox: { walk: fp.walk || 0, lie: fp.lie || 0, sit: fp.sit || 0 }
+        },
+        props: {
+          door: { visible: true, pos: _qaPos(stoneDoor),
+                  rotY: stoneDoor.rotation.y },
+          panel: { visible: true, pos: _qaPos(ep2.panel),
+                   glow: ep2.panelGlow.material.opacity },
+          platforms: ep2.platforms.map(function (p, i) {
+            return { i: i, pos: _qaPos(p), topY: p.position.y + .17,
+                     rotX: p.rotation.x, rotZ: p.rotation.z };
+          }),
+          ledge: { visible: true, pos: _qaPos(ep2.ledge),
+                   topY: ep2.ledge.position.y + .15,
+                   rotZ: ep2.ledge.rotation.z },
+          caseLid: { visible: true, pos: _qaPos(ep2.caseLid),
+                     rotZ: ep2.caseLid.rotation.z },
+          pendant: { visible: ep2.pendant.visible, pos: _qaPos(ep2.pendant) },
+          key: { visible: ep2.key.visible, pos: _qaPos(ep2.key),
+                 parent: ep2.key.parent === ep2.caseGroup ? "case"
+                       : ep2.key.parent === doorSet ? "doorSet" : "other" },
+          scroll: { visible: true, pos: _qaPos(ep2.scroll),
+                    scaleX: ep2.scroll.scale.x },
+          archive: { visible: true, pos: _qaPos(ep2.archive),
+                     rotY: ep2.archive.rotation.y },
+          map: { visible: ep2.map.visible, pos: _qaPos(ep2.map),
+                 scaleX: ep2.map.scale.x, aurel: ep2.aurel.material.opacity },
+          drawer: { visible: true, pos: _qaPos(ep2.drawer) },
+          lantern: { visible: true, pos: _qaPos(ep2.lantern),
+                     glow: ep2.lampGlow.material.opacity },
+          guardian: { visible: ep2.guardian.visible,
+                      pos: _qaPos(ep2.guardian),
+                      opacity: ep2.guardianMat.opacity },
+          crystal: { visible: true, pos: _qaPos(crystal),
+                     emissive: crystal.userData.mat.emissiveIntensity,
+                     light: crystalLight.intensity },
+          violet: { seam: ep2.violetSeam.material.opacity,
+                    light: ep2.violetLight.intensity,
+                    spell: ep2.spell.material.opacity }
+        },
+        grade: window.__bwmQaGrade || null
+      };
+    };
+    /* Fractional-frame sample for the 30 fps render path: renders at
+       exact f (like filmComposite.frame) without show()'s rounding.
+       Used to prove beat-boundary cuts are not smeared at f = x.5. */
+    window.__bwmQaSampleExact = function (f) {
+      renderFrame(f);
+      scene.updateMatrixWorld(true);
+      var cam = camTrack(f);
+      return { frame: f, camera: { pos: _qaPos(camera),
+               target: [cam.tx, cam.ty, cam.tz], fov: camera.fov },
+               kaelRoot: _qaPos(kael.root), foxRoot: _qaPos(fox.root) };
     };
     } /* end of the 3D scene */
 
