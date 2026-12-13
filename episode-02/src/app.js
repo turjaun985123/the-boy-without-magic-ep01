@@ -3602,7 +3602,7 @@
       /* hinged lid: pivot on the back (local -x) edge, never floats */
       ep2.caseLidPivot = new THREE.Group();
       ep2.caseLidPivot.position.set(-.35, 1.79, 0); ep2.caseGroup.add(ep2.caseLidPivot);
-      ep2.caseLid = box(ep2.caseLidPivot, .7, .07, .7, brassMat, .35, 0, 0);
+      ep2.caseLid = box(ep2.caseLidPivot, .68, .06, .68, std(0x5f4a24, .5, { metalness: .55 }), .34, 0, 0);
       [-.22, .22].forEach(function (hz) {
         var hinge = cyl(ep2.caseGroup, .028, .028, .12, brassMat, -.35, 1.79, hz, 10);
         hinge.rotation.x = Math.PI / 2;
@@ -4337,7 +4337,7 @@
       [3274, { x: DX - 3.15, z: -11.4, yaw: 238, walk: 1, gait: "cautious" }],
       [3288, { x: DX - 3.52, z: -11.12, yaw: 252, kneel: 0, walk: .5, gait: "cautious" }],
       [3312, { yaw: 165, walk: 0, headY: -6, pupil: -4, wide: 1.14, _lin: true }],
-      [3348, { yaw: 254, headY: 8, pupil: 3, rF: .48, rD: .16, contact: .75, lean: .2, curlR: .55, spreadR: .25, headX: .26, _lin: true }],
+      [3348, { yaw: 254, headY: 8, pupil: 3, rF: .46, rD: -.1, contact: .75, lean: .2, curlR: .55, spreadR: .25, headX: .26, _lin: true }],
       [3390, { yaw: 250, rF: .44, rD: .3, contact: .85, lean: .16, headX: .24 }],
       /* route south of the pillar base, then step UP onto the dais */
       [3420, { x: DX - 2.9, z: -11.55, yaw: 205, walk: 1, gait: "cautious", rF: .3, rD: .36, contact: .5 }],
@@ -4482,8 +4482,8 @@
       [1080, DX + 0.7, 1.72, -6.55, DX + 2.6, 1.45, -6.6, true],
       [1081, DX + 2.75, 2.05, -3.55, DX + 2.0, 1.3, -6.3],
       [1200, DX + 2.6, 1.92, -3.35, DX + 2.0, 1.3, -6.3],
-      [1201, DX + 3.05, 2.16, -6.55, DX + 0.65, 1.2, -3.3],
-      [1320, DX + 2.95, 2.06, -5.15, DX + 0.6, 1.25, -2.68, true],
+      [1201, DX + 2.72, 2.36, -8.68, DX + 0.55, 1.15, -3.2],
+      [1320, DX + 2.7, 2.26, -7.32, DX + 0.55, 1.2, -2.65, true],
       [1321, DX + 2.3, 2.2, -8.1, DX + 1.95, 0.95, -5.6],
       [1440, DX + 0.55, 1.6, -8.35, DX + 2.2, 0.72, -6.5, true],
       [1441, DX + 2.8, 2.05, -3.4, DX + 0.2, 1.2, -7.6],
@@ -4528,8 +4528,9 @@
       [3840, DX + 1.66, 1.92, -6.05, DX + -0.7, 1.6, -9.7],
       [3841, DX + 0.4, 1.6, -7.3, DX + -1.05, 0.88, -8.85],
       [3960, DX + 0.22, 1.5, -7.55, DX + -1.08, 0.85, -8.88, true],
-      [3961, DX + 3.1, 2.05, -7.0, DX + 0.55, 1.45, -2.6],
-      [4080, DX + 4.45, 2.28, -9.35, DX + -0.25, 1.3, -5.35, true],
+      [3961, DX + 2.72, 2.02, -6.85, DX + 0.5, 1.45, -2.7],
+      [4020, DX + 2.74, 2.14, -8.55, DX + -0.15, 1.38, -4.9, true],
+      [4080, DX + 2.72, 2.22, -10.15, DX + -0.55, 1.3, -6.3, true],
       [4081, DX + 2.95, 2.25, -10.65, DX + -0.45, 1.32, -6.5],
       [4200, DX + 2.8, 2.18, -10.35, DX + -0.42, 1.34, -6.35, true],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
