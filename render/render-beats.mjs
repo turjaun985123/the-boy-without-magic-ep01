@@ -1,22 +1,38 @@
 // Chunk renderer: renders selected beats via the player's own frame-paced
 // Render WebM in beat mode, one WebM per beat.
-// Usage: RENDER_FPS=30 node render/render-beats.mjs <beat,beat,...> [outdir]
+// Usage: EPISODE=ep01|ep02 RENDER_FPS=30 node render/render-beats.mjs <beat,beat,...> [outdir]
+// EPISODE defaults to ep01 (index.html); ep02 renders
+// episode-02/index.html. Both players share the same contract
+// (36 beats, ?fps=24|30, window.__bwmRenderFps).
 // At 30 fps each 5 s beat is 150 genuinely evaluated frames (the player
 // evaluates scene state at t = i/30); at 24 fps it is the authored 120.
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+const EPISODES = {
+  ep01: "index.html",
+  ep02: "episode-02/index.html",
+};
+const episode = process.env.EPISODE || "ep01";
+if (!EPISODES[episode]) {
+  console.error(`unknown EPISODE '${episode}' (expected ep01 or ep02)`);
+  process.exit(1);
+}
 const here = dirname(fileURLToPath(import.meta.url));
-const indexHtml = resolve(here, "..", "index.html");
+const indexHtml = resolve(here, "..", EPISODES[episode]);
+if (!existsSync(indexHtml)) {
+  console.error(`${episode} render: missing ${EPISODES[episode]}`);
+  process.exit(1);
+}
 const beats = (process.argv[2] || "0").split(",").map((s) => parseInt(s, 10));
 const outDir = resolve(process.argv[3] || "output");
 const fps = [24, 30].includes(+process.env.RENDER_FPS)
   ? +process.env.RENDER_FPS
   : 24;
 mkdirSync(outDir, { recursive: true });
-console.log(`rendering beats ${beats.join(",")} at ${fps} fps`);
+console.log(`rendering ${episode} beats ${beats.join(",")} at ${fps} fps (${EPISODES[episode]})`);
 
 const browser = await chromium.launch({
   args: [

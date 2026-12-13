@@ -1,4 +1,9 @@
-// Static QA for THE BOY WITHOUT MAGIC Ep01 — no browser, no dependencies.
+// Static QA for THE BOY WITHOUT MAGIC — no browser, no dependencies.
+// Episode selected by EPISODE env (ep01 default, ep02 for Episode 2):
+//   ep01: index.html + subtitles.srt, 11 cues
+//   ep02: episode-02/index.html + episode-02/subtitles.srt, 19 cues
+// Both players share the same contract (36 beats, 4320 authored frames
+// at 24 fps, SUBS table), so only paths and cue count differ.
 //
 // Checks, in fail-fast order:
 //   1. App JS extracted from index.html parses (vm.Script compile only,
@@ -9,8 +14,9 @@
 //   2. Player contract present in markup: #film canvas, #scrub 1..4320,
 //      transport/export controls, FPS/FRAMES constants, no external
 //      http(s) src/href (the film is self-contained and offline).
-//   3. subtitles.srt: exactly 11 cues, numbered in order, monotonic,
-//      non-overlapping, inside 0..180 s, non-empty text.
+//   3. The episode .srt: exactly the expected cue count (11 ep01,
+//      19 ep02), numbered in order, monotonic, non-overlapping,
+//      inside 0..180 s, non-empty text.
 //   4. Page subtitle data (the SUBS table in index.html) matches the .srt:
 //      cue count and text exact; start times within 0.05 s; end times
 //      within 0.40 s with every delta printed. (Known drift, found by
@@ -20,16 +26,34 @@
 //      The tolerance keeps QA green on that pre-existing drift while
 //      surfacing it; tighten to 0.05 s once the two are reconciled.)
 //
-// Usage: node qa/check-static.mjs   (exit 1 on any hard failure)
+// Usage: [EPISODE=ep01|ep02] node qa/check-static.mjs
+//        (exit 1 on any hard failure)
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
+const EPISODES = {
+  ep01: { html: "index.html", srt: "subtitles.srt", cues: 11, label: "Ep01" },
+  ep02: { html: "episode-02/index.html", srt: "episode-02/subtitles.srt", cues: 19, label: "Ep02" },
+};
+const episode = process.env.EPISODE || "ep01";
+const cfg = EPISODES[episode];
+if (!cfg) {
+  console.error(`unknown EPISODE '${episode}' (expected ep01 or ep02)`);
+  process.exit(1);
+}
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(resolve(root, "index.html"), "utf8");
-const srt = readFileSync(resolve(root, "subtitles.srt"), "utf8");
+for (const rel of [cfg.html, cfg.srt]) {
+  if (!existsSync(resolve(root, rel))) {
+    console.error(`${episode} static QA: missing ${rel}`);
+    process.exit(1);
+  }
+}
+console.log(`Static QA: ${cfg.label} (${cfg.html} + ${cfg.srt}, ${cfg.cues} cues expected)`);
+const html = readFileSync(resolve(root, cfg.html), "utf8");
+const srt = readFileSync(resolve(root, cfg.srt), "utf8");
 
 let failures = 0;
 const ok = (msg) => console.log(`  ok    ${msg}`);
@@ -59,7 +83,7 @@ let appJs = "";
 inline.forEach((code, i) => {
   if (code.length > appJs.length) appJs = code;
   try {
-    new vm.Script(code, { filename: `index.html:inline-script-${i}` });
+    new vm.Script(code, { filename: `${cfg.html}:inline-script-${i}` });
     ok(`inline script ${i} parses (${code.length} chars)`);
   } catch (e) {
     fail(`inline script ${i} syntax error: ${e.message}`);
@@ -75,7 +99,7 @@ bundles.forEach((src, i) => {
     return;
   }
   try {
-    new vm.Script(code, { filename: `index.html:bundle-${i}` });
+    new vm.Script(code, { filename: `${cfg.html}:bundle-${i}` });
     ok(`bundled script ${i} parses (${code.length} chars decoded)`);
   } catch (e) {
     // Vendored bundle: could legitimately use module syntax one day.
@@ -100,8 +124,8 @@ check(/var W = 1920, H = 1080, FPS = 24, FRAMES = 4320;/.test(appJs),
 check(!/(?:src|href)="https?:\/\//.test(html),
   "no external http(s) src/href (self-contained, offline)");
 
-// ---------- 3. subtitles.srt ----------
-console.log("[3] subtitles.srt");
+// ---------- 3. episode .srt ----------
+console.log(`[3] ${cfg.srt}`);
 function parseSrt(text) {
   const cues = [];
   for (const block of text.replace(/\r\n/g, "\n").trim().split(/\n\n+/)) {
@@ -121,7 +145,7 @@ function parseSrt(text) {
 }
 const { cues, error } = parseSrt(srt);
 if (error) fail(error);
-check(cues.length === 11, `11 cues (found ${cues.length})`);
+check(cues.length === cfg.cues, `${cfg.cues} cues (found ${cues.length})`);
 cues.forEach((c, i) => {
   if (c.n !== i + 1) fail(`cue ${i + 1}: numbered ${c.n}`);
   if (!(c.start >= 0 && c.end <= 180 && c.end > c.start))
@@ -130,10 +154,10 @@ cues.forEach((c, i) => {
   if (i > 0 && c.start < cues[i - 1].end)
     fail(`cue ${c.n}: starts ${c.start} before cue ${c.n - 1} ends ${cues[i - 1].end} (overlap/non-monotonic)`);
 });
-if (cues.length === 11) ok("cue numbering, monotonicity, 0..180 s bounds, non-empty text");
+if (cues.length === cfg.cues) ok("cue numbering, monotonicity, 0..180 s bounds, non-empty text");
 
 // ---------- 4. page SUBS table vs .srt ----------
-console.log("[4] page subtitle data vs subtitles.srt");
+console.log(`[4] page subtitle data vs ${cfg.srt}`);
 // SUBS rows look like: [1.0, 3.8, "kael", "Elara... you promised you'd stay."],
 const subsBlock = /var SUBS = \[([\s\S]*?)\]\.map\(/.exec(appJs)?.[1] ?? "";
 const pageSubs = [...subsBlock.matchAll(
@@ -143,7 +167,7 @@ const pageSubs = [...subsBlock.matchAll(
   end: Number(m[2]),
   text: m[3].replace(/\\"/g, '"').replace(/\\\\/g, "\\"),
 }));
-check(pageSubs.length === 11, `page SUBS table has 11 rows (found ${pageSubs.length})`);
+check(pageSubs.length === cfg.cues, `page SUBS table has ${cfg.cues} rows (found ${pageSubs.length})`);
 if (pageSubs.length === cues.length) {
   let drift = 0;
   pageSubs.forEach((p, i) => {
@@ -162,5 +186,5 @@ if (pageSubs.length === cues.length) {
   ok(`subtitle text exact for all cues; ${drift} cue(s) with known end-time drift <= 0.40s`);
 }
 
-console.log(failures ? `\nSTATIC QA FAILED: ${failures} failure(s)` : "\nSTATIC QA PASSED");
+console.log(failures ? `\nSTATIC QA FAILED (${cfg.label}): ${failures} failure(s)` : `\nSTATIC QA PASSED (${cfg.label})`);
 process.exit(failures ? 1 : 0);
