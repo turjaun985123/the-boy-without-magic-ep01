@@ -5015,7 +5015,7 @@
       for (var tx = gx; tx < W; tx += 480)
         for (var ty = gy; ty < H; ty += 270) x.drawImage(grainC, tx, ty);
       x.restore();
-      if (f >= 4308) { x.fillStyle = "rgba(0,0,0," + ss((f - 4308) / 12) + ")"; x.fillRect(0, 0, W, H); }
+      if (f >= 4314) { x.fillStyle = "rgba(0,0,0," + (ss((f - 4314) / 6) * .55) + ")"; x.fillRect(0, 0, W, H); }
       if (f >= 4320) { x.fillStyle = "#000"; x.fillRect(0, 0, W, H); } /* the cut to black */
     }
     function sizeRenderer() {
