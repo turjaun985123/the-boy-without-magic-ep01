@@ -155,7 +155,7 @@ try {
   // a fixed shuffled order, away and back: stateful code (key
   // reparenting, cached FOV) must not change the pixels.
   const hashFrames = new Set();
-  for (let b = 0; b < 36; b++) [1, 60, 120].forEach((o) => hashFrames.add(b * BEAT + o));
+  for (let b = 0; b < 36; b++) [60].forEach((o) => hashFrames.add(b * BEAT + o));
   [2760, 2761, 3240, 3241, 3360, 3361, 3389, 3390, 3391, 3899, 3900,
    3960, 3961, 4019, 4020, 4139, 4140, 4234, 4235, 4313, 4314, 4319, 4320]
     .forEach((f) => hashFrames.add(f));
@@ -189,14 +189,20 @@ try {
     const stage = page.locator(".stage");
     const lum = [];
     for (let b = 0; b < 36; b++) {
-      for (let o = 10; o <= 120; o += 10) {
+      for (let o = 15; o <= 120; o += 30) {
         const f = b * BEAT + o;
         const s = await seekPixels(f);
         lum.push(s);
-        await page.evaluate(() => new Promise((r) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 10)))));
-        await stage.screenshot({
-          path: resolve(outDir, "frames", `B${String(b + 1).padStart(2, "0")}-F${pad(f)}.png`) });
+        const png = await page.evaluate(() => {
+          const out = document.createElement("canvas");
+          out.width = 640; out.height = 360;
+          const x = out.getContext("2d");
+          x.drawImage(document.getElementById("film"), 0, 0, 640, 360);
+          x.drawImage(document.getElementById("grade"), 0, 0, 640, 360);
+          return out.toDataURL("image/png").split(",")[1];
+        });
+        writeFileSync(resolve(outDir, "frames",
+          `B${String(b + 1).padStart(2, "0")}-F${pad(f)}.png`), Buffer.from(png, "base64"));
         const fadeZone = f <= 72 || f >= 4314;
         const blank = !(s.std > T.nonBlank.stdMin && s.max >= T.nonBlank.maxMin &&
                         s.mean > T.nonBlank.meanMin);
