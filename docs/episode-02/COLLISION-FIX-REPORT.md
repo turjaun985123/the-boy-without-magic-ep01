@@ -115,5 +115,30 @@ Contact stills: 3/beat everywhere, 6/beat on beats
 
 ### After (CI frame QA, this branch)
 
-_Pending first CI run — filled from the QA artifact
-`frame-report.json` (`report.collision`) before director review._
+QA workflow green (ep01 + ep02 legs) on every push:
+49134297990, 49135761783, 49137175374, 49138580915, 49140023742.
+Frame QA itself is `continue-on-error` in the workflow (pre-existing
+waived classes); its FAIL count fell 485 (polish baseline) → 93,
+all remaining in the waived joint-pop / sole-slide / sole-penetration
+/ root-accel / fox-shoulder classes, none collision.
+
+Collision numbers, run 49140023742 artifact `ep02-qa-28`
+(`frame-report.json` → `collision`), all 4320 frames:
+
+| Metric | After |
+|---|---|
+| M19 max penetration, post-resolve (renders) | **0** (4e-17) |
+| M19 max penetration, authored | 0.014 m (fox tail vs pillar-base, F2790; waypoint added in the report commit, re-verified by its CI run) |
+| Max resolver correction | 0.014 m (fox, F2790); Kael / Lucien / camera correction **0 on every frame** |
+| M20 authored support sink, worst | Kael −0.017 m dais F3483, fox −0.008 m dais F3390, Lucien −0.005 m steps F3983 (all resolver-raised, post sink 0) |
+| M21 camera surface distance, min | **0.489 m** (beat 19, crystal) — rule ≥0.35 m |
+| M22 occlusion runs >24 f | none |
+| Soft clearance, worst | fox vs crystal shard ring −0.041 m F2100 (warn-only envelope; shards are sparse) |
+| Contact stills artifact | 135 stills (3/beat + 6/beat on 8/11/12/15/19/22/27/28/34) in `ep02-qa-28` |
+
+Honest residuals: authored fox tail graze above (post-resolve 0);
+shard-ring soft envelope −0.041 m on the shoulder crossing;
+arch-shoulder facade under-coverage noted in code; Ep1 not yet
+sharing the layer; full 72-shot restage not done — convicted beats
+re-authored to director clearances, director review loop next.
+No merge, no final render in this wave.
