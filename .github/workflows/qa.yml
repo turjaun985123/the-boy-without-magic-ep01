@@ -48,7 +48,6 @@ permissions:
 
 jobs:
   qa:
-    if: inputs.episode == '' || inputs.episode == 'both' || inputs.episode == matrix.episode
     name: qa (${{ matrix.episode }})
     runs-on: ubuntu-latest
     # Budget per leg: checkout+node ~0.5m, static QA seconds, Playwright
