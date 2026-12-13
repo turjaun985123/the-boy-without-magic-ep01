@@ -3546,13 +3546,17 @@
         /* director blocker: no tube on the case sightline (cols 2-3,
            lower rows) — a tube behind the glass read as passing
            through the case/pendant/key in every insert still */
-        if (ti % 6 >= 1 && ti % 6 <= 4 && ti < 12) continue;
+        if (ti < 12) continue; /* lower rows removed: any tube at glass height reads through the case */
         var tube = cyl(ep2.archive, .11, .11, .95, tubeMats[ti % 3],
           -2.2 + (ti % 6) * .52, 1.15 + Math.floor(ti / 6) * .85, .12, 12);
         tube.rotation.z = Math.PI / 2; ep2.tubeCentres.push(tube);
         cyl(ep2.archive, .125, .125, .07, std(0xc9a24d, .45, { metalness: .7 }),
           -2.2 + (ti % 6) * .52 + .42, 1.15 + Math.floor(ti / 6) * .85, .12, 12).rotation.z = Math.PI / 2;
       }
+      [-0.9].forEach(function (sx) { /* empty lower shelves where tubes were */
+        box(ep2.archive, 3.4, .07, .36, stoneDarkMat, sx, .92, .1);
+        box(ep2.archive, 3.4, .07, .36, stoneDarkMat, sx, 1.78, .1);
+      });
       var mapTexA = textTex(256, 320, function (x, w, h) {
         x.fillStyle = "#cbb98f"; x.fillRect(0, 0, w, h);
         x.strokeStyle = "rgba(90,70,40,.8)"; x.lineWidth = 3;
@@ -3620,9 +3624,9 @@
         horn.rotation.z = -sd * .48; ep2.pendant.add(horn);
       });
       var pendPalm = ball(.056, pendDark, 1.35, .55, .65);
-      pendPalm.position.set(0, -.185, .012); ep2.pendant.add(pendPalm);
+      pendPalm.position.set(0, -.165, .012); ep2.pendant.add(pendPalm);
       [-.048, -.016, .016, .048].forEach(function (fx) { /* open fingers */
-        var fing = cyl(ep2.pendant, .0105, .0125, .088, pendDark, fx, -.122, .012, 8);
+        var fing = cyl(ep2.pendant, .0115, .0135, .11, pendDark, fx, -.108, .012, 8);
         fing.rotation.z = fx * 4.2;
       });
       var pendThumb = cyl(ep2.pendant, .0105, .0125, .07, pendDark, .072, -.162, .012, 8);
@@ -3791,14 +3795,14 @@
       ep2.pendant.visible = pendOut < 1;
       ep2.pendant.scale.setScalar(1.55);
       ep2.pendant.position.y = 1.42 - pendOut * .42;
-      ep2.pendant.rotation.y = Math.PI + Math.sin(f * .02) * .07;
+      ep2.pendant.rotation.y = 1.44 + Math.sin(f * .02) * .07;
       if (ep2.key.parent !== doorSet) doorSet.add(ep2.key);
       ep2.key.visible = f >= 3295;
       { /* case -> hand (take b28-29) -> drawer lock (b33), all blended */
         var kp2 = resolvedKael(f), yr2 = kp2.yaw * DEG;
         /* key staged INSIDE the glass (case-local lz ~.13), ring centre
            high enough that the teeth clear the slab at scale 1.35 */
-        var casePos = [-4.14, 1.6, -11.4];
+        var casePos = [-4.05, 1.6, -11.36];
         var handPos = [kp2.x - DX + Math.sin(yr2) * .42, 1.3, kp2.z + Math.cos(yr2) * .42];
         /* staged take: hand enters over the open lid (f3348), fingers
            on the bow, key lifts clear of the glass (y 1.98) before it
@@ -4329,7 +4333,8 @@
       [3145, { x: DX - 2.68, z: -10.48, y: .05, yaw: 96, kneel: .5, lean: .3, headX: .36, rF: .4, rD: .42, contact: .5, eyesShut: .2 }],
       [3180, { yaw: 92, kneel: .85, lean: .4, eyesShut: .3, headX: .48, sad: 1, tear: .8, shoulder: .06 }],
       [3240, { yaw: 122, kneel: .5, headX: .34, gaze: 4, tear: .3 }],
-      [3258, { x: DX - 2.6, z: -11.02, y: 0, yaw: 185, kneel: .1, walk: 1, gait: "cautious" }],
+      [3258, { x: DX - 2.55, z: -11.25, y: 0, yaw: 195, kneel: .1, walk: 1, gait: "cautious", _lin: true }],
+      [3274, { x: DX - 3.15, z: -11.4, yaw: 238, walk: 1, gait: "cautious" }],
       [3288, { x: DX - 3.52, z: -11.12, yaw: 252, kneel: 0, walk: .5, gait: "cautious" }],
       [3312, { yaw: 165, walk: 0, headY: -6, pupil: -4, wide: 1.14, _lin: true }],
       [3348, { yaw: 254, headY: 8, pupil: 3, rF: .48, rD: .16, contact: .75, lean: .2, curlR: .55, spreadR: .25, headX: .26, _lin: true }],
@@ -4421,6 +4426,7 @@
       [2260, { sit: .65, headY: -18 }],
       [2310, { x: DX - 1.92, z: -10.88, y: .52, yaw: 178, walk: .5, sit: 0, lie: .2 }],
       [2328, { x: DX - 2.32, z: -11.32, y: .34, yaw: 150, walk: .6 }],
+      [2340, { x: DX - 2.78, z: -11.42, y: .3, yaw: 118, walk: .5 }],
       [2352, { x: DX - 2.95, z: -11.35, y: 0, yaw: 95, walk: 0, sit: .7, glow: .12 }],
       [2400, { glow: 0, headY: -20 }],
       [2520, { x: DX - 2.95, z: -11.75, yaw: 250, walk: 1, sit: 0, glow: 0 }],
@@ -4471,21 +4477,21 @@
       [721, DX + 2.6, 2.05, -3.4, DX + 3.4, 1.5, -6.2],
       [840, DX + 2.45, 1.92, -3.15, DX + 3.4, 1.5, -6.2],
       [841, DX + 0.12, 1.26, -8.48, DX + 2.3, 0.72, -6.5],
-      [960, DX + 0.32, 1.18, -8.32, DX + 2.34, 0.7, -6.52],
+      [960, DX + 0.32, 1.18, -8.32, DX + 2.34, 0.7, -6.52, true],
       [961, DX + 0.55, 1.8, -6.5, DX + 2.65, 1.5, -6.6],
-      [1080, DX + 0.7, 1.72, -6.55, DX + 2.6, 1.45, -6.6],
+      [1080, DX + 0.7, 1.72, -6.55, DX + 2.6, 1.45, -6.6, true],
       [1081, DX + 2.75, 2.05, -3.55, DX + 2.0, 1.3, -6.3],
       [1200, DX + 2.6, 1.92, -3.35, DX + 2.0, 1.3, -6.3],
-      [1201, DX + 4.72, 2.28, -6.95, DX + 0.72, 1.2, -3.55],
-      [1320, DX + 4.78, 2.18, -5.65, DX + 0.62, 1.25, -2.72],
+      [1201, DX + 4.85, 2.3, -6.2, DX + 0.7, 1.2, -3.4],
+      [1320, DX + 4.9, 2.2, -4.55, DX + 0.6, 1.25, -2.7, true],
       [1321, DX + 2.3, 2.2, -8.1, DX + 1.95, 0.95, -5.6],
-      [1440, DX + 0.55, 1.6, -8.35, DX + 2.2, 0.72, -6.5],
+      [1440, DX + 0.55, 1.6, -8.35, DX + 2.2, 0.72, -6.5, true],
       [1441, DX + 2.8, 2.05, -3.4, DX + 0.2, 1.2, -7.6],
       [1560, DX + 2.58, 1.92, -3.05, DX + 0.2, 1.2, -7.6],
       [1561, DX + -0.4, 2.05, -4.6, DX + -2.1, 1.0, -7.4],
       [1680, DX + -0.37, 1.92, -4.25, DX + -2.1, 1.0, -7.4],
-      [1681, DX + -4.88, 1.92, -8.88, DX + -2.28, 1.02, -7.22],
-      [1800, DX + -4.72, 2.0, -8.7, DX + -2.3, 1.14, -7.24],
+      [1681, DX + -4.58, 1.94, -9.78, DX + -2.28, 1.02, -7.22],
+      [1800, DX + -4.48, 2.0, -9.58, DX + -2.3, 1.14, -7.24, true],
       [1801, DX + -5.2, 2.05, -8.6, DX + -2.2, 1.25, -8.6],
       [1920, DX + -4.78, 1.92, -8.25, DX + -2.2, 1.25, -8.6],
       [1921, DX + -4.9, 2.05, -9.8, DX + -2.1, 1.15, -9.3],
@@ -4493,25 +4499,25 @@
       [2041, DX + -4.4, 2.05, -8.9, DX + -1.9, 1.2, -9.8],
       [2160, DX + -4.15, 1.92, -8.65, DX + -1.9, 1.2, -9.8],
       [2161, DX + -5.52, 2.02, -12.18, DX + -2.15, 0.95, -10.6],
-      [2280, DX + -5.42, 1.96, -12.38, DX + -2.25, 0.9, -11.05],
+      [2280, DX + -5.42, 1.96, -12.38, DX + -2.25, 0.9, -11.05, true],
       [2281, DX + -1.15, 1.85, -12.9, DX + -2.65, 0.9, -11.3],
       [2400, DX + -1.05, 1.78, -12.7, DX + -2.65, 0.9, -11.3],
       [2401, DX + -0.85, 2.05, -8.35, DX + -3.6, 1.5, -11.7],
       [2520, DX + -0.78, 1.95, -8.2, DX + -3.6, 1.5, -11.7],
       [2521, DX + -2.3, 1.68, -12.65, DX + -4.22, 1.38, -11.5],
-      [2640, DX + -2.42, 1.62, -12.5, DX + -4.22, 1.38, -11.5],
+      [2640, DX + -2.42, 1.62, -12.5, DX + -4.22, 1.38, -11.5, true],
       [2641, DX + -2.28, 1.72, -13.02, DX + -3.75, 1.28, -12.45],
-      [2760, DX + -2.38, 1.68, -12.92, DX + -3.7, 1.3, -12.45],
+      [2760, DX + -2.38, 1.68, -12.92, DX + -3.7, 1.3, -12.45, true],
       [2761, DX + -1.6, 2.05, -8.2, DX + -2.55, 1.2, -10.75],
       [2880, DX + -1.5, 1.95, -8.05, DX + -2.55, 1.2, -10.75],
       [2881, DX + 2.35, 1.98, -11.25, DX + -0.9, 1.15, -8.6],
-      [3000, DX + 2.2, 1.92, -10.95, DX + -0.85, 1.18, -8.55],
-      [3001, DX + -4.88, 1.98, -8.32, DX + -1.15, 1.5, -10.35],
-      [3120, DX + -4.78, 1.94, -8.48, DX + -1.1, 1.55, -10.4],
+      [3000, DX + 2.2, 1.92, -10.95, DX + -0.85, 1.18, -8.55, true],
+      [3001, DX + -4.72, 2.0, -7.82, DX + -1.15, 1.5, -10.35],
+      [3120, DX + -4.62, 1.96, -7.98, DX + -1.1, 1.55, -10.4, true],
       [3121, DX + -0.32, 1.72, -8.52, DX + -2.48, 0.62, -10.72],
-      [3240, DX + -0.45, 1.64, -8.68, DX + -2.5, 0.6, -10.74],
-      [3241, DX + -2.2, 1.7, -12.75, DX + -4.05, 1.48, -11.45],
-      [3360, DX + -2.32, 1.64, -12.6, DX + -4.02, 1.5, -11.42],
+      [3240, DX + -0.45, 1.64, -8.68, DX + -2.5, 0.6, -10.74, true],
+      [3241, DX + -2.02, 1.68, -12.98, DX + -3.98, 1.48, -11.42],
+      [3360, DX + -2.12, 1.62, -12.82, DX + -3.95, 1.5, -11.4, true],
       [3361, DX + 2.2, 2.05, -5.8, DX + -0.5, 1.9, -9.8],
       [3480, DX + 2.02, 1.92, -5.45, DX + -0.5, 1.9, -9.8],
       [3481, DX + 2.0, 2.05, -6.0, DX + -0.7, 1.6, -9.6],
@@ -4521,15 +4527,16 @@
       [3721, DX + 1.8, 2.05, -6.4, DX + -0.7, 1.6, -9.7],
       [3840, DX + 1.66, 1.92, -6.05, DX + -0.7, 1.6, -9.7],
       [3841, DX + 0.4, 1.6, -7.3, DX + -1.05, 0.88, -8.85],
-      [3960, DX + 0.22, 1.5, -7.55, DX + -1.08, 0.85, -8.88],
+      [3960, DX + 0.22, 1.5, -7.55, DX + -1.08, 0.85, -8.88, true],
       [3961, DX + 2.48, 1.94, -6.18, DX + 0.78, 1.48, -2.2],
-      [4080, DX + 2.52, 2.06, -7.72, DX + -0.3, 1.28, -5.8],
+      [4080, DX + 2.52, 2.06, -7.72, DX + -0.55, 1.3, -6.4, true],
       [4081, DX + 2.95, 2.25, -10.65, DX + -0.45, 1.32, -6.5],
-      [4200, DX + 2.8, 2.18, -10.35, DX + -0.42, 1.34, -6.35],
+      [4200, DX + 2.8, 2.18, -10.35, DX + -0.42, 1.34, -6.35, true],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
       [4320, DX + 1.10, 1.92, -5.55, DX + -0.45, 1.25, -8.2]
       ].map(function (k) {
-        return [k[0], { px: k[1], py: k[2], pz: k[3], tx: k[4], ty: k[5], tz: k[6] }];
+        return [k[0], { px: k[1], py: k[2], pz: k[3], tx: k[4], ty: k[5], tz: k[6],
+                        _lin: !!k[7] }];
       }));
 
     /* ================= COLLISION LAYER (Ep2) =================
