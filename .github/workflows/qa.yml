@@ -29,7 +29,7 @@ on:
         type: choice
         options: ["both", "ep01", "ep02"]
   push:
-    branches: [main, episode-02, episode-02-polish]
+    branches: [main, episode-02, episode-02-polish, episode-02-collision-director]
     paths:
       - "index.html"
       - "subtitles.srt"
