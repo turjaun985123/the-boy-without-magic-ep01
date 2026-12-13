@@ -123,7 +123,7 @@
       [156.0, 158.5, "", "Not a weapon. A promise."],
       [166.0, 169.5, "lucien", "Kael. Step away from the archive."],
       [171.0, 174.5, "kael", "You don't get to decide what happens here."],
-      [176.0, 177.8, "", "AUREL \u2014 THE FIRST WITNESS."],
+      [176.0, 177.8, "", "AUREL — THE FIRST WITNESS."],
       [178.0, 179.8, "", "Find her before he does."]
     ].map(function (s) {
       return { from: Math.round(s[0] * FPS) + 1, to: Math.round(s[1] * FPS), who: s[2], text: s[3] };
