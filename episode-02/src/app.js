@@ -3992,13 +3992,15 @@
                 v0 = un(v0); v2 = un(v2); v3 = un(v3);
               }
               var v;
+              var SPL = { x:1, z:1, y:1, yaw:1, headY:1, armRY:1, armLY:1, torsoY:1 };
               if (b[2]) v = lerp(v1, v2, t);
-              else { /* Hermite, finite-difference tangents: velocity is
-                        continuous through keys, no stop-start pulsing */
-                var m1 = (v2 - v0) * .32, m2 = (v3 - v1) * .32;
+              else if (SPL[k]) { /* Hermite root/angle spline, clamped to
+                        the segment so velocity never overshoots */
+                var m1 = (v2 - v0) * .22, m2 = (v3 - v1) * .22;
                 var t2 = t*t, t3 = t2*t;
                 v = (2*t3-3*t2+1)*v1 + (t3-2*t2+t)*m1 + (-2*t3+3*t2)*v2 + (t3-t2)*m2;
-              }
+                v = clamp(v, Math.min(v1,v2), Math.max(v1,v2));
+              } else v = lerp(v1, v2, t*t*(3-2*t));
               if (UNIT[k]) v = clamp(v, 0, 1);
               out[k] = v;
             }
@@ -4094,6 +4096,7 @@
       var g = gaitAt(kaelDist, f, .21);
       p.phase = g.phase;
       p.walk = g.amp * (1 - (p.kneel || 0)) * (1 - (p.knees || 0) * .7);
+      window.__bwmEffWalk = p.walk;
       /* tears belong to beats 1, 22, 27 — not the whole film */
       p.tear = (p.tear || 0) * K(f, [[1,1],[700,1],[900,.25],[2400,.25],[2560,1],
         [2760,.3],[3120,.3],[3200,1],[3300,.25],[4320,.4]]);
@@ -4193,6 +4196,7 @@
       [1260, { x: DX + .45, z: -3.1, yaw: 8, walk: 1, gait: "nervous", lean: .16, rF: .3, rD: .3 }],
       [1310, { x: DX + .3, z: -2.65, walk: 0, lean: -.04, rF: -.06, lF: -.06, wide: 1.2, browL: 1 }],
       [1320, { lean: .1, headX: .24, sad: .95 }],
+      [1350, { x: DX + 1.4, z: -5.0, yaw: 60, walk: 1, gait: "nervous" }],
       [1380, { x: DX + 2.3, z: -6.5, yaw: 94, walk: 1, gait: "cautious" }],
       [1410, { walk: 0, kneel: .7, lean: .36, rF: .42, rD: .4, contact: .7, headX: .3 }],
       [1440, { rF: .3, rD: .3, contact: .3 }],
@@ -4231,6 +4235,7 @@
       [3340, { walk: 0, headY: 26, pupil: 5 }],
       [3390, { rF: .42, rD: .3, contact: .8, lean: .2, headX: .24 }],
       [3360 + 84, { rF: .3, rD: .36, contact: .5 }],
+      [3420, { x: DX - 2.7, z: -10.4, yaw: 205, walk: 1, gait: "cautious" }],
       [3480, { x: DX - 1.1, z: -8.7, yaw: 178, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
       [3540, { walk: 0, headX: -.04 }],
       [3600, { headX: .08, browL: .85 }],
@@ -4421,26 +4426,31 @@
     function gaitAt(cum, f, strideAmp) {
       var fi = clamp(Math.round(f), 1, 4320);
       var d = cum[fi-1] + (cum[fi] - cum[fi-1]) * (f - fi);
-      var speed = (cum[clamp(fi+2,1,4320)-1] - cum[clamp(fi-2,1,4320)-1]) / 4 * 24;
+      var speed = (cum[clamp(fi+6,1,4320)-1] - cum[clamp(fi-6,1,4320)-1]) / 12 * 24;
       return { phase: d * Math.PI / (2 * strideAmp),
-               amp: clamp(speed / .5, 0, 1), speed: speed };
+               amp: clamp(speed / .12, 0, 1), speed: speed };
     }
     /* POLISH: continuous camera — gaussian blend across beat cuts so
        the camera glides between framings instead of teleporting, and
        the target tracks the subjects instead of freezing for 120f. */
     var _camRaw = camTrack;
     camTrack = function (f) {
-      var W = [[-36,.06],[-24,.14],[-12,.24],[0,.30],[12,.24],[24,.14],[36,.06]];
-      var o = { px:0, py:0, pz:0, tx:0, ty:0, tz:0 }, ws = 0;
-      W.forEach(function (w) {
-        var c = _camRaw(clamp(f + w[0], 1, 4320)); ws += w[1];
-        for (var k in o) o[k] += c[k] * w[1];
-      });
-      for (var k2 in o) o[k2] /= ws;
+      var o = _camRaw(f);
+      var beat = beatOf(clamp(Math.round(f),1,4320));
+      var prog = ((f - 1) % 120) / 120;
       var kp = kaelTrack(f), fp = foxTrack(f);
       var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
-      o.tx = lerp(o.tx, mx, .38); o.tz = lerp(o.tz, mz, .38);
+      o.tx = lerp(o.tx, mx, .45); o.tz = lerp(o.tz, mz, .45);
       o.ty = lerp(o.ty, 1.22, .25);
+      /* motivated move: slow orbit (direction alternates by beat) +
+         gentle push-in, instead of the same locked drift every beat */
+      var dir = (beat % 2 ? -1 : 1), ang = dir * (prog - .5) * .16;
+      var dx = o.px - o.tx, dz = o.pz - o.tz;
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      var push = 1 - prog * .07;
+      o.px = o.tx + (dx * ca - dz * sa) * push;
+      o.pz = o.tz + (dx * sa + dz * ca) * push;
+      o.py += Math.sin(prog * Math.PI) * .12;
       return o;
     };
     scene.add(fill.target); scene.add(faceKey.target);
@@ -4867,7 +4877,7 @@
                  pawBL: _qaPos(fox.legBL.knee), pawBR: _qaPos(fox.legBR.knee) }
         },
         pose: {
-          kael: { walk: kp.walk || 0, kneel: kp.kneel || 0,
+          kael: { walk: window.__bwmEffWalk || 0, kneel: kp.kneel || 0,
                   knees: kp.knees || 0, yaw: kp.yaw },
           fox: { walk: fp.walk || 0, lie: fp.lie || 0, sit: fp.sit || 0 }
         },
