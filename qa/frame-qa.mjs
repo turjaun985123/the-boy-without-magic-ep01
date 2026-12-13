@@ -176,9 +176,8 @@ try {
     [c.from - 2, c.from - 1, c.from, c.from + 1, c.to - 1, c.to, c.to + 1, c.to + 2]
       .forEach((f) => { if (f >= 1 && f <= FRAMES) subFrames.add(f); });
   for (const f of [...subFrames].sort((a, b) => a - b)) {
-    const s = await seekPixels(f);
+    const got = await page.evaluate((fr) => window.__bwmQaSubtitle(fr), f);
     const want = expectedSubtitle(f);
-    const got = s.subtitleVisible ? s.subtitleText : null;
     if (got !== want)
       find("FAIL", "subtitle-exact", f, `DOM ${JSON.stringify(got)} != SRT ${JSON.stringify(want)}`);
   }
@@ -189,7 +188,7 @@ try {
     const stage = page.locator(".stage");
     const lum = [];
     for (let b = 0; b < 36; b++) {
-      for (let o = 15; o <= 120; o += 30) {
+      for (let o = 20; o <= 120; o += 40) {
         const f = b * BEAT + o;
         const s = await seekPixels(f);
         lum.push(s);

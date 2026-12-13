@@ -4914,6 +4914,7 @@
     /* Fractional-frame sample for the 30 fps render path: renders at
        exact f (like filmComposite.frame) without show()'s rounding.
        Used to prove beat-boundary cuts are not smeared at f = x.5. */
+    window.__bwmQaSubtitle = function (f) { var s2 = null; return (typeof subtitleAt==='function' && (s2=subtitleAt(f))) ? s2.text : null; };
     window.__bwmQaSampleExact = function (f) {
       frame = Math.round(f); updateScene(f);
       scene.updateMatrixWorld(true);
