@@ -29,12 +29,14 @@ on:
         type: choice
         options: ["both", "ep01", "ep02"]
   push:
-    branches: [main, episode-02]
+    branches: [main, episode-02, episode-02-polish]
     paths:
       - "index.html"
       - "subtitles.srt"
       - "episode-02/index.html"
       - "episode-02/subtitles.srt"
+      - "episode-02/src/**"
+      - "docs/episode-02/**"
       - "package.json"
       - "qa/**"
       - ".github/workflows/qa.yml"
@@ -54,7 +56,7 @@ jobs:
     # install 1-3m, browser QA 1-2m, tile+upload seconds. Target < 10
     # min; 12 is the hard stop so a hung seek fails instead of burning
     # time. Legs run in parallel, so wall time is one leg, not two.
-    timeout-minutes: 12
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -104,6 +106,15 @@ jobs:
       - name: Browser QA (load, deterministic seek, contact sheet)
         if: steps.present.outputs.present == 'true'
         run: node qa/qa.mjs qa-output
+
+      # Frame-level QA (ep02 polish): every authored frame sampled.
+      # Baseline wave: continue-on-error while metrics are measured;
+      # promoted to merge-blocking once fixes land.
+      - name: Frame QA ep02 (4320 frames, contact stills)
+        if: steps.present.outputs.present == 'true' && matrix.episode == 'ep02'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node qa/frame-qa.mjs qa-output/frame-qa --contact
 
       # Best-effort single-image contact sheet. The per-frame PNGs and
       # contact-sheet.html are already in the artifact, so a tile

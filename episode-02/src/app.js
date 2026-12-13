@@ -3431,7 +3431,7 @@
         var r = rng(910); speckle(x, r, w, h, 1800, ["#141c30", "#3a4a72", "#1c2742"], .5, 5);
         x.strokeStyle = "rgba(8,12,24,.8)"; x.lineWidth = 3;
         for (var i = 1; i < 8; i++) { x.beginPath(); x.moveTo(0, i * h / 8); x.lineTo(w, i * h / 8); x.stroke(); }
-        var names = ["AUREL","MIRA","TALEN","SORIN","VELA","ORIN","LYRA","CAEL","NIMA","RUE",
+        var names = ["AUREN","MIRA","TALEN","SORIN","VELA","ORIN","LYRA","CAEL","NIMA","RUE",
                      "ASH","ELIN","MORO","SABLE","IONA","FEN","HALA","OSRIC","WREN","YARA"];
         x.font = "600 25px Georgia, serif"; x.textAlign = "center";
         for (var row = 0; row < 8; row++) for (var col = 0; col < 5; col++) {
@@ -3465,7 +3465,7 @@
           });
         });
       }
-      ep2.panel = new THREE.Group(); ep2.panel.position.set(3.35, .62, -6.6);
+      ep2.panel = new THREE.Group(); ep2.panel.position.set(2.98, .62, -6.6);
       ep2.panel.rotation.y = -Math.PI / 2; doorSet.add(ep2.panel);
       var panelSlab = box(ep2.panel, 1.05, 1.24, .16, stoneMat, 0, 0, 0);
       var panelFace = new THREE.Mesh(new THREE.PlaneGeometry(.92, .92),
@@ -3474,7 +3474,7 @@
       panelFace.position.z = .09; ep2.panel.add(panelFace);
       ep2.panelFace = panelFace;
       ep2.panelGlow = glowSprite(0x8fd0ff, 1.7, 1.7, 0);
-      ep2.panelGlow.position.set(3.0, .75, -6.6); doorSet.add(ep2.panelGlow);
+      ep2.panelGlow.position.set(2.66, .75, -6.6); doorSet.add(ep2.panelGlow);
       /* memory in stone: faceless guardian + child, falling ash (beat 9) */
       var memTex = textTex(512, 640, function (x, w, h) {
         var g = x.createLinearGradient(0, 0, 0, h);
@@ -3498,27 +3498,27 @@
       ep2.memory = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.6),
         new THREE.MeshBasicMaterial({ map: memTex, transparent: true, opacity: 0,
           depthWrite: false, blending: THREE.AdditiveBlending }));
-      ep2.memory.position.set(6.25, 2.7, -6.6); ep2.memory.rotation.y = -Math.PI / 2;
+      ep2.memory.position.set(5.0, 2.55, -6.6); ep2.memory.rotation.y = -Math.PI / 2;
       doorSet.add(ep2.memory);
       /* trial: void + platforms (lane x=-2.2) + far lantern */
       var voidPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.4),
         new THREE.MeshBasicMaterial({ color: 0x02040a }));
-      voidPlane.rotation.x = -Math.PI / 2; voidPlane.position.set(-2.2, -.55, -8.9);
+      voidPlane.rotation.x = -Math.PI / 2; voidPlane.position.set(-2.2, .015, -8.9); voidPlane.renderOrder = 1;
       doorSet.add(voidPlane); ep2.voidPlane = voidPlane;
       ep2.platforms = [];
       for (var pi = 0; pi < 6; pi++) {
-        var plat = box(doorSet, 1.25, .34, 1.05, pi % 2 ? stoneDarkMat : stoneMat,
-          -2.2 + (pi % 2 ? .22 : -.18), -.75, -7.15 - pi * .72);
-        plat.userData = { y0: .12, z: -7.15 - pi * .72, i: pi };
+        var plat = box(doorSet, 1.25, .34, .6, pi % 2 ? stoneDarkMat : stoneMat,
+          -2.2 + (pi % 2 ? .22 : -.18), -.75, -7.15 - pi * .78);
+        plat.userData = { y0: .12, z: -7.15 - pi * .78, i: pi };
         ep2.platforms.push(plat);
       }
       ep2.ledge = box(doorSet, 1.5, .3, 1.1, stoneMat, -1.15, .1, -9.55);
       ep2.lantern = new THREE.Group(); ep2.lantern.position.set(-2.2, .55, -11.25); doorSet.add(ep2.lantern);
       cyl(ep2.lantern, .16, .2, .1, stoneDarkMat, 0, -.45, 0, 10);
-      var lampCore = ball(.13, std(0xbfe2ff, .3, { emissive: 0x5fb2e8, emissiveIntensity: 1.6 }), 1, 1.25, 1);
+      var lampCore = ball(.13, std(0xffe0b0, .3, { emissive: 0xe89a4a, emissiveIntensity: 1.6 }), 1, 1.25, 1);
       ep2.lantern.add(lampCore); ep2.lampCore = lampCore;
-      ep2.lampGlow = glowSprite(0x8fd0ff, 1.9, 1.9, 0); ep2.lantern.add(ep2.lampGlow);
-      ep2.lampLight = new THREE.PointLight(0x8fd0ff, 0, 7, 2); ep2.lantern.add(ep2.lampLight);
+      ep2.lampGlow = glowSprite(0xffb36b, 1.9, 1.9, 0); ep2.lantern.add(ep2.lampGlow);
+      ep2.lampLight = new THREE.PointLight(0xffb36b, 0, 7, 2); ep2.lantern.add(ep2.lampLight);
       [-1, 1].forEach(function (s) { box(ep2.lantern, .04, .62, .04, stoneDarkMat, s * .17, -.05, 0); });
       box(ep2.lantern, .44, .05, .44, stoneDarkMat, 0, .3, 0);
       /* archive wall (left/back): scroll tubes, maps, damaged portrait */
@@ -3597,9 +3597,9 @@
       ep2.scroll.position.set(-3.95, 1.35, -12.55); ep2.scroll.rotation.y = .8;
       ep2.scroll.scale.x = .06; doorSet.add(ep2.scroll);
       /* guardian witness: translucent pale-blue projection, never solid */
-      ep2.guardian = new THREE.Group(); ep2.guardian.position.set(0, .55, -10.2);
+      ep2.guardian = new THREE.Group(); ep2.guardian.position.set(0, .32, -10.2); ep2.guardian.scale.setScalar(.88);
       doorSet.add(ep2.guardian);
-      var gMat = new THREE.MeshBasicMaterial({ color: 0x9fd4ff, transparent: true, opacity: 0,
+      var gMat = new THREE.MeshBasicMaterial({ color: 0x5ea9dd, transparent: true, opacity: 0,
         depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
       ep2.guardianMat = gMat;
       var gDress = M(lathe([[.02, 0], [.52, .06], [.4, .8], [.26, 1.35], [.3, 1.62], [.16, 1.95], [.02, 2.02]], 22), gMat, 0, 0, 0, false);
@@ -3611,6 +3611,10 @@
         var arm = M(limbGeo(.075, .05, .78), gMat, s * .42, 1.82, .04, false);
         arm.rotation.z = s * .34; ep2.guardian.add(arm);
       });
+      [-1, 1].forEach(function (s) { /* face: eyes + brow, projection-pale */
+        var eye = ball(.022, gMat, 1, 1.35, .5); eye.position.set(s * .07, 2.26, .185); ep2.guardian.add(eye);
+      });
+      var gMouth = box(ep2.guardian, .07, .012, .01, gMat, 0, 2.12, .19);
       var gCrest = new THREE.Mesh(new THREE.TorusGeometry(.13, .02, 8, 32, 4.4), gMat);
       gCrest.position.set(0, 1.68, .24); gCrest.rotation.z = 2.2; ep2.guardian.add(gCrest);
       ep2.guardianGlow = glowSprite(0x8fd0ff, 3.4, 4.6, 0);
@@ -3675,9 +3679,11 @@
       ep2.memory.material.opacity = K(f, [[1, 0], [975, 0], [1025, .85], [1065, .7], [1085, 0], [4320, 0]]);
       /* trial platforms rise beat 13, respond to weight, tilt b17, ledge b18 */
       ep2.platforms.forEach(function (plat, i) {
-        var rise = ss((f - (1441 + i * 9)) / 70);
-        var sink = 0;
-        if (f > 1560) sink = Math.exp(-Math.pow((f - (1620 + i * 95)) / 55, 2)) * .09;
+        var rise = ss((f - (1441 + i * 9)) / 70) * (1 - ss((f - 2380) / 110));
+        var kpS = kaelTrack(f);
+        var prox = Math.exp(-Math.pow((kpS.z - plat.userData.z) / .42, 2))
+                 * Math.exp(-Math.pow((kpS.x - DX + 2.2) / .8, 2));
+        var sink = f > 1500 ? prox * .055 : 0;
         plat.position.y = lerp(-.78, plat.userData.y0, rise) - sink;
         plat.rotation.z = i === 3 ? K(f, [[1, 0], [1955, 0], [1990, .17], [2040, .05], [4320, .05]]) : 0;
         plat.rotation.x = i === 3 ? K(f, [[1, 0], [1955, 0], [1990, -.1], [2040, -.03], [4320, -.03]]) : 0;
@@ -3689,56 +3695,72 @@
       ep2.lampGlow.material.opacity = lamp * .8;
       ep2.lampLight.intensity = lamp * 11;
       ep2.lampCore.material.emissiveIntensity = .25 + lamp * 2.1;
-      if (f >= 2761 && f <= 3360) { /* shielded/carried near Kael */
-        var kp = kaelTrack(f);
-        ep2.lantern.position.set(kp.x - DX + .42, 1.02, kp.z + .3);
-      } else ep2.lantern.position.set(-2.2, .55, -11.25);
+      { /* pick up b24, shield/carry, set down by case b28 */
+        var kp = kaelTrack(f), yr = kp.yaw * DEG;
+        var hx = kp.x - DX + Math.sin(yr) * .34 + Math.cos(yr) * .3;
+        var hz = kp.z + Math.cos(yr) * .34 - Math.sin(yr) * .3;
+        var carry = ss((f - 2720) / 90) * (1 - ss((f - 3260) / 90));
+        var rest = f < 3000 ? [-2.2, .55, -11.25] : [-3.55, .55, -11.0];
+        ep2.lantern.position.set(lerp(rest[0], hx, carry),
+          lerp(rest[1], .98 + Math.sin(f * .3) * .015 * carry, carry),
+          lerp(rest[2], hz, carry));
+      }
+      ep2.archive.visible = f >= 2360; ep2.caseGroup.visible = f >= 2400;
       /* archive wall turns beat 21 */
       var arch = ss((f - 2420) / 95);
       ep2.archive.rotation.y = lerp(Math.PI / 1.55, Math.PI / 2.6, arch);
       ep2.archive.position.x = lerp(-6.3, -5.6, arch);
       /* scroll unrolls itself beat 23 */
       ep2.scroll.scale.x = K(f, [[1, .06], [2660, .06], [2725, 1], [4320, 1]]);
-      ep2.scroll.rotation.z = Math.sin(f * .2) * .02;
+      ep2.scroll.rotation.z = Math.sin(f * .045) * .015;
       /* case: pendant b22, self-opens b28 revealing key, key taken */
       var caseOpen = K(f, [[1, 0], [3260, 0], [3315, 1], [4320, 1]]);
       ep2.caseLid.position.y = 1.79 + caseOpen * .34;
       ep2.caseLid.rotation.z = caseOpen * -.5;
-      ep2.pendant.visible = f < 3241;
-      ep2.pendant.rotation.y = f * .012;
-      ep2.key.visible = f >= 3241 && f < 3900;
-      if (f < 3390 && ep2.key.parent !== ep2.caseGroup) {
-        ep2.caseGroup.attach(ep2.key);
-        ep2.key.position.set(0, 1.18, .12); ep2.key.rotation.set(0, 0, 0);
-      }
-      if (ep2.key.visible && f >= 3390) { /* in Kael's hand from the take */
-        var kp2 = kaelTrack(f);
-        ep2.key.position.set(kp2.x - DX + .3, 1.06, kp2.z + .34);
-        ep2.key.rotation.set(.4, f * .01, .2);
-        ep2.caseGroup.attach; /* no-op guard */
-        if (ep2.key.parent !== doorSet) doorSet.attach(ep2.key);
+      /* pendant sinks/fades as case opens; key revealed beneath it */
+      var pendOut = ss((f - 3270) / 45);
+      ep2.pendant.visible = pendOut < 1;
+      ep2.pendant.position.y = 1.32 - pendOut * .3;
+      ep2.pendant.rotation.y = Math.sin(f * .02) * .3;
+      if (ep2.key.parent !== doorSet) doorSet.add(ep2.key);
+      ep2.key.visible = f >= 3270;
+      { /* case -> hand (take b28-29) -> drawer lock (b33), all blended */
+        var kp2 = kaelTrack(f), yr2 = kp2.yaw * DEG;
+        var casePos = [-3.95, 1.22, -11.35];
+        var handPos = [kp2.x - DX + Math.sin(yr2) * .36, 1.04, kp2.z + Math.cos(yr2) * .36];
+        var take = ss((f - 3360) / 55), pocket = ss((f - 3880) / 50);
+        var kx = lerp(casePos[0], handPos[0], take), ky = lerp(casePos[1], handPos[1], take),
+            kz = lerp(casePos[2], handPos[2], take);
+        ep2.key.position.set(lerp(kx, -1.2, pocket), lerp(ky, .34, pocket), lerp(kz, -9.35, pocket));
+        ep2.key.rotation.set(.4 * take, yr2 * take, .2 * take);
+        var ks = 1 - pocket * .25; ep2.key.scale.set(ks, ks, ks);
       }
       /* guardian projection beats 29-32, dissolves to motes */
       var wit = K(f, [[1, 0], [3380, 0], [3480, .62], [3720, .58], [3780, .42], [3840, 0], [4320, 0]]);
       ep2.guardian.visible = wit > .02;
-      ep2.guardianMat.opacity = wit * (.82 + Math.sin(f * .45) * .1);
-      ep2.guardianGlow.material.opacity = wit * .55;
-      ep2.guardian.position.y = .55 + Math.sin(f * .09) * .05;
-      ep2.guardian.rotation.y = Math.sin(f * .05) * .06;
+      ep2.guardianMat.opacity = wit * (.34 + Math.sin(f * .45) * .05);
+      ep2.guardianGlow.material.opacity = wit * .14;
+      ep2.guardian.position.y = .32 + Math.sin(f * .09) * .04;
+      ep2.guardian.rotation.y = Math.sin(f * .05) * .06
+        + K(f, [[3360,0],[3540,-.18],[3660,.1],[3840,0]]);
+      ep2.guardian.rotation.x = K(f, [[3480,0],[3580,.14],[3660,.05],[3780,.2],[3840,.24]]);
       ep2.motes.material.opacity = K(f, [[1, 0], [3740, 0], [3820, .85], [3960, .25], [4320, .08]]);
       driftDust(ep2.motes, f, false);
       /* drawer + map beat 33, into cloak b35, unfolds b36 */
       ep2.drawer.position.y = K(f, [[1, -.06], [3880, -.06], [3945, .14], [4320, .14]]);
-      ep2.map.visible = f >= 3880 && !(f >= 4140 && f < 4235);
+      ep2.map.visible = f >= 3880;
       if (ep2.map.visible) {
-        if (f < 4020) { ep2.map.position.set(-1.2, .3, -9.35); ep2.map.rotation.set(-Math.PI / 2.4, 0, .1); }
-        else {
-          var kp3 = kaelTrack(f);
-          ep2.map.position.set(kp3.x - DX + .18, 1.02, kp3.z + .42);
-          ep2.map.rotation.set(-.55, .15, Math.sin(f * .18) * .03);
-        }
-        var unfold = f >= 4235 ? ss((f - 4235) / 45) : .45;
-        ep2.map.scale.set(lerp(.55, 1.15, unfold), lerp(.6, 1.15, unfold), 1);
+        var kp3 = kaelTrack(f), yr3 = kp3.yaw * DEG;
+        var lift = ss((f - 3940) / 70);
+        var cloak = ss((f - 4080) / 55) * (1 - ss((f - 4200) / 45));
+        var hx3 = kp3.x - DX + Math.sin(yr3) * .4, hz3 = kp3.z + Math.cos(yr3) * .4;
+        ep2.map.position.set(lerp(-1.2, hx3, lift), lerp(.3, 1.06, lift), lerp(-9.35, hz3, lift));
+        ep2.map.rotation.set(lerp(-Math.PI / 2.4, -.55, lift), yr3 * lift * .6,
+          lerp(.1, Math.sin(f * .06) * .02, lift));
+        var unfold = ss((f - 4235) / 45);
+        var ms = lerp(.55, 1.15, Math.max(lift * .45, unfold)) * (1 - cloak * .92);
+        ep2.map.scale.set(ms, ms * 1.02, 1);
+        ep2.map.visible = ms > .03;
       }
       ep2.aurel.material.opacity = K(f, [[1, 0], [4245, 0], [4290, 1], [4320, 1]]);
       ep2.mapGlow.position.copy(ep2.map.position);
@@ -3888,8 +3910,11 @@
       var tremble = (p.tremble || 0) * Math.sin(f * 2.9) * .006;
       fox.root.position.set(p.x, (p.y || 0) + Math.abs(tremble), p.z);
       fox.root.rotation.y = p.yaw * DEG;
-      var lie = p.lie || 0, sit = p.sit || 0, walk = p.walk || 0;
-      var phase = f * .62;
+      var lie = p.lie || 0, sit = p.sit || 0;
+      var g = gaitAt(foxDist, f, .16);
+      var carried = clamp(((p.y || 0) - .3) / .6, 0, 1);
+      var walk = g.amp * (1 - sit) * (1 - lie) * (1 - carried);
+      var phase = g.phase;
       fox.body.position.y = -lie * .17 - sit * .07 + Math.abs(Math.sin(phase)) * .018 * walk
         - (p.limp || 0) * Math.max(0, Math.sin(phase)) * .03;
       fox.body.rotation.x = lie * .06 - sit * .52 + Math.sin(phase * 2) * .02 * walk;
@@ -3921,7 +3946,7 @@
       setLeg(fox.legFL, Math.sin(phase) * .62 * walk - sit * .1,
         Math.max(0, -Math.cos(phase)) * .8 * walk + .06, lie);
       /* the hurt paw stretched out in front, bandage and all */
-      fox.legFR.hip.rotation.x = Math.sin(phase + Math.PI) * .4 * walk
+      fox.legFR.hip.rotation.x = Math.sin(phase + Math.PI) * .18 * walk
         - hurt * .55 * (1 - lie) - lie * 1.12 - sit * .55;
       fox.legFR.knee.rotation.x = Math.max(0, Math.cos(phase)) * .6 * walk
         + hurt * .9 * (1 - lie) * (1 - sit) + lie * .18 + .05;
@@ -3948,25 +3973,45 @@
        a pose one frame after the last. */
     function makeTrack(defaults, keys) {
       var full = [], cur = Object.assign({}, defaults);
+      var ANG = { yaw:1, headY:1, armRY:1, armLY:1, torsoY:1 };
+      var UNIT = { walk:1, kneel:1, knees:1, lie:1, sit:1, contact:1, sad:1,
+        tear:1, eyesShut:1, tremble:1, glow:1, ear:1, tailCurl:1, limp:1 };
       keys.forEach(function (k) {
         cur = Object.assign({}, cur, k[1]);
         full.push([k[0], Object.assign({}, cur), !!(k[1] && k[1]._lin)]);
       });
+      function val(i, k) { return full[clamp(i,0,full.length-1)][1][k]; }
       return function (f) {
-        if (f <= full[0][0]) return full[0][1];
+        if (f <= full[0][0]) return Object.assign({}, full[0][1]);
         for (var i = 1; i < full.length; i++) {
           if (f <= full[i][0]) {
             var a = full[i - 1], b = full[i];
             var t = (f - a[0]) / Math.max(1, b[0] - a[0]);
-            /* Wave 3 acting ease: slow anticipation, decisive move,
-               decelerate + settle; _lin keys stay linear (walks) */
-            t = b[2] ? t : (t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2);
             var out = {};
-            for (var k in b[1]) out[k] = typeof b[1][k] === "number" ? lerp(a[1][k], b[1][k], t) : b[1][k];
+            for (var k in b[1]) {
+              if (typeof b[1][k] !== "number") { out[k] = t < .5 ? a[1][k] : b[1][k]; continue; }
+              var v0 = val(i-2,k), v1 = a[1][k], v2 = b[1][k], v3 = val(i+1,k);
+              if (ANG[k]) { /* shortest-way unwrap around v1 */
+                var un = function (v) { while (v - v1 > 180) v -= 360; while (v - v1 < -180) v += 360; return v; };
+                v0 = un(v0); v2 = un(v2); v3 = un(v3);
+              }
+              var v;
+              var SPL = { x:1, z:1, y:1, yaw:1, headY:1, armRY:1, armLY:1, torsoY:1 };
+              if (b[2]) v = lerp(v1, v2, t);
+              else if (SPL[k]) { /* Hermite root/angle spline, clamped to
+                        the segment so velocity never overshoots */
+                var m1 = (v2 - v0) * .22, m2 = (v3 - v1) * .22;
+                var t2 = t*t, t3 = t2*t;
+                v = (2*t3-3*t2+1)*v1 + (t3-2*t2+t)*m1 + (-2*t3+3*t2)*v2 + (t3-t2)*m2;
+                v = clamp(v, Math.min(v1,v2), Math.max(v1,v2));
+              } else v = lerp(v1, v2, t*t*(3-2*t));
+              if (UNIT[k]) v = clamp(v, 0, 1);
+              out[k] = v;
+            }
             return out;
           }
         }
-        return full[full.length - 1][1];
+        return Object.assign({}, full[full.length - 1][1]);
       };
     }
 
@@ -3977,7 +4022,7 @@
       /* Wave 3 gait: emotional variants scale stride/bob/swing/cadence.
          p.gait: confident|grieving|exhausted|cautious|nervous|relaxed */
       var GAIT = { confident:[1.12,1.05,1.15,1.08], grieving:[.72,.55,.45,.78],
-        exhausted:[.68,.5,.4,.74], cautious:[.62,.45,.55,.8],
+        exhausted:[.68,.5,.4,.74], cautious:[.88,.45,.55,.8],
         nervous:[.85,.8,1.3,1.22], relaxed:[.95,.9,.9,.94] }[p.gait] ||
         (p.sad > .6 ? [.72,.55,.45,.78] : [1,1,1,1]);
       var phase = (p.phase != null ? p.phase : f * .42 * GAIT[3]) + (o.phase || 0);
@@ -4052,6 +4097,13 @@
       { beat: 31, frames: [3620, 3720], what: "Kael arm shields fox at door" }
     ];
     function poseKaelG(f, p) {
+      var g = gaitAt(kaelDist, f, .30);
+      p.phase = g.phase;
+      p.walk = g.amp * (1 - (p.kneel || 0)) * (1 - (p.knees || 0) * .7);
+      window.__bwmEffWalk = p.walk;
+      /* tears belong to beats 1, 22, 27 — not the whole film */
+      p.tear = (p.tear || 0) * K(f, [[1,1],[700,1],[900,.25],[2400,.25],[2560,1],
+        [2760,.3],[3120,.3],[3200,1],[3300,.25],[4320,.4]]);
       poseBody(f, kael, p, { chestX: 1.04, chestZ: .73, breath: 3.6 });
       kael.hairG.rotation.z = Math.sin(f * .31 - .5) * .018;
       waveCloth(kael.cloak, f, .05 + (p.walk || 0) * .05,
@@ -4074,6 +4126,8 @@
       elara.head.face.draw(faceOf(f, p, "elara", 47));
     }
     function poseLucienG(f, p) {
+      var g2 = gaitAt(lucienDist, f, .30); p.phase = g2.phase; p.walk = g2.amp;
+      window.__bwmEffWalkL = p.walk;
       poseBody(f, lucien, p, { chestX: 1.05, chestZ: .74, breath: 5.2, phase: .8 });
       waveCloth(lucien.hairFall, f, .03, Math.sin(f * .15) * .02 - (p.walk || 0) * .05, 4.2, .01);
       swayLocks(lucien.locks, f, 0, 4.2);
@@ -4148,12 +4202,13 @@
       [1260, { x: DX + .45, z: -3.1, yaw: 8, walk: 1, gait: "nervous", lean: .16, rF: .3, rD: .3 }],
       [1310, { x: DX + .3, z: -2.65, walk: 0, lean: -.04, rF: -.06, lF: -.06, wide: 1.2, browL: 1 }],
       [1320, { lean: .1, headX: .24, sad: .95 }],
+      [1350, { x: DX + 1.4, z: -5.0, yaw: 60, walk: 1, gait: "nervous" }],
       [1380, { x: DX + 2.3, z: -6.5, yaw: 94, walk: 1, gait: "cautious" }],
       [1410, { walk: 0, kneel: .7, lean: .36, rF: .42, rD: .4, contact: .7, headX: .3 }],
       [1440, { rF: .3, rD: .3, contact: .3 }],
       [1500, { kneel: 0, x: DX + .7, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12 }],
-      [1560, { headY: -30, pupil: -5 }],
-      [1620, { x: DX - 2.2, z: -7.15, yaw: 180, walk: .6, gait: "cautious", headX: .42, gaze: 5, rF: .24, rD: .36 }],
+      [1560, { headY: -30, pupil: -5, y: .12 }],
+      [1620, { x: DX - 2.2, z: -7.15, y: .29, yaw: 180, walk: .6, gait: "cautious", headX: .42, gaze: 5, rF: .24, rD: .36 }],
       [1680, { walk: 0, lean: .18, headX: .36 }],
       [1740, { kneel: .9, lean: .3, lF: .42, lD: .18, armLY: -34, curlL: .1, spreadL: .9, headX: .34, headY: 22 }],
       [1800, { kneel: 0, lean: .1, lF: .3, lD: .3, armLY: 18, contact: .5, headX: .18 }],
@@ -4165,8 +4220,8 @@
       [2160, { walk: 0, headY: 34, pupil: 6 }],
       [2210, { x: DX - 2.2, z: -10.15, kneel: .8, lean: .34, lF: .44, lD: .34, contact: .6, headX: .36 }],
       [2260, { kneel: 0, z: -10.85, walk: .8, gait: "cautious", y: .28, lF: .1, lD: .46, contact: 0 }],
-      [2310, { yaw: 8, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
-      [2340, { kneel: 0, yaw: 160, x: DX - 2.35, z: -11.15, y: 0, headX: -.06, wide: 1.08 }],
+      [2310, { yaw: 62, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
+      [2340, { kneel: 0, yaw: 142, x: DX - 2.35, z: -11.15, y: 0, headX: -.06, wide: 1.08 }],
       [2400, { headX: .14, sad: .55 }],
       [2470, { x: DX - 3.3, z: -11.6, yaw: 252, walk: 1, gait: "cautious", headX: -.1 }],
       [2520, { walk: 0 }],
@@ -4185,9 +4240,9 @@
       [3300, { x: DX - 3.8, z: -11.7, yaw: 260, walk: .8, gait: "cautious" }],
       [3340, { walk: 0, headY: 26, pupil: 5 }],
       [3390, { rF: .42, rD: .3, contact: .8, lean: .2, headX: .24 }],
-      [3360 + 84, { rF: .3, rD: .36, contact: .5 }],
-      [3480, { x: DX - 1.1, z: -8.7, yaw: 178, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
-      [3540, { walk: 0, headX: -.04 }],
+      [3420, { x: DX - 2.7, z: -10.4, yaw: 205, walk: 1, gait: "cautious", rF: .3, rD: .36, contact: .5 }],
+      [3480, { x: DX - 2.0, z: -9.6, yaw: 178, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
+      [3540, { walk: 0, headX: -.04, x: DX - 1.1, z: -8.7 }],
       [3600, { headX: .08, browL: .85 }],
       [3660, { headX: .18, sad: .7 }],
       [3720, { headY: -16, pupil: -4 }],
@@ -4212,9 +4267,9 @@
       browK: .35, wide: .98, pupil: -2, aura: .7, palm: .2, rF: .22, rD: .34, curlR: .3, spreadR: .7
     }), [
       [1, {}],
-      [3960, { aura: .8 }],
-      [4020, { aura: 1.25, palm: .85, rF: .44, rD: .18, lean: .06 }],
-      [4080, { aura: 1.05, palm: .4, rF: .3, rD: .3 }],
+      [3940, { aura: .15, z: -1.15 }],
+      [4020, { aura: 1.25, palm: .85, rF: .44, rD: .18, lean: .06, z: -2.35, walk: 1 }],
+      [4080, { aura: 1.05, palm: .4, rF: .3, rD: .3, walk: 0 }],
       [4200, { aura: 1.15 }],
       [4260, { aura: 1.7, palm: .9, lean: .08 }],
       [4320, { aura: 1.85, palm: 1 }]
@@ -4232,7 +4287,7 @@
       [360, { walk: 0, sit: .6 }],
       [450, { x: DX + 1.15, z: -5.35, yaw: 120, walk: 1, sit: 0 }],
       [480, { walk: 0, sit: .8, headY: -24 }],
-      [545, { lie: .55, ear: .95, tremble: .9, glow: .25 }],
+      [545, { lie: .55, ear: .95, tremble: .9, glow: .08 }],
       [600, { lie: .3, tremble: .5, glow: 0 }],
       [720, { sit: .7, headY: 18 }],
       [800, { x: DX + 2.75, z: -6.35, yaw: 96, walk: 1, sit: 0, headX: .3 }],
@@ -4257,7 +4312,7 @@
       [2160, { x: DX - 1.95, z: -9.75, y: 1.58 }],
       [2210, { x: DX - 2.2, z: -10.2, y: .32, lie: .25, sit: .4, tremble: .5 }],
       [2310, { x: DX - 2.25, z: -10.75, y: .3, walk: .7, sit: 0, lie: 0 }],
-      [2340, { x: DX - 2.75, z: -11.0, y: 0, walk: 0, sit: .7, glow: .35 }],
+      [2340, { x: DX - 2.75, z: -11.0, y: 0, walk: 0, sit: .7, glow: .12 }],
       [2400, { glow: .15, headY: -20 }],
       [2520, { x: DX - 3.0, z: -11.35, yaw: 250, walk: 1, sit: 0 }],
       [2640, { walk: 0, sit: .8 }],
@@ -4270,7 +4325,7 @@
       [3240, { lie: .5, eyeOpen: .7 }],
       [3360, { sit: .6, headY: -18 }],
       [3480, { x: DX - .35, z: -8.55, yaw: 178, walk: 1, sit: 0 }],
-      [3540, { walk: 0, sit: .8, glow: .3 }],
+      [3540, { walk: 0, sit: .8, glow: .1 }],
       [3840, { glow: .12, lie: .3 }],
       [3960, { x: DX - .55, z: -8.9, sit: .5 }],
       [4020, { ear: .95, tremble: .8, headY: -28 }],
@@ -4289,20 +4344,20 @@
       [240, DX + 1.84, 1.92, -4.85, DX + 0.15, 1.3, -3.2],
       [241, DX + 0.4, 2.05, -1.2, DX + 0.05, 1.25, -4.3],
       [360, DX + 0.37, 1.92, -0.85, DX + 0.05, 1.25, -4.3],
-      [361, DX + 3.6, 2.05, -3.4, DX + 2.0, 1.5, -5.4],
-      [480, DX + 3.31, 1.92, -3.05, DX + 2.0, 1.5, -5.4],
+      [361, DX + 0.8, 2.05, -3.2, DX + 4.2, 1.7, -6.2],
+      [480, DX + 0.75, 1.92, -2.9, DX + 4.2, 1.7, -6.2],
       [481, DX + 3.2, 2.05, -3.6, DX + 1.2, 1.9, -6.2],
       [600, DX + 2.94, 1.92, -3.25, DX + 1.2, 1.9, -6.2],
       [601, DX + 2.6, 2.05, -3.2, DX + 1.0, 1.5, -6.4],
       [720, DX + 2.39, 1.92, -2.85, DX + 1.0, 1.5, -6.4],
-      [721, DX + 4.2, 2.05, -3.8, DX + 2.5, 1.4, -6.2],
-      [840, DX + 3.86, 1.92, -3.45, DX + 2.5, 1.4, -6.2],
-      [841, DX + 4.0, 2.05, -4.6, DX + 2.6, 1.0, -6.6],
-      [960, DX + 3.68, 1.92, -4.25, DX + 2.6, 1.0, -6.6],
-      [961, DX + 4.6, 2.05, -5.0, DX + 2.8, 1.6, -6.6],
-      [1080, DX + 4.23, 1.92, -4.65, DX + 2.8, 1.6, -6.6],
-      [1081, DX + 4.8, 2.05, -4.2, DX + 2.0, 1.3, -6.3],
-      [1200, DX + 4.42, 1.92, -3.85, DX + 2.0, 1.3, -6.3],
+      [721, DX + 2.6, 2.05, -3.4, DX + 3.4, 1.5, -6.2],
+      [840, DX + 2.45, 1.92, -3.15, DX + 3.4, 1.5, -6.2],
+      [841, DX + 1.6, 2.05, -4.2, DX + 2.8, 0.9, -6.55],
+      [960, DX + 1.5, 1.92, -3.95, DX + 2.8, 0.9, -6.55],
+      [961, DX + 2.2, 2.05, -4.6, DX + 3.6, 1.7, -6.6],
+      [1080, DX + 2.05, 1.92, -4.35, DX + 3.6, 1.7, -6.6],
+      [1081, DX + 3.0, 2.05, -3.8, DX + 2.0, 1.3, -6.3],
+      [1200, DX + 2.8, 1.92, -3.55, DX + 2.0, 1.3, -6.3],
       [1201, DX + 1.8, 2.05, 0.6, DX + 0.3, 1.3, -2.8],
       [1320, DX + 1.66, 1.92, 0.95, DX + 0.3, 1.3, -2.8],
       [1321, DX + 4.2, 2.05, -4.4, DX + 2.5, 1.0, -6.6],
@@ -4317,8 +4372,8 @@
       [1920, DX + -4.78, 1.92, -8.25, DX + -2.2, 1.25, -8.6],
       [1921, DX + -4.9, 2.05, -9.8, DX + -2.1, 1.15, -9.3],
       [2040, DX + -4.51, 1.92, -9.45, DX + -2.1, 1.15, -9.3],
-      [2041, DX + -5.0, 2.05, -10.6, DX + -1.9, 1.2, -9.8],
-      [2160, DX + -4.60, 1.92, -10.25, DX + -1.9, 1.2, -9.8],
+      [2041, DX + -4.4, 2.05, -8.9, DX + -1.9, 1.2, -9.8],
+      [2160, DX + -4.15, 1.92, -8.65, DX + -1.9, 1.2, -9.8],
       [2161, DX + -4.8, 2.05, -11.8, DX + -2.2, 1.0, -10.5],
       [2280, DX + -4.42, 1.92, -11.45, DX + -2.2, 1.0, -10.5],
       [2281, DX + -4.4, 2.05, -12.6, DX + -2.3, 1.25, -11.1],
@@ -4329,10 +4384,10 @@
       [2640, DX + -2.02, 1.92, -9.85, DX + -3.85, 1.3, -11.75],
       [2641, DX + -2.3, 2.05, -10.6, DX + -3.7, 1.25, -12.3],
       [2760, DX + -2.12, 1.92, -10.25, DX + -3.7, 1.25, -12.3],
-      [2761, DX + -4.6, 2.05, -9.4, DX + -2.8, 1.2, -10.7],
-      [2880, DX + -4.23, 1.92, -9.05, DX + -2.8, 1.2, -10.7],
-      [2881, DX + -3.8, 2.05, -8.6, DX + -1.2, 1.3, -4.5],
-      [3000, DX + -3.50, 1.92, -8.25, DX + -1.2, 1.3, -4.5],
+      [2761, DX + -4.8, 2.05, -8.4, DX + -2.8, 1.2, -10.7],
+      [2880, DX + -4.5, 1.92, -8.15, DX + -2.8, 1.2, -10.7],
+      [2881, DX + -2.1, 2.05, -8.1, DX + -2.8, 1.25, -10.7],
+      [3000, DX + -2.0, 1.92, -7.9, DX + -2.8, 1.25, -10.7],
       [3001, DX + -3.4, 2.05, -6.2, DX + -0.6, 1.9, -8.8],
       [3120, DX + -3.13, 1.92, -5.85, DX + -0.6, 1.9, -8.8],
       [3121, DX + -3.6, 2.05, -9.2, DX + -2.6, 1.25, -10.7],
@@ -4349,16 +4404,60 @@
       [3840, DX + 1.66, 1.92, -6.05, DX + -0.7, 1.6, -9.7],
       [3841, DX + 1.4, 2.05, -6.8, DX + -1.1, 1.0, -9.2],
       [3960, DX + 1.29, 1.92, -6.45, DX + -1.1, 1.0, -9.2],
-      [3961, DX + 2.6, 2.05, -5.2, DX + -0.2, 1.5, -4.2],
-      [4080, DX + 2.39, 1.92, -4.85, DX + -0.2, 1.5, -4.2],
-      [4081, DX + 2.4, 2.05, -5.6, DX + -0.4, 1.35, -6.5],
-      [4200, DX + 2.21, 1.92, -5.25, DX + -0.4, 1.35, -6.5],
+      [3961, DX + 1.8, 2.05, -7.6, DX + 0.0, 1.5, -3.4],
+      [4080, DX + 1.7, 1.92, -7.35, DX + 0.0, 1.5, -3.4],
+      [4081, DX + 2.6, 2.05, -9.8, DX + -0.5, 1.35, -5.2],
+      [4200, DX + 2.4, 1.92, -9.55, DX + -0.5, 1.35, -5.2],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
       [4320, DX + 1.10, 1.92, -5.55, DX + -0.45, 1.25, -8.2]
       ].map(function (k) {
         return [k[0], { px: k[1], py: k[2], pz: k[3], tx: k[4], ty: k[5], tz: k[6] }];
       }));
 
+    /* POLISH: distance-driven gait. Phase comes from root arc-length,
+       amplitude from root speed — feet plant instead of skating, and
+       authored walk with a still root (or a moving root with walk=0)
+       both resolve to what the body is actually doing. */
+    function distTable(track) {
+      var cum = [0], prev = track(1);
+      for (var f = 2; f <= 4321; f++) {
+        var q = track(clamp(f,1,4320));
+        cum.push(cum[cum.length-1] + Math.hypot(q.x-prev.x, q.z-prev.z));
+        prev = q;
+      }
+      return cum;
+    }
+    var kaelDist = distTable(kaelTrack), foxDist = distTable(foxTrack), lucienDist = distTable(lucienTrack);
+    function gaitAt(cum, f, strideAmp) {
+      var fi = clamp(Math.round(f), 1, 4320);
+      var d = cum[fi-1] + (cum[fi] - cum[fi-1]) * (f - fi);
+      var speed = (cum[clamp(fi+6,1,4320)-1] - cum[clamp(fi-6,1,4320)-1]) / 12 * 24;
+      return { phase: d * Math.PI / (2 * strideAmp),
+               amp: clamp(speed / .12, 0, 1), speed: speed };
+    }
+    /* POLISH: continuous camera — gaussian blend across beat cuts so
+       the camera glides between framings instead of teleporting, and
+       the target tracks the subjects instead of freezing for 120f. */
+    var _camRaw = camTrack;
+    camTrack = function (f) {
+      var o = _camRaw(f);
+      var beat = beatOf(clamp(Math.round(f),1,4320));
+      var prog = ((f - 1) % 120) / 120;
+      var kp = kaelTrack(f), fp = foxTrack(f);
+      var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
+      o.tx = lerp(o.tx, mx, .3); o.tz = lerp(o.tz, mz, .3);
+      o.ty = lerp(o.ty, 1.22, .25);
+      /* motivated move: slow orbit (direction alternates by beat) +
+         gentle push-in, instead of the same locked drift every beat */
+      var dir = (beat % 2 ? -1 : 1), ang = dir * (prog - .5) * .09;
+      var dx = o.px - o.tx, dz = o.pz - o.tz;
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      var push = 1 - prog * .07;
+      o.px = o.tx + (dx * ca - dz * sa) * push;
+      o.pz = o.tz + (dx * sa + dz * ca) * push;
+      o.py += Math.sin(prog * Math.PI) * .12;
+      return o;
+    };
     scene.add(fill.target); scene.add(faceKey.target);
     /* ---------- environment per set: light, fog, rain ---------- */
     rainLayers.forEach(function (l) { l.baseOp = l.mesh.material.opacity; });
@@ -4392,7 +4491,7 @@
              fill: 1.15, face: 1.3, cf: 0x8fb0e4, cfi: 6.0, rain: .7, rz: .32, exp: 1.48 }
       }[s];
       if (s === "D") { /* inside: mostly shadow, faces still read */
-        cfg = Object.assign({}, cfg, { bg: 0x04060e, fog: 0x070c18, den: .02, hemi: .68,
+        cfg = Object.assign({}, cfg, { bg: 0x04060e, fog: 0x070c18, den: .012, hemi: .82,
           mi: .8, fill: .7, face: 1.15, cfi: 5.5, rain: 0, exp: 1.55 });
       }
       if (s === "M" && f > 1080) { /* the memory losing its colour */
@@ -4428,7 +4527,7 @@
       var watcherBeat = false;
       var showKael = true;
       var showElara = false; /* Ep2: Elara is a distant voice only, never shown */
-      var showLucien = f >= 3961; /* silhouette at the door, beats 34-36 */
+      var showLucien = f >= 3940; /* silhouette at the door, beats 34-36 */
       var showFox = true;
       kael.root.visible = kael.pool.visible = showKael;
       elara.root.visible = elara.pool.visible = showElara;
@@ -4437,7 +4536,19 @@
       if (showKael) poseKaelG(f, kaelTrack(f));
       if (showElara) poseElaraG(f, elaraTrack(f));
       if (showLucien) poseLucienG(f, lucienTrack(f));
-      if (showFox) poseFox(f, foxTrack(f));
+      if (showFox) {
+        var fp2 = foxTrack(f), kp4 = kaelTrack(f);
+        var attach = ss((f - 1760) / 45) * (1 - ss((f - 2140) / 60));
+        if (attach > 0) {
+          var yr4 = kp4.yaw * DEG;
+          var sx = kp4.x - Math.cos(yr4) * .3, sz = kp4.z + Math.sin(yr4) * .3;
+          fp2.x = lerp(fp2.x, sx, attach); fp2.z = lerp(fp2.z, sz, attach);
+          fp2.y = lerp(fp2.y || 0, (kp4.y || 0) + 1.34, attach);
+          fp2.yaw = lerp(fp2.yaw, kp4.yaw, attach);
+          fp2.lie = Math.max(fp2.lie || 0, attach * .5);
+        }
+        poseFox(f, fp2);
+      }
 
       /* the watcher, still behind his pillar */
       watcher.visible = watcherBeat;
@@ -4485,8 +4596,8 @@
         crystal.position.y = 3.05 + Math.sin(f * .07) * .07;
         crystal.userData.mat.emissiveIntensity = .05 + pulse * 1.6;
         crystalCore.material.opacity = pulse * .85;
-        crystalGlow.material.opacity = pulse * .55;
-        crystalLight.intensity = 2.5 + pulse * 62;
+        crystalGlow.material.opacity = pulse * .34;
+        crystalLight.intensity = 2.5 + pulse * 26;
         doorSet.userData.inlay.material.opacity = .14 + pulse * .7;
         chamberDust.material.opacity = .13 + pulse * .5;
         driftDust(chamberDust, f, false);
@@ -4535,9 +4646,7 @@
     var _lastFov = 40;
     function applyLens(f) {
       var fov = lensAt(f);
-      if (Math.abs(fov - _lastFov) > .01) {
-        camera.fov = fov; camera.updateProjectionMatrix(); _lastFov = fov;
-      }
+      camera.fov = fov; camera.updateProjectionMatrix(); _lastFov = fov;
       return fov;
     }
     /* shot vocabulary actually used (docs/SHOT-LIST.md): 65 shots */
@@ -4640,7 +4749,7 @@
       var fadeIn = 1 - ss(f / 72);
       if (fadeIn > .01) { x.fillStyle = "rgba(0,0,0," + fadeIn + ")"; x.fillRect(0, 0, W, H); }
       var focus = K(f, [[1, 0], [4200, 0], [4280, .7], [4320, .7]]);
-      var deep = .95;
+      var deep = .68;
       var cx = lerp(960, 860, focus), cy = lerp(540, 610, focus);
       var vg = x.createRadialGradient(cx, cy, 460 - focus * 70, 960, 560, 1210 - deep * 90);
       vg.addColorStop(0, "rgba(3,5,12,0)");
@@ -4658,8 +4767,9 @@
       for (var tx = gx; tx < W; tx += 480)
         for (var ty = gy; ty < H; ty += 270) x.drawImage(grainC, tx, ty);
       x.restore();
-      if (f >= 4314) { x.fillStyle = "rgba(0,0,0," + (ss((f - 4314) / 6) * .55) + ")"; x.fillRect(0, 0, W, H); }
+      if (f >= 4318) { x.fillStyle = "rgba(0,0,0," + (ss((f - 4318) / 2) * .8) + ")"; x.fillRect(0, 0, W, H); }
       if (f >= 4320) { x.fillStyle = "#000"; x.fillRect(0, 0, W, H); } /* the cut to black */
+      window.__bwmQaGrade = { fadeIn: fadeIn, fadeOut: f >= 4320 ? 1 : (f >= 4314 ? ss((f - 4314) / 6) * .55 : 0) };
     }
     function sizeRenderer() {
       var w = stageEl.clientWidth || 1280;
@@ -4709,6 +4819,125 @@
         x.restore();
       },
       end: function () { sizeRenderer(); }
+    };
+    var _qaV = new THREE.Vector3(), _qaQ = new THREE.Quaternion();
+    function _qaPos(obj) {
+      obj.getWorldPosition(_qaV);
+      return [+_qaV.x.toFixed(4), +_qaV.y.toFixed(4), +_qaV.z.toFixed(4)];
+    }
+    function _qaSole(leg) {
+      /* ankle world pos + rotated sole offset (foot ball centre
+         (0,-.046,.04), radius .052*.56=.029 -> sole ~(0,-.075,.04)) */
+      var p = _qaPos(leg.ankle);
+      leg.ankle.getWorldQuaternion(_qaQ);
+      var o = new THREE.Vector3(0, -.075, .04).applyQuaternion(_qaQ);
+      return [+(p[0] + o.x).toFixed(4), +(p[1] + o.y).toFixed(4),
+              +(p[2] + o.z).toFixed(4)];
+    }
+    function _qaHuman(rig) {
+      var d = 180 / Math.PI;
+      return {
+        visible: rig.root.visible,
+        root: _qaPos(rig.root), torso: _qaPos(rig.torso),
+        head: _qaPos(rig.head.group),
+        shoulderL: _qaPos(rig.armL.sh), shoulderR: _qaPos(rig.armR.sh),
+        elbowL: _qaPos(rig.armL.el), elbowR: _qaPos(rig.armR.el),
+        wristL: _qaPos(rig.armL.wr), wristR: _qaPos(rig.armR.wr),
+        hipL: _qaPos(rig.legL.hip), hipR: _qaPos(rig.legR.hip),
+        kneeL: _qaPos(rig.legL.knee), kneeR: _qaPos(rig.legR.knee),
+        ankleL: _qaPos(rig.legL.ankle), ankleR: _qaPos(rig.legR.ankle),
+        soleL: _qaSole(rig.legL), soleR: _qaSole(rig.legR),
+        angles: {
+          rootYaw: rig.root.rotation.y * d,
+          torsoX: rig.torso.rotation.x * d, torsoY: rig.torso.rotation.y * d,
+          headX: rig.head.group.rotation.x * d,
+          headY: rig.head.group.rotation.y * d,
+          shoulderLX: rig.armL.sh.rotation.x * d,
+          shoulderRX: rig.armR.sh.rotation.x * d,
+          elbowLX: rig.armL.el.rotation.x * d,
+          elbowRX: rig.armR.el.rotation.x * d,
+          hipLX: rig.legL.hip.rotation.x * d,
+          hipRX: rig.legR.hip.rotation.x * d,
+          kneeLX: rig.legL.knee.rotation.x * d,
+          kneeRX: rig.legR.knee.rotation.x * d
+        }
+      };
+    }
+    /* Seek to authored frame f (integer 1..4320), render it exactly as
+       the player does, and return plain-data rig/camera/prop state. */
+    window.__bwmQaSample = function (f) {
+      frame = f; updateScene(f); /* pose only: no GL render per sample */
+      scene.updateMatrixWorld(true);
+      var cam = camTrack(frame), kp = kaelTrack(frame), fp = foxTrack(frame);
+      return {
+        frame: frame, beat: beatOf(frame),
+        camera: { pos: _qaPos(camera), target: [cam.tx, cam.ty, cam.tz],
+                  fov: camera.fov },
+        actors: {
+          kael: _qaHuman(kael), lucien: _qaHuman(lucien),
+          elara: { visible: elara.root.visible, root: _qaPos(elara.root) },
+          fox: { visible: fox.root.visible, root: _qaPos(fox.root),
+                 body: _qaPos(fox.body), head: _qaPos(fox.head),
+                 pawFL: _qaPos(fox.legFL.knee), pawFR: _qaPos(fox.legFR.knee),
+                 pawBL: _qaPos(fox.legBL.knee), pawBR: _qaPos(fox.legBR.knee) }
+        },
+        pose: {
+          lucien: { walk: window.__bwmEffWalkL || 0, kneel: 0, knees: 0 },
+          kael: { walk: window.__bwmEffWalk || 0, kneel: kp.kneel || 0,
+                  knees: kp.knees || 0, yaw: kp.yaw },
+          fox: { walk: fp.walk || 0, lie: fp.lie || 0, sit: fp.sit || 0 }
+        },
+        props: {
+          door: { visible: true, pos: _qaPos(stoneDoor),
+                  rotY: stoneDoor.rotation.y },
+          panel: { visible: true, pos: _qaPos(ep2.panel),
+                   glow: ep2.panelGlow.material.opacity },
+          platforms: ep2.platforms.map(function (p, i) {
+            return { i: i, pos: _qaPos(p), topY: p.position.y + .17,
+                     rotX: p.rotation.x, rotZ: p.rotation.z };
+          }),
+          ledge: { visible: true, pos: _qaPos(ep2.ledge),
+                   topY: ep2.ledge.position.y + .15,
+                   rotZ: ep2.ledge.rotation.z },
+          caseLid: { visible: true, pos: _qaPos(ep2.caseLid),
+                     rotZ: ep2.caseLid.rotation.z },
+          pendant: { visible: ep2.pendant.visible, pos: _qaPos(ep2.pendant) },
+          key: { visible: ep2.key.visible, pos: _qaPos(ep2.key),
+                 parent: ep2.key.parent === ep2.caseGroup ? "case"
+                       : ep2.key.parent === doorSet ? "doorSet" : "other" },
+          scroll: { visible: true, pos: _qaPos(ep2.scroll),
+                    scaleX: ep2.scroll.scale.x },
+          archive: { visible: true, pos: _qaPos(ep2.archive),
+                     rotY: ep2.archive.rotation.y },
+          map: { visible: ep2.map.visible, pos: _qaPos(ep2.map),
+                 scaleX: ep2.map.scale.x, aurel: ep2.aurel.material.opacity },
+          drawer: { visible: true, pos: _qaPos(ep2.drawer) },
+          lantern: { visible: true, pos: _qaPos(ep2.lantern),
+                     glow: ep2.lampGlow.material.opacity },
+          guardian: { visible: ep2.guardian.visible,
+                      pos: _qaPos(ep2.guardian),
+                      opacity: ep2.guardianMat.opacity },
+          crystal: { visible: true, pos: _qaPos(crystal),
+                     emissive: crystal.userData.mat.emissiveIntensity,
+                     light: crystalLight.intensity },
+          violet: { seam: ep2.violetSeam.material.opacity,
+                    light: ep2.violetLight.intensity,
+                    spell: ep2.spell.material.opacity }
+        },
+        grade: window.__bwmQaGrade || null
+      };
+    };
+    /* Fractional-frame sample for the 30 fps render path: renders at
+       exact f (like filmComposite.frame) without show()'s rounding.
+       Used to prove beat-boundary cuts are not smeared at f = x.5. */
+    window.__bwmQaSubtitle = function (f) { var s2 = null; return (typeof subtitleAt==='function' && (s2=subtitleAt(f))) ? s2.text : null; };
+    window.__bwmQaSampleExact = function (f) {
+      frame = Math.round(f); updateScene(f);
+      scene.updateMatrixWorld(true);
+      var cam = camTrack(f);
+      return { frame: f, camera: { pos: _qaPos(camera),
+               target: [cam.tx, cam.ty, cam.tz], fov: camera.fov },
+               kaelRoot: _qaPos(kael.root), foxRoot: _qaPos(fox.root) };
     };
     } /* end of the 3D scene */
 
