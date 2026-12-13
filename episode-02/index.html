@@ -3956,7 +3956,7 @@
       /* guardian witness: translucent pale-blue projection, never solid */
       ep2.guardian = new THREE.Group(); ep2.guardian.position.set(0, .32, -10.2); ep2.guardian.scale.setScalar(.88);
       doorSet.add(ep2.guardian);
-      var gMat = new THREE.MeshBasicMaterial({ color: 0x9fd4ff, transparent: true, opacity: 0,
+      var gMat = new THREE.MeshBasicMaterial({ color: 0x5ea9dd, transparent: true, opacity: 0,
         depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
       ep2.guardianMat = gMat;
       var gDress = M(lathe([[.02, 0], [.52, .06], [.4, .8], [.26, 1.35], [.3, 1.62], [.16, 1.95], [.02, 2.02]], 22), gMat, 0, 0, 0, false);
@@ -4095,8 +4095,8 @@
       /* guardian projection beats 29-32, dissolves to motes */
       var wit = K(f, [[1, 0], [3380, 0], [3480, .62], [3720, .58], [3780, .42], [3840, 0], [4320, 0]]);
       ep2.guardian.visible = wit > .02;
-      ep2.guardianMat.opacity = wit * (.5 + Math.sin(f * .45) * .07);
-      ep2.guardianGlow.material.opacity = wit * .28;
+      ep2.guardianMat.opacity = wit * (.34 + Math.sin(f * .45) * .05);
+      ep2.guardianGlow.material.opacity = wit * .14;
       ep2.guardian.position.y = .32 + Math.sin(f * .09) * .04;
       ep2.guardian.rotation.y = Math.sin(f * .05) * .06
         + K(f, [[3360,0],[3540,-.18],[3660,.1],[3840,0]]);
@@ -4743,8 +4743,8 @@
       [2760, DX + -2.12, 1.92, -10.25, DX + -3.7, 1.25, -12.3],
       [2761, DX + -4.8, 2.05, -8.4, DX + -2.8, 1.2, -10.7],
       [2880, DX + -4.5, 1.92, -8.15, DX + -2.8, 1.2, -10.7],
-      [2881, DX + -4.7, 2.05, -8.9, DX + -2.7, 1.25, -10.6],
-      [3000, DX + -4.4, 1.92, -8.65, DX + -2.7, 1.25, -10.6],
+      [2881, DX + -2.1, 2.05, -8.1, DX + -2.8, 1.25, -10.7],
+      [3000, DX + -2.0, 1.92, -7.9, DX + -2.8, 1.25, -10.7],
       [3001, DX + -3.4, 2.05, -6.2, DX + -0.6, 1.9, -8.8],
       [3120, DX + -3.13, 1.92, -5.85, DX + -0.6, 1.9, -8.8],
       [3121, DX + -3.6, 2.05, -9.2, DX + -2.6, 1.25, -10.7],
