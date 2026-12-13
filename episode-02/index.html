@@ -4218,7 +4218,7 @@
       ep2.violetLight.intensity = K(f, [[1, 0], [2900, 0], [2980, 7], [3240, 4], [3960, 6], [4030, 16], [4200, 9], [4320, 15]]);
       ep2.spell.material.opacity = K(f, [[1, 0], [3975, 0], [4002, 1], [4045, .45], [4080, .18], [4320, .1]]);
       ep2.crackGlow.material.opacity =
-        K(f, [[1, 0], [3955, 0], [3995, .85], [4080, .8], [4200, .65], [4320, .9]]);
+        K(f, [[1, 0], [3955, 0], [3995, 1], [4080, .95], [4200, .8], [4320, 1]]);
     }
 
 
@@ -4648,9 +4648,9 @@
       [840, { walk: 0, headX: .18, sad: .85, rF: .2, rD: .4 }],
       [855, { x: DX + 2.15, z: -6.25, y: .05, yaw: 112, kneel: .35, lean: .28, headX: .3, rF: .26, rD: .4, curlR: .2, spreadR: .6, contact: .3, armRY: 25 }],
       [888, { x: DX + 1.8, z: -6.45, y: .04, yaw: 104, kneel: .72, lean: .4, rF: .32, rD: .44, contact: .4 }],
-      [915, { x: DX + 1.62, z: -6.48, y: -.07, yaw: 100, kneel: .9, lean: .46, rF: .34, rD: .46, curlR: .25, spreadR: .5, contact: .5, wristR: -.35 }],
-      [940, { rF: .36, rD: .47, headX: .36 }],
-      [960, { y: -.03, rF: .3, rD: .42, headX: .24, browL: .9, contact: .4 }],
+      [915, { x: DX + 1.62, z: -6.48, y: 0, yaw: 100, kneel: .92, lean: .58, rF: .22, rD: .52, curlR: .25, spreadR: .5, contact: .5, wristR: -.35 }],
+      [940, { rF: .24, rD: .53, headX: .38 }],
+      [960, { rF: .24, rD: .48, headX: .26, browL: .9, contact: .4 }],
       [990, { x: DX + 2.05, z: -6.32, y: 0, yaw: 108, kneel: .65, wristR: .1, armRY: 30 }],
       [1010, { x: DX + 2.28, z: -6.5, yaw: 102, rF: .44, rD: .3, contact: .8, wide: 1.16, headX: -.12 }],
       [1060, { rF: .14, rD: .44, contact: 0, lean: .2, headX: .3, sad: .9 }],
@@ -4731,8 +4731,8 @@
       [3840, { headX: .1 }],
       [3900, { kneel: .8, lean: .36, headX: .4, rF: .4, rD: .46, lF: .36, lD: .46, contact: .6, x: DX - 1.05, z: -8.62, y: .3 }],
       [3960, { kneel: .35, x: DX - .92, z: -8.58, yaw: 30, rF: .32, rD: .36, contact: .5, wide: 1.12 }],
-      [4020, { kneel: 0, x: DX - .72, z: -8.5, yaw: 16, lean: -.02, wide: 1.22, browL: 1, rF: .24, rD: .38, lF: .46, lD: .3, armLY: -42, contact: .55, headX: -.04 }],
-      [4080, { x: DX - .62, z: -8.46, yaw: 10, headY: -12, pupil: -4, lF: .48, lD: .28 }],
+      [4020, { kneel: 0, x: DX - 1.05, z: -7.5, y: 0, yaw: 16, walk: .8, lean: -.02, wide: 1.22, browL: 1, rF: .24, rD: .38, lF: .46, lD: .3, armLY: -42, contact: .55, headX: -.04 }],
+      [4080, { x: DX - 1.0, z: -7.45, yaw: 10, walk: 0, headY: -12, pupil: -4, lF: .48, lD: .28 }],
       [4140, { x: DX - .5, z: -8.36, y: .3, yaw: 4, walk: .8, gait: "nervous", rF: .26, rD: .38, contact: .5, lean: .1, sad: .45, browK: .8 }],
       [4200, { walk: 0, headX: -.02, wide: 1.12 }],
       [4260, { rF: .4, rD: .3, lF: .38, lD: .32, contact: .6, headX: .34, gaze: 4, lean: .2 }],
@@ -4778,7 +4778,7 @@
       [720, { sit: .7, headY: 18 }],
       [800, { x: DX + 2.32, z: -6.45, yaw: 92, walk: 1, sit: 0, headX: .3, glow: 0 }],
       [855, { x: DX + 2.26, z: -6.58, yaw: 215, walk: .6, lie: 0, sit: .3, paw: 1.3, headX: .3, glow: 0 }],
-      [895, { x: DX + 2.22, z: -6.62, yaw: 245, walk: 0, sit: .6, paw: 1.85, headX: .36, headY: -14, glow: 0 }],
+      [895, { x: DX + 2.22, z: -6.62, yaw: 245, walk: 0, sit: .65, paw: 2.05, headX: .36, headY: -14, glow: 0 }],
       [960, { sit: .58, paw: 1.7, yaw: 228, headY: -22, glow: 0 }],
       [1010, { x: DX + 2.25, z: -7.08, yaw: 62, sit: .5, paw: 1, headY: -18 }],
       [1080, { lie: .4, tremble: .45 }],
@@ -4834,8 +4834,8 @@
       [3840, { glow: 0, lie: .3, y: .3 }],
       [3905, { x: DX - 1.02, z: -8.12, y: .3, yaw: 196, walk: 1, sit: 0, lie: 0 }],
       [3960, { x: DX - .48, z: -8.72, y: .3, yaw: 150, walk: .7, sit: .35, glow: 0 }],
-      [4020, { x: DX - .24, z: -8.78, yaw: 28, walk: 0, sit: .62, lie: .1, ear: .95, tremble: .8, headY: -24, paw: 1.2 }],
-      [4080, { x: DX - .22, z: -8.8, yaw: 22, sit: .66, ear: .9, tremble: .65, headY: -18 }],
+      [4020, { x: DX - .6, z: -7.75, y: 0, yaw: 28, walk: 0, sit: .62, lie: .1, ear: .95, tremble: .8, headY: -24, paw: 1.2 }],
+      [4080, { x: DX - .58, z: -7.78, yaw: 22, sit: .66, ear: .9, tremble: .65, headY: -18 }],
       [4140, { x: DX - .95, z: -8.85, y: .3, yaw: 16, walk: .8, sit: 0, lie: 0, glow: 0 }],
       [4200, { walk: 0, lie: .35, tremble: .5 }],
       [4320, { ear: .8, headY: -20 }]
@@ -4911,8 +4911,8 @@
       [3840, DX + 1.66, 1.92, -6.05, DX + -0.7, 1.6, -9.7],
       [3841, DX + 0.4, 1.6, -7.3, DX + -1.05, 0.88, -8.85],
       [3960, DX + 0.22, 1.5, -7.55, DX + -1.08, 0.85, -8.88, true],
-      [3961, DX + 2.85, 2.3, -11.6, DX + -0.35, 1.05, -5.6],
-      [4080, DX + 2.6, 2.25, -12.2, DX + -0.3, 1.0, -5.8, true],
+      [3961, DX + 3.15, 2.2, -9.0, DX + 0.15, 1.15, -4.85],
+      [4080, DX + 3.05, 2.18, -9.25, DX + 0.1, 1.12, -4.95, true],
       [4081, DX + 2.95, 2.25, -10.65, DX + -0.45, 1.32, -6.5],
       [4200, DX + 2.8, 2.18, -10.35, DX + -0.42, 1.34, -6.35, true],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
@@ -5494,7 +5494,7 @@
         [1560,46],[1920,42],[2400,40],[2880,38],[3240,36],[3600,40],[3960,42],[4320,36]]);
       var beat = beatOf(clamp(Math.round(f),1,4320));
       var over = { 7: 38, 10: 42, 11: 42, 14: 40, 18: 38, 21: 34, 22: 36,
-                   25: 40, 26: 36, 27: 40, 32: 34, 33: 44, 34: 40 }[beat];
+                   25: 40, 26: 36, 27: 40, 32: 34, 33: 50, 34: 40 }[beat];
       if (over == null) return base;
       var prog = ((f - 1) % 120) / 120;
       return lerp(base, over, prog);
