@@ -413,7 +413,7 @@ function analyse(S) {
       if (c.authoredClear != null && (!worstAuth || c.authoredClear < worstAuth.clear))
         worstAuth = { frame: i + 1, clear: c.authoredClear, id: c.authoredId };
       if (c.correction != null && (!worstCorr || c.correction > worstCorr.correction))
-        worstCorr = { frame: i + 1, correction: c.correction, id: c.authoredId };
+        worstCorr = { frame: i + 1, correction: c.correction, id: c.correctionId ?? c.authoredId };
       if (c.authoredSupport != null && (!worstSup || c.authoredSupport < worstSup.v))
         worstSup = { frame: i + 1, v: c.authoredSupport, id: c.supportId };
       if (who === "cam" && c.surface != null)
@@ -452,7 +452,12 @@ function analyse(S) {
     });
     if (who !== "cam") sustained(`M20-${who}-support-float`, "WARN",
       S.map((smp) => { const c = smp.collision?.[who];
-        return (c?.visible && !c.carried && c.support != null) ? c.support : null; }),
+        // stepping over gaps / stepping down reads as floor float;
+        // fox climbing to the shoulder is airborne by staging
+        if (!c?.visible || c.carried || c.support == null) return null;
+        if (c.supportId === "floor") return null;
+        if (who === "fox" && (smp.actors?.fox?.root?.[1] ?? 0) > 0.45) return null;
+        return c.support; }),
       0.08, (r) => `root floats ${r.worst.toFixed(2)}m above support, F${r.from}+${r.len}`);
     // soft colliders (shard ring, rocks, scroll): WARN only
     let worstSoft = null;

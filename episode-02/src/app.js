@@ -4239,8 +4239,11 @@
       [1260, { x: DX + 1.55, z: -4.35, yaw: 8, walk: 1, gait: "nervous", lean: .16, rF: .3, rD: .3 }],
       [1310, { x: DX + 1.3, z: -2.95, walk: 0, lean: -.04, rF: -.06, lF: -.06, wide: 1.2, browL: 1 }],
       [1320, { lean: .1, headX: .24, sad: .95 }],
+      [1330, { x: DX + 1.45, z: -3.9, yaw: 35, walk: 1, gait: "nervous" }],
       [1350, { x: DX + 1.65, z: -4.9, yaw: 60, walk: 1, gait: "nervous" }],
+      [1365, { x: DX + 2.0, z: -5.7, yaw: 80, walk: 1, gait: "cautious" }],
       [1380, { x: DX + 2.3, z: -6.5, yaw: 94, walk: 1, gait: "cautious" }],
+      [1395, { x: DX + 2.32, z: -6.52, walk: .5 }],
       [1410, { walk: 0, kneel: .7, lean: .36, rF: .42, rD: .4, contact: .7, headX: .3 }],
       [1440, { rF: .3, rD: .3, contact: .3 }],
       [1500, { kneel: 0, x: DX + .7, z: -6.7, yaw: 205, headX: .22, gaze: 4, wide: 1.12 }],
@@ -4257,13 +4260,13 @@
       [2160, { walk: 0, headY: 34, pupil: 6 }],
       [2210, { x: DX - 2.2, z: -10.15, kneel: .8, lean: .34, lF: .44, lD: .34, contact: .6, headX: .36 }],
       [2260, { kneel: 0, z: -10.85, walk: .8, gait: "cautious", y: .28, lF: .1, lD: .46, contact: 0 }],
-      [2310, { yaw: 62, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
+      [2310, { yaw: 110, kneel: .7, lean: .3, rF: .42, rD: .4, lF: .4, lD: .42, contact: .6, headX: .32 }],
       /* step OFF platform 5 before dropping: root y holds until the
          footprint is cleared, then steps down beside the lantern */
-      [2328, { kneel: 0, yaw: 150, x: DX - 2.66, z: -11.4, y: .29 }],
-      [2352, { yaw: 142, x: DX - 2.62, z: -11.55, y: 0, headX: -.06, wide: 1.08 }],
+      [2328, { kneel: 0, yaw: 140, x: DX - 2.66, z: -11.4, y: .29 }],
+      [2352, { yaw: 142, x: DX - 2.75, z: -11.75, y: 0, headX: -.06, wide: 1.08 }],
       [2400, { headX: .14, sad: .55 }],
-      [2470, { x: DX - 3.15, z: -11.3, yaw: 252, walk: 1, gait: "cautious", headX: -.1 }],
+      [2470, { x: DX - 3.25, z: -11.35, yaw: 252, walk: 1, gait: "cautious", headX: -.1 }],
       [2520, { walk: 0 }],
       [2580, { x: DX - 3.52, z: -11.12, yaw: 262, lean: .14, headX: .1, rF: .3, rD: .3, sad: .9, tear: .4 }],
       [2640, { headX: .26, eyesShut: .35 }],
@@ -4276,15 +4279,17 @@
       [3060, { yaw: 150, headX: -.08, browL: .9, mouth0: .06 }],
       [3120, { headX: .06 }],
       [3180, { yaw: 6, eyesShut: .25, headX: .22, sad: 1, tear: .8, shoulder: .06 }],
-      [3240, { yaw: 120, headX: .34, gaze: 4, tear: .3 }],
-      [3270, { x: DX - 2.9, z: -11.55, yaw: 235, walk: .8, gait: "cautious" }],
+      [3240, { yaw: 150, headX: .34, gaze: 4, tear: .3 }],
+      [3270, { x: DX - 2.9, z: -11.55, yaw: 215, walk: .8, gait: "cautious" }],
       [3300, { x: DX - 3.52, z: -11.12, yaw: 260, walk: .8, gait: "cautious" }],
       [3340, { walk: 0, headY: 26, pupil: 5 }],
       [3390, { rF: .42, rD: .3, contact: .8, lean: .2, headX: .24 }],
       /* route south of the pillar base, then step UP onto the dais */
       [3420, { x: DX - 2.9, z: -11.55, yaw: 205, walk: 1, gait: "cautious", rF: .3, rD: .36, contact: .5 }],
       [3460, { x: DX - 2.3, z: -10.75, y: 0, yaw: 190, walk: .8, gait: "cautious" }],
-      [3505, { x: DX - 1.7, z: -9.35, y: .3, yaw: 182, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
+      [3475, { x: DX - 2.1, z: -10.35, y: .18, yaw: 186, walk: .8, gait: "cautious" }],
+      [3495, { x: DX - 1.8, z: -9.7, y: .3, yaw: 182, walk: .8, gait: "cautious", rF: .24, rD: .4, contact: .4, wide: 1.14, headX: -.1 }],
+      [3505, { x: DX - 1.7, z: -9.35, y: .3, yaw: 182, walk: .8, gait: "cautious" }],
       [3540, { walk: 0, headX: -.04, x: DX - 1.1, z: -8.7, y: .3 }],
       [3600, { headX: .08, browL: .85 }],
       [3660, { headX: .18, sad: .7 }],
@@ -4313,8 +4318,8 @@
       /* threshold silhouette: climbs the door steps to the top step,
          outside the sealed slab; he never crosses z=-1.95 */
       [3940, { aura: .15, x: DX + .35, z: -.55, y: .13 }],
-      [3980, { z: -1.0, y: .25, walk: 1 }],
-      [4000, { z: -1.25, y: .37, walk: 1 }],
+      [3965, { z: -.82, y: .25, walk: 1 }],
+      [3985, { z: -1.18, y: .37, walk: 1 }],
       [4020, { aura: 1.25, palm: .85, rF: .44, rD: .18, lean: .06, z: -1.35, y: .37, walk: 1 }],
       [4080, { aura: 1.05, palm: .4, rF: .3, rD: .3, walk: 0 }],
       [4200, { aura: 1.15 }],
@@ -4372,6 +4377,7 @@
       [3180, { headY: 28, ear: .4, glow: .45 }],
       [3240, { lie: .5, eyeOpen: .7, glow: .45 }],
       [3360, { sit: .6, headY: -18, glow: .32 }],
+      [3405, { x: DX - 1.75, z: -9.55, y: .3, yaw: 178, walk: 1, sit: 0, glow: .35 }],
       [3440, { x: DX - 1.15, z: -9.0, y: .3, yaw: 178, walk: 1, sit: 0, glow: .35 }],
       [3480, { x: DX - .35, z: -8.55, y: .3, yaw: 178, walk: 1, sit: 0, glow: .35 }],
       [3540, { walk: 0, sit: .8, glow: .35, y: .3 }],
@@ -4407,8 +4413,8 @@
       [1080, DX + 1.45, 1.85, -3.8, DX + 2.75, 1.45, -6.6],
       [1081, DX + 2.75, 2.05, -3.55, DX + 2.0, 1.3, -6.3],
       [1200, DX + 2.6, 1.92, -3.35, DX + 2.0, 1.3, -6.3],
-      [1201, DX + 2.55, 2.05, -5.9, DX + 1.2, 1.3, -3.6],
-      [1320, DX + 2.4, 1.92, -3.5, DX + 1.05, 1.35, -2.7],
+      [1201, DX + 2.5, 2.05, -5.2, DX + 1.2, 1.3, -3.6],
+      [1320, DX + 2.4, 1.92, -3.6, DX + 1.05, 1.35, -2.7],
       [1321, DX + 2.5, 2.05, -3.6, DX + 1.6, 1.0, -5.2],
       [1440, DX + 2.35, 1.92, -3.35, DX + 2.35, 0.85, -6.55],
       [1441, DX + 2.8, 2.05, -3.4, DX + 0.2, 1.2, -7.6],
@@ -4437,8 +4443,8 @@
       [2880, DX + -1.5, 1.95, -8.05, DX + -2.55, 1.2, -10.75],
       [2881, DX + -2.1, 2.05, -8.1, DX + -2.55, 1.25, -10.75],
       [3000, DX + -2.0, 1.92, -7.9, DX + -2.55, 1.25, -10.75],
-      [3001, DX + -3.4, 2.05, -6.2, DX + -0.6, 1.9, -8.8],
-      [3120, DX + -3.13, 1.92, -5.85, DX + -0.6, 1.9, -8.8],
+      [3001, DX + -2.9, 2.05, -6.0, DX + -0.6, 1.9, -8.8],
+      [3120, DX + -2.75, 1.92, -5.85, DX + -0.6, 1.9, -8.8],
       [3121, DX + -3.9, 2.35, -8.6, DX + -2.65, 0.8, -10.65],
       [3240, DX + -3.75, 2.25, -8.45, DX + -2.6, 0.78, -10.62],
       [3241, DX + -2.55, 1.85, -11.9, DX + -4.18, 1.5, -11.48],
@@ -4454,7 +4460,7 @@
       [3841, DX + 1.4, 2.05, -6.8, DX + -1.1, 1.0, -9.2],
       [3960, DX + 1.29, 1.92, -6.45, DX + -1.1, 1.0, -9.2],
       [3961, DX + 3.05, 2.0, -6.15, DX + 0.15, 1.5, -2.3],
-      [4080, DX + 1.55, 1.92, -6.9, DX + -0.85, 1.35, -8.75],
+      [4080, DX + 2.05, 1.95, -7.15, DX + -0.55, 1.35, -6.6],
       [4081, DX + 2.6, 2.05, -9.8, DX + -0.5, 1.35, -5.2],
       [4200, DX + 2.4, 1.92, -9.55, DX + -0.5, 1.35, -5.2],
       [4201, DX + 1.2, 2.05, -5.9, DX + -0.45, 1.25, -8.2],
@@ -4664,22 +4670,24 @@
       var ox = lx, oz = lz, oy = y;
       var sup0 = _collSupport(coll, lx, lz);
       var authoredSupport = y - sup0.top, supportId = sup0.id;
-      var res = null;
+      var res = null, first = null;
       for (var pass = 0; pass < 2; pass++) {
         if (!opts.carried) {
           var sup = _collSupport(coll, lx, lz);
           if (y < sup.top - .02) { y = sup.top; supportId = sup.id; }
         }
         res = _collResolveXZ(coll, lx, lz, y, y + opts.height, opts.points);
-        if (pass === 0) { lx = res.lx; lz = res.lz; }
+        if (pass === 0) { first = res; lx = res.lx; lz = res.lz; }
       }
       lx = res.lx; lz = res.lz;
       var supPost = _collSupport(coll, lx, lz);
       out.x = DX + lx; out.z = lz; out.y = y;
       var corr = Math.hypot(lx - ox, lz - oz, y - oy);
-      out._coll = { authoredClear: res.authoredClear, authoredId: res.authoredId,
-        clear: res.clear, worstId: res.worstId, softClear: res.softClear,
-        softId: res.softId, authoredSupport: authoredSupport,
+      out._coll = { authoredClear: first.authoredClear, authoredId: first.authoredId,
+        clear: res.clear, worstId: res.worstId, softClear: first.softClear,
+        softId: first.softId, authoredSupport: authoredSupport,
+        correctionId: Math.abs(y - oy) > Math.hypot(lx - ox, lz - oz)
+          ? supportId : first.authoredId,
         support: y - supPost.top, supportId: supportId, correction: corr,
         carried: !!opts.carried };
       _collLog(f, who, corr, res.authoredId || supportId);
@@ -4698,7 +4706,7 @@
       var attach = ss((f - 1760) / 45) * (1 - ss((f - 2140) / 60));
       if (attach > 0) {
         var yr = kp.yaw * DEG;
-        var sx = kp.x - Math.cos(yr) * .33, sz = kp.z + Math.sin(yr) * .33;
+        var sx = kp.x - Math.cos(yr) * .3, sz = kp.z + Math.sin(yr) * .3;
         fp.x = lerp(fp.x, sx, attach); fp.z = lerp(fp.z, sz, attach);
         fp.y = lerp(fp.y || 0, (kp.y || 0) + 1.34, attach);
         fp.yaw = lerp(fp.yaw, kp.yaw, attach);
@@ -4829,7 +4837,7 @@
       var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
       /* authored close shots (fox/panel/case/door) get little or no
          formula drift: it fought their clearance and framing */
-      var W8 = { 7: [.12, .4], 10: [.15, .6], 11: [.15, .6], 14: [.2, .6],
+      var W8 = { 7: [.12, .4], 10: [.05, .5], 11: [.15, .6], 14: [.2, .6],
                  18: [.2, .6], 21: [0, .3], 26: [.08, .4], 27: [0, .3], 33: [0, .3] }[beat];
       var blend = W8 ? W8[0] : .3, orbitK = W8 ? W8[1] : 1;
       o.tx = lerp(o.tx, mx, blend); o.tz = lerp(o.tz, mz, blend);
@@ -5022,7 +5030,7 @@
       var over = { 7: 34, 14: 36, 18: 36, 21: 34, 26: 33, 27: 31 }[beat];
       if (over == null) return base;
       var prog = ((f - 1) % 120) / 120;
-      return lerp(base, over, ss(prog));
+      return lerp(base, over, prog);
     }
     var _lastFov = 40;
     function applyLens(f) {
