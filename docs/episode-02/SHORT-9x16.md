@@ -149,8 +149,9 @@ Bandage wraps readable? Kael's kneel not cropped at the head?
 
 **S4 · B13 Trial Begins (15–20 s).** Purpose: platforms rise over
 the void, lantern kindles, the rule is spoken. Subject Kael/fox with
-lane ahead, blend .55, dolly 1.00, fov 60 (round-1 fix: 1.25/64 made
-Kael+fox tiny at the top of frame). Sub 16–19.5. Accept: ≥3 platforms + void
+lane ahead, blend .55, dolly 0.92, fov 60, offset rotated -35° so the
+lane reads across frame (round-1: 1.25/64 made Kael+fox tiny;
+round-2: lane was hidden behind Kael). Sub 16–19.5. Accept: ≥3 platforms + void
 visible? Lantern warm point in frame? Kael+fox both in frame?
 Subtitle not covering the platforms' near edge action?
 
@@ -174,7 +175,7 @@ reaction face readable? Fox glow ≤0.12 pulse only (lock)?
 
 **S8 · B25 Lucien's Trace (35–40 s).** Purpose: violet shimmer
 under the sealed door; "He followed us." Authored portrait
-override camera (-2.55, 1.60, -13.40) -> target (-0.20, 1.00, -7.50)
+override camera (-2.55, 1.60, -13.40) -> target (-1.60, 1.15, -7.80)
 doorSet-local, slow push-in: over Kael's shoulder toward the door
 so the violet seam is in frame (round-1 fix: the authored 16:9
 camera + target blend cropped Kael/fox at the frame edge with the
@@ -292,3 +293,16 @@ Looked at the contact sheet + S01/S03/S08/S09 stills + cover.
 Good as-is: S1 hook (face, fox + bandage, door heart carving),
 S3 panel symbol + fox + kneel, S5 fox on shoulder, S11 dissolve,
 S12 end card + subtitle over black.
+
+### Round 2 — QA run 49207237805, artifact ep02-short-qa-47
+
+Short QA **76/76 PASS**, penetration 0, min camera surface
+0.350 m. Looked at contact sheet + S02/S04/S08 stills + cover.
+S2 face profile + fox/bandage at leg: fixed. S9 key, S12 map,
+cover composition: approved. **NOT APPROVED yet — fix list:**
+1. S8 door + violet seam now visible, but Kael cropped at the
+   right edge (cloak only, fox hidden). Target was too far NE;
+   → target (-0.20,1.00,-7.50) → (-1.60,1.15,-7.80) so Kael is
+   foreground right-third, door/seam centre background.
+2. S4 subject big now but the trial lane/platforms hide behind
+   Kael; crystal/dais dominate. → rotate offset -35°, dolly 0.92.
