@@ -1,0 +1,197 @@
+name: Render Episode 02 Short (9:16, 60s)
+
+# The 60 s vertical Short (docs/episode-02/SHORT-9x16.md): 12 segments
+# x 5 s, each its own parallel job using the player's frame-paced
+# segment render at 30 fps (150 genuinely evaluated frames per
+# segment, 1080x1920 composite, 720x1280 internal software render
+# upscaled — the portrait analogue of the film's 720p-internal path).
+# Assemble re-times every segment to exactly 150 frames and
+# concatenates exactly 1800 frames / 60.000 s, silent AAC for player
+# compatibility. Segment 10's job also captures the 1080x1920 cover.
+# A brand-new workflow cannot be workflow_dispatch-ed until it exists
+# on the default branch, so pushes to the short branch that touch
+# render-pipeline paths render here directly (docs-only pushes do
+# not). Merging to main renders the Short again (alongside the
+# full-film render, which has its own workflow); after the merge the
+# branch trigger is inert once the branch is deleted, and dispatch
+# works from main.
+
+run-name: Render Ep02 Short 9:16 60s
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Assemble only: reuse segment artifacts from this run id (blank = full render)"
+        required: false
+        default: ""
+  push:
+    branches: [main, episode-02-short-9x16]
+    paths:
+      - "episode-02/index.html"
+      - "episode-02/short.html"
+      - "episode-02/src/**"
+      - "episode-02/short-subtitles.srt"
+      - "render/render-short.mjs"
+      - ".github/workflows/render-short.yml"
+      - "package.json"
+
+concurrency:
+  group: render-short-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  segment:
+    if: inputs.source_run_id == ''
+    name: segment ${{ matrix.segment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        segment: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Render segment ${{ matrix.segment }} at 30 fps
+        run: |
+          mkdir -p output
+          node render/render-short.mjs "${{ matrix.segment }}" output
+          ls -lh output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-segment-${{ matrix.segment }}
+          path: output/*
+          if-no-files-found: error
+          retention-days: 3
+
+  assemble:
+    needs: [segment]
+    if: always() && (needs.segment.result == 'success' || inputs.source_run_id != '')
+    name: assemble short
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: short-segment-*
+          path: output/chunks
+          merge-multiple: true
+          run-id: ${{ inputs.source_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Re-time segments to 30 fps and concatenate 60 s
+        run: |
+          mkdir -p output/segments output/delivery
+          ls output/chunks/ | sort
+          COUNT=$(ls output/chunks/segment-*.webm | wc -l)
+          echo "segment webms: $COUNT"
+          test "$COUNT" -eq 12
+          test -f output/chunks/cover.png
+          : > output/concat.txt
+          CAPTURED=0
+          for i in $(seq -w 1 12); do
+            D=$(ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 "output/chunks/segment-$i.webm" | tail -1 | tr -d ',')
+            case "$D" in ''|*[!0-9.]*) echo "segment-$i: no packet pts ($D)"; exit 1;; esac
+            N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "output/chunks/segment-$i.webm" | tr -d ',')
+            CAPTURED=$((CAPTURED + N))
+            echo "segment-$i webm duration ${D}s captured_frames=$N/150"
+            ffmpeg -y -v error -i "output/chunks/segment-$i.webm" \
+              -vf "setpts=(PTS-STARTPTS)*5/$D,fps=30,tpad=stop_mode=clone:stop_duration=2,trim=end_frame=150,setpts=N/(30*TB),scale=1080:1920:flags=lanczos,format=yuv420p" \
+              -frames:v 150 -c:v libx264 -preset medium -crf 19 -r 30 \
+              "output/segments/segment-$i.mp4"
+            echo "file 'segments/segment-$i.mp4'" >> output/concat.txt
+          done
+          ffmpeg -y -v error -f concat -safe 0 -i output/concat.txt \
+            -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 \
+            -map 0:v -map 1:a -shortest \
+            -c:v copy -c:a aac -b:a 128k -movflags +faststart \
+            output/delivery/episode-02-short-9x16-60s.mp4
+          cp episode-02/short-subtitles.srt output/delivery/subtitles-episode-02-short.srt
+          cp output/chunks/cover.png output/delivery/episode-02-short-cover.png
+          ls -lh output/delivery/
+          echo "captured_frames=$CAPTURED held_filled=$((1800 - CAPTURED)) total_frames=1800 fps=30 internal=720x1280-upscaled" | tee output/capture-stats.txt
+
+      - name: Verify MP4 + cover (ffprobe + non-blank stills)
+        run: |
+          MP4=output/delivery/episode-02-short-9x16-60s.mp4
+          {
+            echo "THE BOY WITHOUT MAGIC — Episode 02 Short 9:16 render report (30 fps)"
+            echo "commit: $GITHUB_SHA"
+            cat output/capture-stats.txt
+            echo
+            ffprobe -v error -count_frames -select_streams v:0 \
+              -show_entries stream=codec_name,width,height,avg_frame_rate,r_frame_rate,nb_read_frames,duration \
+              -show_entries format=duration,size \
+              -of default=noprint_wrappers=1 "$MP4"
+            echo "audio:"
+            ffprobe -v error -select_streams a:0 \
+              -show_entries stream=codec_name,sample_rate,channels \
+              -of default=noprint_wrappers=1 "$MP4"
+            echo "cover:"
+            ffprobe -v error -select_streams v:0 \
+              -show_entries stream=codec_name,width,height \
+              -of default=noprint_wrappers=1 output/delivery/episode-02-short-cover.png
+          } | tee output/delivery/ffprobe-report.txt
+          python3 - <<'PY'
+          import re, sys
+          txt = open("output/delivery/ffprobe-report.txt").read()
+          def num(key):
+              m = re.search(rf"^{key}=([\d.]+)", txt, re.M)
+              return float(m.group(1)) if m else None
+          dur, w, h, frames = num("duration"), num("width"), num("height"), num("nb_read_frames")
+          rate = re.search(r"^avg_frame_rate=(\d+)/(\d+)", txt, re.M)
+          ok = True
+          # Exact frames/rate; container duration gets a 0.1 s window
+          # for silent-AAC priming, as the full film does.
+          if not (59.9 <= dur <= 60.1):
+              print(f"FAIL duration {dur}s"); ok = False
+          if (w, h) != (1080, 1920):
+              print(f"FAIL resolution {w}x{h}"); ok = False
+          if frames != 1800:
+              print(f"FAIL frame count {frames} != 1800"); ok = False
+          if not rate or int(rate.group(1)) != 30 or int(rate.group(2)) != 1:
+              print(f"FAIL avg_frame_rate {rate.groups() if rate else None}"); ok = False
+          cover = txt.split("cover:")[-1]
+          cw = re.search(r"^width=(\d+)", cover, re.M)
+          ch = re.search(r"^height=(\d+)", cover, re.M)
+          if not cw or not ch or (int(cw.group(1)), int(ch.group(1))) != (1080, 1920):
+              print(f"FAIL cover {cw and cw.group(1)}x{ch and ch.group(1)}"); ok = False
+          print(f"duration={dur}s res={w}x{h} frames={frames} fps=30 cover=1080x1920")
+          sys.exit(0 if ok else 1)
+          PY
+          for t in 2 17 32 47 57; do
+            echo "--- still at ${t}s ---"
+            ffmpeg -v info -ss $t -i "$MP4" -frames:v 1 \
+              -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG,metadata=print:key=lavfi.signalstats.YMIN,metadata=print:key=lavfi.signalstats.YMAX" \
+              -f null - 2>&1 | grep -E "YAVG|YMIN|YMAX" | tee -a output/delivery/ffprobe-report.txt
+          done
+          python3 - <<'PY'
+          import re, sys
+          txt = open("output/delivery/ffprobe-report.txt").read()
+          yavg = [float(v) for v in re.findall(r"YAVG=([\d.]+)", txt)]
+          ymax = [float(v) for v in re.findall(r"YMAX=([\d.]+)", txt)]
+          print("stills YAVG:", yavg, "YMAX:", ymax)
+          ok = len(yavg) >= 5 and all(3 < v < 250 for v in yavg) and all(v > 40 for v in ymax)
+          print("stills non-blank:", ok)
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Upload short artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep02-short-9x16
+          path: output/delivery/
+          if-no-files-found: error
