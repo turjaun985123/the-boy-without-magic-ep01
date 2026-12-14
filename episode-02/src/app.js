@@ -130,7 +130,7 @@
     /* The nineteen lines of the script, timed in seconds on the full
        180-second timeline. Speaker is kept only so the right mouth
        moves; subtitles themselves never carry a name. */
-    var SUBS = [
+    var SUBS_RAW = [
       [6.0, 8.0, "kael", "Who said that?"],
       [26.0, 28.0, "", "What do you seek?"],
       [28.2, 31.5, "kael", "I don't know. I heard someone call me."],
@@ -150,7 +150,8 @@
       [171.0, 174.5, "kael", "You don't get to decide what happens here."],
       [176.0, 177.8, "", "AUREL — THE FIRST WITNESS."],
       [178.0, 179.8, "", "Find her before he does."]
-    ].map(function (s) {
+    ];
+    var SUBS = SUBS_RAW.map(function (s) {
       return { from: Math.round(s[0] * FPS) + 1, to: Math.round(s[1] * FPS), who: s[2], text: s[3] };
     });
     /* Short subtitles: exact SUBS lines for the chosen beats, retimed
@@ -160,12 +161,12 @@
     var SHORT_SUBS = [];
     SHORT_BEATS.forEach(function (beat, seg) {
       var b0 = (beat - 1) * 5;
-      SUBS.forEach(function (c) {
-        var cs = (c.from - 1) / FPS, ce = c.to / FPS;
+      SUBS_RAW.forEach(function (c) {
+        var cs = c[0], ce = c[1];
         if (cs >= b0 && cs < b0 + 5)
           SHORT_SUBS.push({ start: seg * 5 + (cs - b0),
             end: Math.min(seg * 5 + 5, seg * 5 + (ce - b0)),
-            who: c.who, text: c.text });
+            who: c[2], text: c[3] });
       });
     });
     function shortSubtitleAt(sf) {
@@ -4972,17 +4973,18 @@
        stays 0. Not a center crop: subject-tracked per segment. */
     var SHORT_CAM = [
       { subj: "pair",     blend: .55, dolly: 1.15, ty: .15, fov: 62 },
-      { subj: "kael",     blend: .60, dolly: 1.05, ty: .10, fov: 58 },
+      { subj: "kael",     blend: .60, dolly: 1.05, ty: .10, fov: 58, rot: 160 },
       { subj: "foxpanel", blend: .65, dolly: .95,  ty: 0,   fov: 54 },
-      { subj: "pair",     blend: .45, dolly: 1.25, ty: .10, fov: 64 },
+      { subj: "pair",     blend: .55, dolly: 1.00, ty: .10, fov: 60 },
       { subj: "kael",     blend: .60, dolly: 1.10, ty: .20, fov: 58 },
-      { subj: "kael",     blend: .60, dolly: 1.05, ty: .10, fov: 56 },
+      { subj: "kael",     blend: .60, dolly: .95,  ty: .10, fov: 56 },
       { subj: "pair",     blend: .55, dolly: 1.10, ty: .10, fov: 58 },
-      { subj: "pair",     blend: .50, dolly: 1.15, ty: .10, fov: 60 },
-      { subj: "key",      blend: .70, dolly: .90,  ty: 0,   fov: 50 },
-      { subj: "guardian", blend: .55, dolly: 1.20, ty: .35, fov: 62 },
+      { subj: "pair",     blend: .50, dolly: 1.15, ty: .10, fov: 60,
+        cam: [-2.55, 1.60, -13.40, -0.20, 1.00, -7.50] },
+      { subj: "key",      blend: .75, dolly: .82,  ty: 0,   fov: 50 },
+      { subj: "guardian", blend: .55, dolly: 1.30, ty: .20, fov: 62 },
       { subj: "guardian", blend: .55, dolly: 1.15, ty: .25, fov: 60 },
-      { subj: "map",      blend: .60, dolly: 1.05, ty: .10, fov: 56 }
+      { subj: "map",      blend: .70, dolly: .92,  ty: .10, fov: 56 }
     ];
     function shortSubject(f, kind) {
       var kp = resolvedKael(f), fp = resolvedFox(f);
@@ -5004,14 +5006,31 @@
     function shortReframe(f, cam) {
       var seg = shortBeatSeg(beatOf(clamp(Math.round(f), 1, 4320)) + 1);
       if (seg < 0) seg = shortSegOf(_shortFrame);
-      var cfg = SHORT_CAM[seg], sub = shortSubject(f, cfg.subj);
+      var cfg = SHORT_CAM[seg];
+      if (cfg.cam) {
+        /* authored portrait override (doorSet-local x): S8 sits
+           behind Kael's shoulder looking toward the door so the
+           violet seam is in frame; slow push-in across the segment */
+        var prog = ((f - 1) % 120) / 120, push = 1 - prog * .07;
+        var oc = cfg.cam;
+        return collideCamera(f, {
+          px: DX + oc[3] + (oc[0] - oc[3]) * push, py: oc[1],
+          pz: oc[5] + (oc[2] - oc[5]) * push,
+          tx: DX + oc[3], ty: oc[4], tz: oc[5] });
+      }
+      var sub = shortSubject(f, cfg.subj);
       var tx = lerp(cam.tx, sub.x, cfg.blend);
       var tz = lerp(cam.tz, sub.z, cfg.blend);
       var ty = lerp(cam.ty, sub.y, cfg.blend) + cfg.ty;
-      var out = { px: tx + (cam.px - cam.tx) * cfg.dolly,
+      var ox = (cam.px - cam.tx) * cfg.dolly;
+      var oz = (cam.pz - cam.tz) * cfg.dolly;
+      if (cfg.rot) {
+        var ra = cfg.rot * Math.PI / 180, rc = Math.cos(ra), rs = Math.sin(ra);
+        var rx = ox * rc - oz * rs; oz = ox * rs + oz * rc; ox = rx;
+      }
+      var out = { px: tx + ox,
                   py: clamp(ty + (cam.py - cam.ty) * cfg.dolly, .55, 2.9),
-                  pz: tz + (cam.pz - cam.tz) * cfg.dolly,
-                  tx: tx, ty: ty, tz: tz };
+                  pz: tz + oz, tx: tx, ty: ty, tz: tz };
       return collideCamera(f, out);
     }
 

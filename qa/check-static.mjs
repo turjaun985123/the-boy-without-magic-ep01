@@ -159,7 +159,7 @@ if (cues.length === cfg.cues) ok("cue numbering, monotonicity, 0..180 s bounds, 
 // ---------- 4. page SUBS table vs .srt ----------
 console.log(`[4] page subtitle data vs ${cfg.srt}`);
 // SUBS rows look like: [1.0, 3.8, "kael", "Elara... you promised you'd stay."],
-const subsBlock = /var SUBS = \[([\s\S]*?)\]\.map\(/.exec(appJs)?.[1] ?? "";
+const subsBlock = /var SUBS(?:_RAW)? = \[([\s\S]*?)(?:\]\.map\(|\];)/.exec(appJs)?.[1] ?? "";
 const pageSubs = [...subsBlock.matchAll(
   /\[\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*"[^"]*"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\]/g,
 )].map((m) => ({

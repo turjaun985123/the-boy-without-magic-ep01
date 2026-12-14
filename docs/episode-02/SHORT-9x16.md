@@ -134,7 +134,9 @@ behind them, not cropped out? Nothing in bottom 18% but floor?
 
 **S2 · B6 First Question (5–10 s).** Purpose: the voice asks; Kael
 freezes, fox presses to his leg; he answers. Subject Kael (fox at
-leg), blend .6, dolly 1.05, fov 58. Subs 6–8, 8.2–10. Accept:
+leg), blend .6, dolly 1.05, fov 58, camera offset rotated 160°
+(round-1 fix: authored angle is back-of-head; portrait needs his
+face for the question/answer). Subs 6–8, 8.2–10. Accept:
 Kael's face readable at 7 s still? Fox in frame at his leg? Mouth
 moves on the answer (source envelope)? Subtitle clear of his body?
 
@@ -147,8 +149,8 @@ Bandage wraps readable? Kael's kneel not cropped at the head?
 
 **S4 · B13 Trial Begins (15–20 s).** Purpose: platforms rise over
 the void, lantern kindles, the rule is spoken. Subject Kael/fox with
-lane ahead, blend .45, dolly 1.25 (widest pull-back; the lane must
-read vertically), fov 64. Sub 16–19.5. Accept: ≥3 platforms + void
+lane ahead, blend .55, dolly 1.00, fov 60 (round-1 fix: 1.25/64 made
+Kael+fox tiny at the top of frame). Sub 16–19.5. Accept: ≥3 platforms + void
 visible? Lantern warm point in frame? Kael+fox both in frame?
 Subtitle not covering the platforms' near edge action?
 
@@ -171,16 +173,19 @@ reads as the only warm source? Fox set down in frame? Kael's
 reaction face readable? Fox glow ≤0.12 pulse only (lock)?
 
 **S8 · B25 Lucien's Trace (35–40 s).** Purpose: violet shimmer
-under the sealed door; "He followed us." Subject Kael/fox (hide
-position), blend .5, dolly 1.15, fov 60 — door seam kept in the
-upper frame if geometry allows; violet is the only violet. Sub
+under the sealed door; "He followed us." Authored portrait
+override camera (-2.55, 1.60, -13.40) -> target (-0.20, 1.00, -7.50)
+doorSet-local, slow push-in: over Kael's shoulder toward the door
+so the violet seam is in frame (round-1 fix: the authored 16:9
+camera + target blend cropped Kael/fox at the frame edge with the
+crystal dominating and no violet visible); violet is the only violet. Sub
 36–38.5. Accept: violet seam/glow visible in at least the 37.5 s
 still? Kael+fox in frame, fox trembling against him? No other
 violet anywhere?
 
 **S9 · B28 Sealed Case (40–45 s).** Purpose: lid lifts by itself,
 pendant sinks, crescent key revealed and lifted clear — macro.
-Subject key (live prop position), blend .7, dolly 0.9, fov 50
+Subject key (live prop position), blend .75, dolly 0.82, fov 50
 (longest lens in the Short). No subtitle. Accept: key silhouette
 (crescent bow + shaft + teeth) readable at 43 s still? Key ≥25% of
 frame height at lift? Hand contact on the ring, no spin/teleport?
@@ -189,7 +194,8 @@ Glass/lid not eclipsing the key?
 **S10 · B29 Witness Awakens (45–50 s).** Purpose: motes coalesce
 into the translucent Guardian under the raised crystal; Kael steps
 back, fox behind his leg. Subject guardian/Kael midpoint, blend
-.55, dolly 1.2, fov 62, target height +0.35 (guardian head +
+.55, dolly 1.3, fov 62, target height +0.20 (round-1: less
+crystal-shard dominance) (guardian head +
 crystal headroom). No subtitle. Accept: guardian reads translucent
 pale blue, not blown white? Crystal clear of her head? Kael+fox in
 lower frame? **Cover frame is taken here (see below).**
@@ -202,7 +208,8 @@ Kael's raised hand in frame? Guardian opacity falling, not popping?
 
 **S12 · B36 Name on Map (55–60 s).** Purpose: map unfolds, AUREL
 kindles, whisper, cut to black + end card. Subject map/Kael
-midpoint, blend .6, dolly 1.05, fov 56. Subs 56–57.8, 58–59.8.
+midpoint, blend .7, dolly 0.92, fov 56 (round-1: map/AUREL
+were small). Subs 56–57.8, 58–59.8.
 Fade to black 58.0–58.6, end card 58.4–60.0. Accept: map + AUREL
 text legible at 57 s still (before fade)? Violet flare present but
 Lucien not shown solid (lock)? End card text crisp over black at
@@ -258,5 +265,30 @@ GitHub (CI artifacts + chat delivery only).
 
 ## Director review
 
-_(filled after CI contact stills are inspected — never approved
-from code)_
+### Round 1 — QA run 49205776540, artifact ep02-short-qa-45
+
+Short QA 73/76: only failures were 3 cue timings off by authored
+frame rounding (8.208 vs 8.200, 57.792 vs 57.800, 59.792 vs
+59.800) — fixed by deriving SHORT_SUBS from raw cue seconds
+(SUBS_RAW; static-QA regex updated). Collision: penetration
+2.2e-16 ≈ 0 on 60 sampled short frames, min camera surface
+0.350 m, max reframe correction 0.542 m. All 36 contact stills
+non-blank; cover 1080×1920 captured.
+
+Looked at the contact sheet + S01/S03/S08/S09 stills + cover.
+**NOT APPROVED — fix list:**
+1. S8 broken: Kael/fox cropped at right edge, crystal shards
+   dominate, no violet visible. → portrait override camera
+   over-shoulder toward the door seam (above).
+2. S2 back-of-head for the question/answer; face must read.
+   → rotate camera offset 160°.
+3. S4 Kael/fox tiny at top of frame. → dolly 1.25→1.00, fov 64→60.
+4. S9 key readable but small; S12 map/AUREL small.
+   → dolly 0.90→0.82 / 1.05→0.92, blends up.
+5. S10/cover crystal shard blown-white and dominant (guardian,
+   Kael, fox composition itself works; cover title readable).
+   → dolly 1.20→1.30, target height +0.35→+0.20.
+6. S6 push in slightly (dolly 1.05→0.95) so the catch reads.
+Good as-is: S1 hook (face, fox + bandage, door heart carving),
+S3 panel symbol + fox + kneel, S5 fox on shoulder, S11 dissolve,
+S12 end card + subtitle over black.
