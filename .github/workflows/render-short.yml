@@ -8,9 +8,13 @@ name: Render Episode 02 Short (9:16, 60s)
 # Assemble re-times every segment to exactly 150 frames and
 # concatenates exactly 1800 frames / 60.000 s, silent AAC for player
 # compatibility. Segment 10's job also captures the 1080x1920 cover.
-# Pushes to the short branch do not render; QA gates the branch and a
-# render is dispatched manually. Merging to main renders the Short
-# (alongside the full-film render, which has its own workflow).
+# A brand-new workflow cannot be workflow_dispatch-ed until it exists
+# on the default branch, so pushes to the short branch that touch
+# render-pipeline paths render here directly (docs-only pushes do
+# not). Merging to main renders the Short again (alongside the
+# full-film render, which has its own workflow); after the merge the
+# branch trigger is inert once the branch is deleted, and dispatch
+# works from main.
 
 run-name: Render Ep02 Short 9:16 60s
 
@@ -22,7 +26,7 @@ on:
         required: false
         default: ""
   push:
-    branches: [main]
+    branches: [main, episode-02-short-9x16]
     paths:
       - "episode-02/index.html"
       - "episode-02/short.html"

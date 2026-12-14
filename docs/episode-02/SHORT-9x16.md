@@ -306,3 +306,20 @@ cover composition: approved. **NOT APPROVED yet — fix list:**
    foreground right-third, door/seam centre background.
 2. S4 subject big now but the trial lane/platforms hide behind
    Kael; crystal/dais dominate. → rotate offset -35°, dolly 0.92.
+
+### Round 3 — QA run 49208790736, artifact ep02-short-qa-48
+
+Short QA **76/76 PASS**, penetration ~0, min camera surface
+0.350 m. Looked at contact sheet + S04/S08 stills. S8 now reads:
+Kael foreground right, door centre-left, violet seam glow visible,
+lantern warm, subtitle clear. S4 lane slab foreground + lantern +
+Kael/fox profile reads as the trial threshold. **Director verdict:
+APPROVED-WITH-NOTES** for render + merge. Residual notes (honest,
+user's eyes final): several segments play on Kael's back/profile
+(authored staging, kept); crystal shards blow near-white in
+S10/cover; fox is partly behind Kael's legs/subtitle in S8; the
+full platform lane is implied rather than fully readable in S4;
+software render is 720×1280 internal upscaled to 1080×1920 and
+MediaRecorder may held-fill some captured frames (count reported
+by the render assemble). Frame-QA residuals of the full film
+(70 FAIL gait/pose polish on main) are inherited unchanged.
