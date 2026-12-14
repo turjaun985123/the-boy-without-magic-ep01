@@ -150,12 +150,12 @@
       "text": "Someone who has nothing... but can still help."
     },
     {
-      "id": "09-elara-memory",
-      "speaker": "elara",
-      "display": "Elara",
+      "id": "09-chamber-voice",
+      "speaker": "guardian",
+      "display": "The voice in the stone",
       "provider": "elevenlabs",
       "voice": "Sarah — clear young female, controlled",
-      "raw": "audio/processed/09-elara-memory.wav",
+      "raw": "audio/processed/09-chamber-voice.wav",
       "duration": 0.464,
       "cueStart": 160.917,
       "cueEnd": 163,
@@ -164,8 +164,9 @@
       "gainDb": -0.1,
       "measuredMeanDb": -20.4,
       "measuredPeakDb": -11.6,
-      "processing": "elara",
-      "text": "Kael..."
+      "processing": "guardian",
+      "text": "Kael...",
+      "castNote": "WRONG-CAST TAKE: generated with Elara voice; regenerate with guardian voice before final mix."
     },
     {
       "id": "10-guardian-returned",

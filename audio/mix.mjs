@@ -93,9 +93,9 @@ function group(indices, name, tail, useGain = false) {
 
 group([0, 2, 4, 7, 10], "kael",
   "highpass=f=88:poles=2,lowpass=f=11000:poles=2,equalizer=f=260:t=q:w=1.1:g=-1.4,equalizer=f=3000:t=q:w=1.2:g=1.2,acompressor=threshold=-18dB:ratio=2.4:attack=8:release=190:makeup=1.2,aecho=0.95:1.0:22:0.09,alimiter=limit=0.74:level=disabled");
-group([1, 3, 8], "elara",
+group([1, 3], "elara",
   "highpass=f=105:poles=2,lowpass=f=12000:poles=2,equalizer=f=3300:t=q:w=1.2:g=1.0,acompressor=threshold=-18dB:ratio=2.2:attack=8:release=200:makeup=1.2,aecho=0.95:1.0:31|47:0.10|0.06,alimiter=limit=0.74:level=disabled");
-group([5, 6, 9], "guardian",
+group([5, 6, 8, 9], "guardian",
   "highpass=f=52:poles=2,lowpass=f=7600:poles=2,equalizer=f=150:t=q:w=0.85:g=1.8,equalizer=f=820:t=q:w=1.2:g=-1.2,acompressor=threshold=-18dB:ratio=2.0:attack=12:release=260:makeup=1.2,aecho=0.92:1.0:73|111|167:0.14|0.10|0.06,alimiter=limit=0.74:level=disabled");
 
 chains.push("[kael][elara][guardian]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.80:level=disabled,apad=whole_dur=180,atrim=0:180,asplit=4[voiceout][scmusic][scamb][voicestem]");

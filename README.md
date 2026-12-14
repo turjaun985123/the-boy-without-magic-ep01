@@ -91,6 +91,35 @@ Every push that touches the film/renderer/workflow (or a manual
 4. `episode-01.mp4` + `subtitles.srt` + probe report are uploaded as the
    **`the-boy-without-magic-ep01-video-<fps>fps`** workflow artifact.
 
-The CI MP4 is a silent review copy; the local GPU master is the version with
-the full dialogue, score and final mix. Rendered video is never committed to
-the repo.
+The CI MP4 is a silent review copy; the local GPU master is the optional
+version with the full dialogue, score and final mix. Rendered video is
+never committed to the repo — it lives only as a CI artifact. The silent
+MP4 and `.srt` share one timeline for the user's own voice edit.
+
+## Episode 02: The Chamber of Forgotten Names
+
+Episode 2 continues immediately from Episode 1's final frame: Kael and
+the bandaged moon-fox inside the chamber of carved names, a trial of
+platforms crossed carrying the fox, an archive, a crescent key, a map —
+and Lucien forcing his way in. Same format: 36 beats × 120 frames,
+4320 authored frames · 180 seconds · 1920×1080, silent with burned-in
+subtitles (19 lines, no speaker names; voice added later by the user).
+
+- **Play:** open `episode-02/index.html` (self-contained, offline, like
+  Episode 1). Episode 1 stays at the repo root `index.html`.
+- **Production doc:** `docs/EPISODE-02.md` — continuity from Ep1 F4320,
+  identity/magic locks (Kael never emits magic; pale blue =
+  chamber/guardian/fox/map; violet = Lucien only; Elara is a distant
+  voice only; the Guardian is a translucent projection, never solid),
+  the 36-beat staging/camera/prop table, the 19-line subtitle table,
+  and the honest limits of the build.
+- **Files:** `episode-02/script/episode-02-production-script.txt`
+  (frame-by-frame production script, F0001–F4320) and
+  `episode-02/subtitles.srt` (19 cues on the 3:00 timeline).
+- **Render/QA:** CI renders a **true 30 fps** MP4 — 5400 genuinely
+  distinct frames evaluated at t = i/30, H.264, silent AAC, subtitles
+  burned in, ffprobe-verified (duration/resolution/fps/frame count,
+  non-blank stills) — uploaded as a workflow artifact, never committed.
+  CI software WebGL (SwiftShader) is a timing/story proof, not the
+  final master; final pixels are judged on a real GPU. See
+  `docs/EPISODE-02.md` §6–§7 and `docs/QA-AND-CI.md`.

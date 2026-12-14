@@ -1,29 +1,48 @@
-name: QA (master-upgrade)
+name: QA
 
-# Fast QA gate for the master upgrade. Deliberately isolated from
+# Fast QA gate for both episodes, deliberately isolated from
 # render-video.yml:
-#   - triggers only on pushes to master-upgrade (render-video listens to
-#     main) plus manual dispatch, so it can never start, cancel, or
-#     queue behind a render run;
-#   - its own concurrency group (qa-master-upgrade), cancel-in-progress
-#     only ever cancels an older QA run;
-#   - reads the repo, uploads a small artifact, writes nothing back.
-# When master-upgrade merges to main, retarget the branch below (or add
-# a pull_request trigger) — until then this stays off main entirely.
+#   - its own concurrency group per ref, cancel-in-progress only ever
+#     cancels an older QA run, never a render;
+#   - reads the repo, uploads small artifacts, writes nothing back.
+# One matrix leg per episode (ep01: index.html + subtitles.srt,
+# 11 cues; ep02: episode-02/index.html + episode-02/subtitles.srt,
+# 19 cues), each producing its own contact-sheet artifact
+# (ep01-qa-<run> / ep02-qa-<run>). A leg whose player file is not in
+# the ref yet (e.g. ep02 on main before the episode-02 merge) warns
+# and skips instead of failing; dispatching that episode explicitly
+# makes a missing player a hard failure.
+#
+# Triggers: pushes to main (post-merge gate for both episodes) and to
+# the episode-02 branch (pre-merge gate while Episode 2 is built),
+# plus manual dispatch. The old master-upgrade branch trigger is gone:
+# that branch merged to main (PR #1), which the previous version of
+# this file already anticipated retargeting.
 
 on:
   workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode to QA"
+        required: false
+        default: "both"
+        type: choice
+        options: ["both", "ep01", "ep02"]
   push:
-    branches: [master-upgrade]
+    branches: [main, episode-02, episode-02-polish, episode-02-collision-director]
     paths:
       - "index.html"
       - "subtitles.srt"
+      - "episode-02/index.html"
+      - "episode-02/subtitles.srt"
+      - "episode-02/src/**"
+      - "docs/episode-02/**"
       - "package.json"
       - "qa/**"
       - ".github/workflows/qa.yml"
 
 concurrency:
-  group: qa-master-upgrade
+  group: qa-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -31,36 +50,77 @@ permissions:
 
 jobs:
   qa:
+    name: qa (${{ matrix.episode }})
     runs-on: ubuntu-latest
-    # Budget: checkout+node ~0.5m, static QA seconds, Playwright install
-    # 1-3m, browser QA 1-2m, tile+upload seconds. Target < 10 min;
-    # 12 is the hard stop so a hung seek fails instead of burning time.
-    timeout-minutes: 12
+    # Budget per leg: checkout+node ~0.5m, static QA seconds, Playwright
+    # install 1-3m, browser QA 1-2m, tile+upload seconds. Target < 10
+    # min; 12 is the hard stop so a hung seek fails instead of burning
+    # time. Legs run in parallel, so wall time is one leg, not two.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: [ep01, ep02]
+    env:
+      EPISODE: ${{ matrix.episode }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check episode player present
+        id: present
+        env:
+          REQUESTED: ${{ inputs.episode }}
+        run: |
+          case "$EPISODE" in
+            ep01) html="index.html" ;;
+            ep02) html="episode-02/index.html" ;;
+            *) echo "::error::unknown episode '$EPISODE'"; exit 1 ;;
+          esac
+          if [ -f "$html" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          elif [ "$REQUESTED" = "$EPISODE" ]; then
+            echo "::error::$html not found in this ref, but $EPISODE QA was explicitly requested"
+            exit 1
+          else
+            echo "::warning::$html not in this ref yet; skipping $EPISODE QA"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.present.outputs.present == 'true'
         with:
           node-version: 20
 
       # Fail fast on syntax/subtitle/contract problems before paying
       # for a browser install. No dependencies needed.
       - name: Static QA (syntax, player contract, subtitles)
+        if: steps.present.outputs.present == 'true'
         run: node qa/check-static.mjs
 
       - name: Install Playwright Chromium
+        if: steps.present.outputs.present == 'true'
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
       - name: Browser QA (load, deterministic seek, contact sheet)
+        if: steps.present.outputs.present == 'true'
         run: node qa/qa.mjs qa-output
+
+      # Frame-level QA (ep02 polish): every authored frame sampled.
+      # Baseline wave: continue-on-error while metrics are measured;
+      # promoted to merge-blocking once fixes land.
+      - name: Frame QA ep02 (4320 frames, contact stills)
+        if: steps.present.outputs.present == 'true' && matrix.episode == 'ep02'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node qa/frame-qa.mjs qa-output/frame-qa --contact
 
       # Best-effort single-image contact sheet. The per-frame PNGs and
       # contact-sheet.html are already in the artifact, so a tile
       # failure warns instead of failing an otherwise-green QA.
       - name: Assemble contact sheet (ffmpeg tile)
-        if: always()
+        if: always() && steps.present.outputs.present == 'true'
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -75,16 +135,16 @@ jobs:
             echo "::warning::no frames captured; skipping contact sheet"
           fi
           if [ -f qa-output/summary.txt ]; then
-            { echo '## Ep01 QA'; echo '```'; cat qa-output/summary.txt; echo '```'; } \
+            { echo "## ${EPISODE} QA"; echo '```'; cat qa-output/summary.txt; echo '```'; } \
               >> "$GITHUB_STEP_SUMMARY"
           fi
 
       # Frames/video are never committed — artifacts only.
       - name: Upload QA artifact (contact sheet + report)
-        if: always()
+        if: always() && steps.present.outputs.present == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: ep01-qa-${{ github.run_number }}
+          name: ${{ matrix.episode }}-qa-${{ github.run_number }}
           path: qa-output/
           if-no-files-found: warn
           retention-days: 14

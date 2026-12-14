@@ -1,4 +1,11 @@
-// Browser QA for THE BOY WITHOUT MAGIC Ep01 — headless Chromium, SwiftShader.
+// Browser QA for THE BOY WITHOUT MAGIC — headless Chromium, SwiftShader.
+// Episode selected by EPISODE env (ep01 default, ep02 for Episode 2):
+//   ep01: index.html, hand-picked contact frames + cue checks below
+//   ep02: episode-02/index.html, evenly spread contact frames, and
+//         subtitle DOM checks derived from episode-02/subtitles.srt
+//         (first/last cue visible at mid-cue, largest gap empty), so
+//         no Episode 2 dialogue is hardcoded here.
+// Both players share the same contract (36 beats, scrub 1..4320).
 //
 // Same launch setup as render/render.mjs (the proven CI configuration),
 // but this never renders the film: it seeks to a handful of frames and
@@ -25,10 +32,11 @@
 // <out>/frames/. They are CI artifacts only — never committed
 // (.gitignore already blocks *.png).
 //
-// Usage: node qa/qa.mjs [output-dir]   (exit 1 on any hard failure)
+// Usage: [EPISODE=ep01|ep02] node qa/qa.mjs [output-dir]
+//        (exit 1 on any hard failure)
 
 import { chromium } from "playwright";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -38,18 +46,54 @@ const outDir = resolve(process.argv[2] || "qa-output");
 const framesDir = resolve(outDir, "frames");
 mkdirSync(framesDir, { recursive: true });
 
-const CONTACT_FRAMES = [1, 320, 565, 940, 1020, 1500, 2120, 2600, 2820, 3060, 3300, 3780, 4035, 4319];
-const DETERMINISM = [
-  { frame: 565, away: 1500 },
-  { frame: 2600, away: 940 },
-];
+const EPISODES = {
+  ep01: {
+    html: "index.html",
+    srt: "subtitles.srt",
+    label: "Ep01",
+    contactFrames: [1, 320, 565, 940, 1020, 1500, 2120, 2600, 2820, 3060, 3300, 3780, 4035, 4319],
+    determinism: [
+      { frame: 565, away: 1500 },
+      { frame: 2600, away: 940 },
+    ],
+  },
+  ep02: {
+    html: "episode-02/index.html",
+    srt: "episode-02/subtitles.srt",
+    label: "Ep02",
+    // Even spread across the 180 s film (mid-beat frames). Not F0001:
+    // Episode 2 beat 1 fades up from Episode 1's exact black final
+    // frame, so F0001 is black by design and would fail non-blank.
+    // Tune after the first contact sheet if a frame lands on a fade
+    // or a hold that hides a beat's content.
+    contactFrames: [110, 420, 780, 1140, 1500, 1860, 2220, 2580, 2940, 3300, 3660, 4020, 4260, 4319],
+    determinism: [
+      { frame: 1500, away: 3300 },
+      { frame: 2940, away: 1140 },
+    ],
+  },
+};
+const episode = process.env.EPISODE || "ep01";
+const cfg = EPISODES[episode];
+if (!cfg) {
+  console.error(`unknown EPISODE '${episode}' (expected ep01 or ep02)`);
+  process.exit(1);
+}
+if (!existsSync(resolve(root, cfg.html))) {
+  console.error(`${episode} browser QA: missing ${cfg.html}`);
+  process.exit(1);
+}
+console.log(`Browser QA: ${cfg.label} (${cfg.html})`);
+
+const CONTACT_FRAMES = cfg.contactFrames;
+const DETERMINISM = cfg.determinism;
 // Non-blank thresholds on 0..255 luminance of the 480x270 composite.
 // Deliberately low: the chamber frames (F4035, F4319) are near-black by
 // design. A truly blank/black frame has std ~0 and max ~0, so these
 // still catch a dead renderer while passing intentional darkness.
 const NONBLANK = { stdMin: 2.5, maxMin: 30, meanMin: 1 };
 
-const report = { checks: [], frames: [], determinism: [], consoleErrors: [], externalRequests: [] };
+const report = { episode, player: cfg.html, checks: [], frames: [], determinism: [], consoleErrors: [], externalRequests: [] };
 let failures = 0;
 function record(name, pass, detail = "") {
   report.checks.push({ name, pass, detail });
@@ -86,7 +130,7 @@ try {
   });
 
   console.log("[1] page load");
-  await page.goto(pathToFileURL(resolve(root, "index.html")).href, { waitUntil: "load" });
+  await page.goto(pathToFileURL(resolve(root, cfg.html)).href, { waitUntil: "load" });
   await page.waitForSelector("#webmBtn", { timeout: 60_000 });
   // First frame paints ~40 ms after load; beat list is built synchronously.
   await page.waitForFunction(
@@ -187,16 +231,62 @@ try {
   }
 
   console.log("[3] subtitle DOM");
-  const sub1 = await seek(48); // 2.0 s, inside cue 1 (1.0-3.8 s page timing)
-  record("cue 1 visible at F0048",
-    sub1.subtitleVisible && sub1.subtitleText === "Elara... you promised you'd stay.",
-    JSON.stringify(sub1.subtitleText));
-  const subNone = await seek(1000); // 41.6 s, between cues
-  record("no subtitle at F1000", !subNone.subtitleVisible);
-  const sub11 = await seek(4300); // inside cue 11 (178.2-179.7 s)
-  record("cue 11 visible at F4300",
-    sub11.subtitleVisible && sub11.subtitleText === "You have the wrong person.",
-    JSON.stringify(sub11.subtitleText));
+  if (episode === "ep01") {
+    const sub1 = await seek(48); // 2.0 s, inside cue 1 (1.0-3.8 s page timing)
+    record("cue 1 visible at F0048",
+      sub1.subtitleVisible && sub1.subtitleText === "Elara... you promised you'd stay.",
+      JSON.stringify(sub1.subtitleText));
+    const subNone = await seek(1000); // 41.6 s, between cues
+    record("no subtitle at F1000", !subNone.subtitleVisible);
+    const sub11 = await seek(4300); // inside cue 11 (178.2-179.7 s)
+    record("cue 11 visible at F4300",
+      sub11.subtitleVisible && sub11.subtitleText === "You have the wrong person.",
+      JSON.stringify(sub11.subtitleText));
+  } else {
+    // Derive checks from the episode .srt: seek to the middle of the
+    // first and last cues (mid-cue is safe under the small page/.srt
+    // end-time drift check-static tolerates) and to the middle of the
+    // largest gap between cues. Authored timing is 24 fps, F = t*24.
+    const srtText = readFileSync(resolve(root, cfg.srt), "utf8");
+    const cues = [];
+    for (const block of srtText.replace(/\r\n/g, "\n").trim().split(/\n\n+/)) {
+      const lines = block.split("\n");
+      const m = /^(\d{2}):(\d{2}):(\d{2}),(\d{3}) --> (\d{2}):(\d{2}):(\d{2}),(\d{3})$/
+        .exec((lines[1] ?? "").trim());
+      if (!m) continue;
+      const t = (h, mi, s, ms) => +h * 3600 + +mi * 60 + +s + +ms / 1000;
+      cues.push({
+        n: Number(lines[0]),
+        start: t(m[1], m[2], m[3], m[4]),
+        end: t(m[5], m[6], m[7], m[8]),
+        text: lines.slice(2).join(" ").trim(),
+      });
+    }
+    record(`${cfg.srt} parsed for DOM checks`, cues.length > 0, `${cues.length} cues`);
+    const frameAt = (t) => Math.min(4320, Math.max(1, Math.round(t * 24)));
+    for (const cue of [cues[0], cues[cues.length - 1]]) {
+      if (!cue) continue;
+      const f = frameAt((cue.start + cue.end) / 2);
+      const s = await seek(f);
+      record(`cue ${cue.n} visible at F${pad(f)}`,
+        s.subtitleVisible && s.subtitleText === cue.text,
+        JSON.stringify(s.subtitleText));
+    }
+    let gap = null;
+    for (let i = 1; i < cues.length; i++) {
+      const g = { from: cues[i - 1].end, to: cues[i].start };
+      if (!gap || g.to - g.from > gap.to - gap.from) gap = g;
+    }
+    if (gap && gap.to - gap.from > 1) {
+      const f = frameAt((gap.from + gap.to) / 2);
+      const s = await seek(f);
+      record(`no subtitle in largest gap at F${pad(f)}`, !s.subtitleVisible,
+        `gap ${gap.from.toFixed(1)}-${gap.to.toFixed(1)}s`);
+    } else {
+      record("largest subtitle gap > 1s exists for DOM check", false,
+        gap ? `largest gap ${(gap.to - gap.from).toFixed(2)}s` : "no gaps");
+    }
+  }
 
   console.log("[4] contact-sheet frames (non-blank + screenshot)");
   const stage = page.locator(".stage");
@@ -239,16 +329,16 @@ try {
     `<figure><img src="${f.file}" alt="F${pad(f.frame)}"><figcaption>F${pad(f.frame)} · ${f.beatTitle}` +
     `<br>mean ${f.mean} std ${f.std} max ${f.max}</figcaption></figure>`).join("\n");
   writeFileSync(resolve(outDir, "contact-sheet.html"),
-    `<!doctype html><meta charset="utf-8"><title>Ep01 QA contact sheet</title>` +
+    `<!doctype html><meta charset="utf-8"><title>${cfg.label} QA contact sheet</title>` +
     `<style>body{background:#0b0f18;color:#dbe4f2;font-family:system-ui}` +
     `.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}` +
     `figure{margin:0}img{width:100%}figcaption{font-size:13px;padding:4px 2px}</style>` +
-    `<h1>THE BOY WITHOUT MAGIC Ep01 — QA contact sheet</h1>` +
+    `<h1>THE BOY WITHOUT MAGIC ${cfg.label} — QA contact sheet</h1>` +
     `<p>SwiftShader (shadows off, 960x540 backing). Human-eye check: composition, ` +
     `character identity, continuity, subtitle legibility. See docs/QA-AND-CI.md.</p>` +
     `<div class="grid">${rows}</div>`);
   const summary = [
-    `QA ${report.pass ? "PASSED" : "FAILED"} — ${report.checks.filter((c) => c.pass).length}/${report.checks.length} checks`,
+    `QA ${report.pass ? "PASSED" : "FAILED"} (${cfg.label}) — ${report.checks.filter((c) => c.pass).length}/${report.checks.length} checks`,
     `WebGL: ${report.webglRenderer ?? "unknown"}`,
     ...report.frames.map((f) =>
       `F${pad(f.frame)} mean=${f.mean} std=${f.std} max=${f.max} hash=${f.hash} ${f.renderMs}ms ${f.nonBlank ? "" : "BLANK?"}`),

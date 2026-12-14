@@ -1,4 +1,6 @@
-// CI renderer for THE BOY WITHOUT MAGIC Episode 01.
+// CI renderer for THE BOY WITHOUT MAGIC (legacy full-film path; the
+// workflow renders per-beat via render-beats.mjs). Episode selected by
+// EPISODE env: ep01 default (index.html), ep02 (episode-02/index.html).
 //
 // Drives the film player's own frame-paced "Render WebM" flow in headless
 // Chromium (SwiftShader software WebGL): every one of the 4320 frames is
@@ -8,15 +10,28 @@
 // to exact constant 24 fps with ffmpeg (setpts by frame index), which keeps
 // every rendered frame on the film's timeline.
 //
-// Usage: node render/render.mjs [output.webm]
+// Usage: [EPISODE=ep01|ep02] node render/render.mjs [output.webm]
 
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+const EPISODES = {
+  ep01: "index.html",
+  ep02: "episode-02/index.html",
+};
+const episode = process.env.EPISODE || "ep01";
+if (!EPISODES[episode]) {
+  console.error(`unknown EPISODE '${episode}' (expected ep01 or ep02)`);
+  process.exit(1);
+}
 const here = dirname(fileURLToPath(import.meta.url));
-const indexHtml = resolve(here, "..", "index.html");
+const indexHtml = resolve(here, "..", EPISODES[episode]);
+if (!existsSync(indexHtml)) {
+  console.error(`${episode} render: missing ${EPISODES[episode]}`);
+  process.exit(1);
+}
 const outPath = resolve(process.argv[2] || "output/film.webm");
 mkdirSync(dirname(outPath), { recursive: true });
 

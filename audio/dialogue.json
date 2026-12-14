@@ -105,12 +105,12 @@
       "direction": "Honest, tired, and certain of the only answer he has."
     },
     {
-      "id": "09-elara-memory",
-      "speaker": "elara",
+      "id": "09-chamber-voice",
+      "speaker": "guardian",
       "start": 161.0,
       "end": 163.0,
       "text": "Kael...",
-      "direction": "A memory, not a presence; intimate and far away."
+      "direction": "The chamber voice calls his name; low and distant, like lines 7 and 10. NOTE: committed take was generated with the Elara voice (wrong cast) and must be regenerated/re-recorded before a final mix."
     },
     {
       "id": "10-guardian-returned",
