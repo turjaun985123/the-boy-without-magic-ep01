@@ -237,6 +237,16 @@
         padding: 1px 5px; color: var(--muted); background: var(--panel);
       }
 
+      /* ---------- Short mode (9:16, ?short=1 / short.html) ---------- */
+      body.short main { max-width: 760px; }
+      body.short .stage { max-width: 540px; margin: 0 auto; }
+      body.short canvas#film { aspect-ratio: 9 / 16; }
+      body.short .subtitle { bottom: 15%; padding: 0 20px; }
+      body.short .subtitle-bar {
+        max-width: 100%; font-size: clamp(17px, 4.6vw, 27px);
+        font-weight: 600; line-height: 1.3;
+      }
+      body.short .beats { grid-template-columns: repeat(2, 1fr); }
       @media (max-width: 920px) {
         .beats { grid-template-columns: repeat(2, 1fr); }
         .notes .cols { grid-template-columns: 1fr; gap: 4px; }
@@ -307,7 +317,7 @@
         </button>
         <div class="scrub">
           <input type="range" id="scrub" min="1" max="4320" step="1" value="1" aria-label="Scrub to frame" />
-          <span class="readout"><b id="frameNo">F0001</b> / 4320 · <span id="timeNo">00:00:00</span></span>
+          <span class="readout"><b id="frameNo">F0001</b> / <span id="frameTotal">4320</span> · <span id="timeNo">00:00:00</span></span>
         </div>
         <button class="tbtn" id="subBtn" type="button" aria-pressed="true" title="Subtitles">CC</button>
         <button class="tbtn" id="pngBtn" type="button" title="Download this frame as a 1920 × 1080 PNG">

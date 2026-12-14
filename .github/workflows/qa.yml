@@ -29,12 +29,14 @@ on:
         type: choice
         options: ["both", "ep01", "ep02"]
   push:
-    branches: [main, episode-02, episode-02-polish, episode-02-collision-director]
+    branches: [main, episode-02, episode-02-polish, episode-02-collision-director, episode-02-short-9x16]
     paths:
       - "index.html"
       - "subtitles.srt"
       - "episode-02/index.html"
+      - "episode-02/short.html"
       - "episode-02/subtitles.srt"
+      - "episode-02/short-subtitles.srt"
       - "episode-02/src/**"
       - "docs/episode-02/**"
       - "package.json"
@@ -146,5 +148,63 @@ jobs:
         with:
           name: ${{ matrix.episode }}-qa-${{ github.run_number }}
           path: qa-output/
+          if-no-files-found: warn
+          retention-days: 14
+
+  # Episode 2 Short (9:16, 60 s): contract, determinism, subtitle
+  # exactness, collision on sampled short frames, portrait contact
+  # stills + cover. Own job so it never blocks the episode legs.
+  qa-short:
+    name: qa (ep02 short 9:16)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check short player present
+        id: present
+        run: |
+          if [ -f episode-02/short.html ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::episode-02/short.html not in this ref yet; skipping short QA"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.present.outputs.present == 'true'
+        with:
+          node-version: 20
+      - name: Install Playwright Chromium
+        if: steps.present.outputs.present == 'true'
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Short browser QA (contract, determinism, subtitles, collision, stills, cover)
+        if: steps.present.outputs.present == 'true'
+        run: node qa/short-qa.mjs qa-output-short
+      - name: Assemble portrait contact sheet (ffmpeg tile)
+        if: always() && steps.present.outputs.present == 'true'
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          if ls qa-output-short/frames/S*.png >/dev/null 2>&1; then
+            ffmpeg -y -v error -pattern_type glob -i 'qa-output-short/frames/S*.png' \
+              -filter_complex 'scale=270:480,tile=6x6:margin=8:padding=8' \
+              -frames:v 1 qa-output-short/contact-sheet.png \
+              && ls -lh qa-output-short/contact-sheet.png \
+              || echo "::warning::contact-sheet tile failed; per-frame PNGs still in artifact"
+          else
+            echo "::warning::no stills captured; skipping contact sheet"
+          fi
+          if [ -f qa-output-short/summary.txt ]; then
+            { echo "## ep02 short QA"; echo '```'; cat qa-output-short/summary.txt; echo '```'; } \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload short QA artifact (contact stills + cover + report)
+        if: always() && steps.present.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep02-short-qa-${{ github.run_number }}
+          path: qa-output-short/
           if-no-files-found: warn
           retention-days: 14

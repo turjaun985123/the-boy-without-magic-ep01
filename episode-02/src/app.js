@@ -15,6 +15,31 @@
       return m ? +m[1] : FPS;
     })();
     window.__bwmRenderFps = RENDER_FPS;
+    /* SHORT mode (docs/episode-02/SHORT-9x16.md): 9:16, 60 s, 12
+       segments x 150 frames at 30 fps, each segment evaluating one
+       source beat's 120 authored frames at fractional positions
+       (f = (beat-1)*120 + 1 + i*0.8) — a pure function, like the
+       ?fps=30 path. Enabled by ?short=1 or a *short*.html filename
+       (episode-02/short.html, delivered episode-02-short.html), so
+       the offline Short player opens as the Short. Off = the film
+       behaves exactly as before. */
+    var SHORT = /[?&]short=1\b/.test(location.search || "") ||
+                /short/i.test(location.pathname || "");
+    var SHORT_BEATS = [1, 6, 8, 13, 16, 17, 20, 25, 28, 29, 32, 36];
+    var SHORT_FRAMES = 1800, SHORT_FPS = 30;
+    var _shortFrame = 1;
+    if (SHORT) {
+      W = 1080; H = 1920;
+      window.__bwmRenderFps = SHORT_FPS;
+      if (document.body) document.body.classList.add("short");
+    }
+    function shortSegOf(sf) { return clamp(Math.floor((sf - 1) / 150), 0, 11); }
+    function shortSourceFrame(sf) {
+      sf = clamp(sf, 1, SHORT_FRAMES);
+      var seg = shortSegOf(sf), i = (sf - 1) - seg * 150;
+      return (SHORT_BEATS[seg] - 1) * 120 + 1 + i * 0.8;
+    }
+    function shortBeatSeg(beat1) { return SHORT_BEATS.indexOf(beat1); }
 
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -128,6 +153,33 @@
     ].map(function (s) {
       return { from: Math.round(s[0] * FPS) + 1, to: Math.round(s[1] * FPS), who: s[2], text: s[3] };
     });
+    /* Short subtitles: exact SUBS lines for the chosen beats, retimed
+       to the 60 s timeline (cue offset inside its beat, shifted to the
+       segment; B6's second line clamped to the segment end). Mouth
+       envelopes below still follow the source cue. */
+    var SHORT_SUBS = [];
+    SHORT_BEATS.forEach(function (beat, seg) {
+      var b0 = (beat - 1) * 5;
+      SUBS.forEach(function (c) {
+        var cs = (c.from - 1) / FPS, ce = c.to / FPS;
+        if (cs >= b0 && cs < b0 + 5)
+          SHORT_SUBS.push({ start: seg * 5 + (cs - b0),
+            end: Math.min(seg * 5 + 5, seg * 5 + (ce - b0)),
+            who: c.who, text: c.text });
+      });
+    });
+    function shortSubtitleAt(sf) {
+      var t = (sf - 1) / SHORT_FPS, sub = null;
+      SHORT_SUBS.forEach(function (c) {
+        if (t >= c.start && t < c.end)
+          sub = { text: c.text, who: c.who,
+                  from: Math.round(c.start * SHORT_FPS) + 1,
+                  to: Math.round(c.end * SHORT_FPS) };
+      });
+      return sub;
+    }
+    window.__bwmShort = SHORT ? { beats: SHORT_BEATS, frames: SHORT_FRAMES,
+      fps: SHORT_FPS, subs: SHORT_SUBS, sourceFrame: shortSourceFrame } : null;
     /* mouth envelope that follows a subtitle line: syllable pulses,
        a held breath where the line trails off, lips with mass */
     function mouthFor(f, who) {
@@ -345,6 +397,8 @@
     var stageEl = document.querySelector(".stage");
     var canvas = document.getElementById("film");
     var overlay = document.getElementById("grade");
+    if (SHORT) { overlay.width = W; overlay.height = H;
+                 canvas.width = W; canvas.height = H; }
     var octx = overlay.getContext("2d");
     var renderer = null, scene = null, camera = null;
     var renderFrame = function () {}, exportPNG = null, filmComposite = null;
@@ -415,7 +469,7 @@
       scene.environment = ENV_MAPS.night;
     } catch (eEnv) { ENV_MAPS = {}; }
     scene.fog = new THREE.FogExp2(0x141f3a, 0.0115);
-    camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 420);
+    camera = new THREE.PerspectiveCamera(40, SHORT ? 9 / 16 : 16 / 9, 0.1, 420);
 
     /* ---------- canvas-painted textures ---------- */
     function ctex(w, h, draw, repX, repY) {
@@ -4911,6 +4965,56 @@
     }
     function resolvedCam(f) { return collideCamera(f, camTrack(f)); }
 
+    /* SHORT vertical reframing (SHORT-9x16.md): per segment, re-aim
+       the authored camera target toward the live subject, dolly the
+       offset, bias headroom, widen the lens (applyLens) — then run
+       the reframed camera back through collideCamera so penetration
+       stays 0. Not a center crop: subject-tracked per segment. */
+    var SHORT_CAM = [
+      { subj: "pair",     blend: .55, dolly: 1.15, ty: .15, fov: 62 },
+      { subj: "kael",     blend: .60, dolly: 1.05, ty: .10, fov: 58 },
+      { subj: "foxpanel", blend: .65, dolly: .95,  ty: 0,   fov: 54 },
+      { subj: "pair",     blend: .45, dolly: 1.25, ty: .10, fov: 64 },
+      { subj: "kael",     blend: .60, dolly: 1.10, ty: .20, fov: 58 },
+      { subj: "kael",     blend: .60, dolly: 1.05, ty: .10, fov: 56 },
+      { subj: "pair",     blend: .55, dolly: 1.10, ty: .10, fov: 58 },
+      { subj: "pair",     blend: .50, dolly: 1.15, ty: .10, fov: 60 },
+      { subj: "key",      blend: .70, dolly: .90,  ty: 0,   fov: 50 },
+      { subj: "guardian", blend: .55, dolly: 1.20, ty: .35, fov: 62 },
+      { subj: "guardian", blend: .55, dolly: 1.15, ty: .25, fov: 60 },
+      { subj: "map",      blend: .60, dolly: 1.05, ty: .10, fov: 56 }
+    ];
+    function shortSubject(f, kind) {
+      var kp = resolvedKael(f), fp = resolvedFox(f);
+      if (kind === "kael") return { x: kp.x, y: (kp.y || 0) + 1.15, z: kp.z };
+      if (kind === "foxpanel")
+        return { x: (fp.x + DX + 2.9) / 2, y: .62, z: (fp.z - 6.6) / 2 };
+      if (kind === "key") {
+        var pv = new THREE.Vector3(); ep2.key.getWorldPosition(pv);
+        return { x: pv.x, y: pv.y, z: pv.z };
+      }
+      if (kind === "guardian")
+        return { x: (kp.x + DX) / 2, y: 1.55, z: (kp.z - 10.2) / 2 };
+      if (kind === "map") {
+        var mv = new THREE.Vector3(); ep2.map.getWorldPosition(mv);
+        return { x: (kp.x + mv.x) / 2, y: 1.05, z: (kp.z + mv.z) / 2 };
+      }
+      return { x: (kp.x + fp.x) / 2, y: 1.05, z: (kp.z + fp.z) / 2 };
+    }
+    function shortReframe(f, cam) {
+      var seg = shortBeatSeg(beatOf(clamp(Math.round(f), 1, 4320)) + 1);
+      if (seg < 0) seg = shortSegOf(_shortFrame);
+      var cfg = SHORT_CAM[seg], sub = shortSubject(f, cfg.subj);
+      var tx = lerp(cam.tx, sub.x, cfg.blend);
+      var tz = lerp(cam.tz, sub.z, cfg.blend);
+      var ty = lerp(cam.ty, sub.y, cfg.blend) + cfg.ty;
+      var out = { px: tx + (cam.px - cam.tx) * cfg.dolly,
+                  py: clamp(ty + (cam.py - cam.ty) * cfg.dolly, .55, 2.9),
+                  pz: tz + (cam.pz - cam.tz) * cfg.dolly,
+                  tx: tx, ty: ty, tz: tz };
+      return collideCamera(f, out);
+    }
+
     /* POLISH: distance-driven gait. Phase comes from root arc-length,
        amplitude from root speed — feet plant instead of skating, and
        authored walk with a still root (or a moving root with walk=0)
@@ -5099,6 +5203,8 @@
       } else chamberShadow.visible = false;
 
       var cam = resolvedCam(f);
+      if (SHORT) cam = shortReframe(f, cam);
+      window.__bwmLastCam = cam;
       applyLens(f);
       camera.position.set(cam.px, cam.py, cam.pz);
       camera.lookAt(cam.tx, cam.ty, cam.tz);
@@ -5145,6 +5251,10 @@
     var _lastFov = 40;
     function applyLens(f) {
       var fov = lensAt(f);
+      if (SHORT) {
+        var seg = shortBeatSeg(beatOf(clamp(Math.round(f), 1, 4320)) + 1);
+        if (seg >= 0) fov = SHORT_CAM[seg].fov;
+      }
       camera.fov = fov; camera.updateProjectionMatrix(); _lastFov = fov;
       return fov;
     }
@@ -5245,20 +5355,25 @@
       } else { x.fillStyle = "rgba(18,32,72,.05)"; x.fillRect(0, 0, W, H); }
       /* distant thunder over the empty bridge, seen and not heard */
       /* Ep2 opens fading up from Ep1's black, closes cutting to black */
-      var fadeIn = 1 - ss(f / 72);
+      var fadeIn = SHORT ? 1 - ss(_shortFrame / 15) : 1 - ss(f / 72);
       if (fadeIn > .01) { x.fillStyle = "rgba(0,0,0," + fadeIn + ")"; x.fillRect(0, 0, W, H); }
       var focus = K(f, [[1, 0], [4200, 0], [4280, .7], [4320, .7]]);
       var deep = .68;
-      var cx = lerp(960, 860, focus), cy = lerp(540, 610, focus);
-      var vg = x.createRadialGradient(cx, cy, 460 - focus * 70, 960, 560, 1210 - deep * 90);
+      var cx = SHORT ? lerp(W / 2, W * .45, focus) : lerp(960, 860, focus);
+      var cy = SHORT ? lerp(H / 2, H * .56, focus) : lerp(540, 610, focus);
+      var vg = SHORT
+        ? x.createRadialGradient(cx, cy, Math.min(W, H) * .43 - focus * 70,
+                                 W / 2, H * .52, Math.max(W, H) * .63 - deep * 90)
+        : x.createRadialGradient(cx, cy, 460 - focus * 70, 960, 560, 1210 - deep * 90);
       vg.addColorStop(0, "rgba(3,5,12,0)");
       vg.addColorStop(.72, "rgba(3,5,12," + (.1 + deep * .14 + focus * .08) + ")");
       vg.addColorStop(1, "rgba(2,4,10," + (.34 + deep * .3) + ")");
       x.fillStyle = vg; x.fillRect(0, 0, W, H);
-      var top = x.createLinearGradient(0, 0, 0, 190);
+      var topH = SHORT ? 240 : 190;
+      var top = x.createLinearGradient(0, 0, 0, topH);
       top.addColorStop(0, s === "M" ? "rgba(80,50,20,.18)" : "rgba(3,5,12,.48)");
       top.addColorStop(1, "rgba(3,5,12,0)");
-      x.fillStyle = top; x.fillRect(0, 0, W, 190);
+      x.fillStyle = top; x.fillRect(0, 0, W, topH);
       x.save();
       x.globalAlpha = .05;
       x.globalCompositeOperation = "overlay";
@@ -5266,36 +5381,65 @@
       for (var tx = gx; tx < W; tx += 480)
         for (var ty = gy; ty < H; ty += 270) x.drawImage(grainC, tx, ty);
       x.restore();
-      if (f >= 4318) { x.fillStyle = "rgba(0,0,0," + (ss((f - 4318) / 2) * .8) + ")"; x.fillRect(0, 0, W, H); }
-      if (f >= 4320) { x.fillStyle = "#000"; x.fillRect(0, 0, W, H); } /* the cut to black */
-      window.__bwmQaGrade = { fadeIn: fadeIn, fadeOut: f >= 4320 ? 1 : (f >= 4314 ? ss((f - 4314) / 6) * .55 : 0) };
+      if (SHORT) {
+        /* cliffhanger: fade to black 58.0-58.6 s, end card held to
+           60.0 s; the final subtitle is drawn after the grade, so
+           "Find her before he does." stays readable over the card */
+        var st = (_shortFrame - 1) / SHORT_FPS;
+        var black = ss((st - 58) / .6);
+        if (black > 0) { x.fillStyle = "rgba(0,0,0," + black + ")"; x.fillRect(0, 0, W, H); }
+        var card = ss((st - 58.4) / .5);
+        if (card > 0) {
+          x.save(); x.globalAlpha = card; x.textAlign = "center";
+          x.fillStyle = "#8fb0d8";
+          x.font = "500 34px Georgia, serif";
+          x.fillText("T H E   B O Y   W I T H O U T   M A G I C", W / 2, H * .40);
+          x.fillStyle = "rgba(143,176,216,.55)";
+          x.fillRect(W / 2 - 90, H * .40 + 34, 180, 2);
+          x.fillStyle = "#eef3fc";
+          x.font = "400 66px Georgia, serif";
+          x.fillText("Episode 2 \u2014 full film", W / 2, H * .40 + 118);
+          x.restore();
+        }
+        window.__bwmQaGrade = { fadeIn: fadeIn, fadeOut: black, endCard: card };
+      } else {
+        if (f >= 4318) { x.fillStyle = "rgba(0,0,0," + (ss((f - 4318) / 2) * .8) + ")"; x.fillRect(0, 0, W, H); }
+        if (f >= 4320) { x.fillStyle = "#000"; x.fillRect(0, 0, W, H); } /* the cut to black */
+        window.__bwmQaGrade = { fadeIn: fadeIn, fadeOut: f >= 4320 ? 1 : (f >= 4314 ? ss((f - 4314) / 6) * .55 : 0) };
+      }
     }
     function sizeRenderer() {
       var w = stageEl.clientWidth || 1280;
       var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      var pw = SOFT ? 960 : Math.round(clamp(w * dpr, 640, 1600));
-      renderer.setSize(pw, Math.round(pw * 9 / 16), false);
-      camera.aspect = 16 / 9; camera.updateProjectionMatrix();
+      var pw = SOFT ? (SHORT ? 720 : 960)
+                    : Math.round(clamp(w * dpr, 640, 1600));
+      renderer.setSize(pw, Math.round(pw * (SHORT ? 16 / 9 : 9 / 16)), false);
+      camera.aspect = SHORT ? 9 / 16 : 16 / 9; camera.updateProjectionMatrix();
     }
     sizeRenderer();
     window.addEventListener("resize", function () { if (rendering) return; sizeRenderer(); if (window.__bwmShow) window.__bwmShow(); });
     renderFrame = function (f) {
+      if (SHORT) { _shortFrame = clamp(f, 1, SHORT_FRAMES);
+                   f = shortSourceFrame(_shortFrame); }
       updateScene(f);
       renderer.render(scene, camera);
       drawGrade(f);
     };
     exportPNG = function (f, subs, done) {
-      renderer.setSize(1920, 1080, false);
+      renderer.setSize(W, H, false);
       renderFrame(f);
       var out = document.createElement("canvas");
-      /* software WebGL: composite+encode at 1280x720 (the internal
-         render size) and let the editor/CI upscale — encoding 1080p
-         in software drops frames and takes minutes per beat */
-      out.width = SOFT ? 1280 : 1920; out.height = SOFT ? 720 : 1080;
+      /* software WebGL: composite+encode at the internal render size
+         (1280x720 film / 720x1280 short) and let the editor/CI
+         upscale — encoding full res in software drops frames */
+      out.width = SOFT ? (SHORT ? 720 : 1280) : W;
+      out.height = SOFT ? (SHORT ? 1280 : 720) : H;
       var x = out.getContext("2d");
-      x.drawImage(canvas, 0, 0, 1920, 1080);
-      x.drawImage(overlay, 0, 0, 1920, 1080);
+      x.save(); x.scale(out.width / W, out.height / H);
+      x.drawImage(canvas, 0, 0, W, H);
+      x.drawImage(overlay, 0, 0, W, H);
       if (subs !== false) drawSubtitle(x, f);
+      x.restore();
       sizeRenderer();
       renderFrame(f);
       out.toBlob(done, "image/png");
@@ -5304,16 +5448,16 @@
        render: film, grade and the burned-in subtitle on one canvas */
     filmComposite = {
       begin: function () {
-        if (SOFT) renderer.setSize(1280, 720, false);
-        else renderer.setSize(1920, 1080, false);
+        if (SOFT) renderer.setSize(SHORT ? 720 : 1280, SHORT ? 1280 : 720, false);
+        else renderer.setSize(W, H, false);
       },
       frame: function (f, out) {
         renderFrame(f);
         var x = out.getContext("2d");
         x.save();
-        x.scale(out.width / 1920, out.height / 1080);
-        x.drawImage(canvas, 0, 0, 1920, 1080);
-        x.drawImage(overlay, 0, 0, 1920, 1080);
+        x.scale(out.width / W, out.height / H);
+        x.drawImage(canvas, 0, 0, W, H);
+        x.drawImage(overlay, 0, 0, W, H);
         drawSubtitle(x, f);
         x.restore();
       },
@@ -5454,6 +5598,55 @@
                target: [cam.tx, cam.ty, cam.tz], fov: camera.fov },
                kaelRoot: _qaPos(kael.root), foxRoot: _qaPos(fox.root) };
     };
+    /* Short QA sample: collision (incl. the reframed camera) and
+       subtitle at a short frame, via the source frame it evaluates. */
+    window.__bwmShortSample = function (sf) {
+      var src = shortSourceFrame(sf);
+      var smp = window.__bwmQaSample(Math.round(src));
+      _shortFrame = sf; updateScene(src);
+      scene.updateMatrixWorld(true);
+      var cam = window.__bwmLastCam;
+      var sub = shortSubtitleAt(sf);
+      return { shortFrame: sf, sourceFrame: src, segment: shortSegOf(sf),
+        beat: SHORT_BEATS[shortSegOf(sf)],
+        camera: { pos: _qaPos(camera), target: [cam.tx, cam.ty, cam.tz],
+                  fov: camera.fov, aspect: camera.aspect },
+        collision: { kael: smp.collision.kael, fox: smp.collision.fox,
+          lucien: smp.collision.lucien, cam: cam._coll,
+          occlusion: smp.collision.occlusion },
+        actors: smp.actors, props: smp.props,
+        subtitle: sub ? sub.text : null };
+    };
+    /* Cover capture: full 1080x1920 composite of one short frame
+       (single frame, so software WebGL can afford full res) with the
+       series title in the top safe zone. No subtitle on the cover. */
+    window.__bwmShortCover = function (sf, done) {
+      renderer.setSize(W, H, false);
+      renderFrame(sf);
+      var out = document.createElement("canvas");
+      out.width = W; out.height = H;
+      var x = out.getContext("2d");
+      x.drawImage(canvas, 0, 0, W, H);
+      x.drawImage(overlay, 0, 0, W, H);
+      var grad = x.createLinearGradient(0, 0, 0, 420);
+      grad.addColorStop(0, "rgba(3,6,13,.72)");
+      grad.addColorStop(1, "rgba(3,6,13,0)");
+      x.fillStyle = grad; x.fillRect(0, 0, W, 420);
+      x.textAlign = "center";
+      x.shadowColor = "rgba(0,0,0,.9)"; x.shadowBlur = 12; x.shadowOffsetY = 2;
+      x.fillStyle = "#eef3fc";
+      x.font = "500 54px Georgia, serif";
+      x.fillText("THE BOY WITHOUT MAGIC", W / 2, 150);
+      x.fillStyle = "#aee2ff";
+      x.font = "400 44px Georgia, serif";
+      x.fillText("Episode 2", W / 2, 222);
+      x.shadowBlur = 0;
+      x.fillStyle = "rgba(143,176,216,.7)";
+      x.fillRect(W / 2 - 90, 252, 180, 2);
+      sizeRenderer();
+      renderFrame(sf);
+      out.toBlob(done, "image/png");
+    };
     } /* end of the 3D scene */
 
     /* ---------- subtitles: a responsive bar over the film, on the exact
@@ -5462,6 +5655,7 @@
     var subtitleText = document.getElementById("subtitleText");
     var shownSubtitle = null;
     function subtitleAt(f) {
+      if (SHORT) return shortSubtitleAt(f);
       var sub = null;
       SUBS.forEach(function (s) { if (f >= s.from && f <= s.to) sub = s; });
       return sub;
@@ -5487,6 +5681,44 @@
     function drawSubtitle(x, f) {
       var sub = subtitleAt(f);
       if (!sub) return;
+      if (SHORT) {
+        /* big portrait subtitles: 54 px at 1080 wide, wrapped to
+           920 px (>=80 px side margins), bar bottom at 84% height
+           so the bottom ~16% stays clear for platform UI */
+        x.save();
+        x.globalAlpha = subtitleAlpha(f, sub);
+        x.textBaseline = "middle"; x.textAlign = "center";
+        var sfs = 54;
+        x.font = "600 " + sfs + "px system-ui, sans-serif";
+        var words = sub.text.split(" "), lines = [], line = "";
+        words.forEach(function (w) {
+          var trial = line ? line + " " + w : w;
+          if (x.measureText(trial).width > 920 && line) {
+            lines.push(line); line = w;
+          } else line = trial;
+        });
+        if (line) lines.push(line);
+        var lineH = 68, barH = lines.length * lineH + 36;
+        var barW = 0;
+        lines.forEach(function (l) {
+          barW = Math.max(barW, x.measureText(l).width);
+        });
+        barW += 72;
+        var barX = (W - barW) / 2, barY = H * .84 - barH;
+        x.fillStyle = "rgba(3,6,13,.78)";
+        x.beginPath();
+        if (x.roundRect) x.roundRect(barX, barY, barW, barH, 16);
+        else x.rect(barX, barY, barW, barH);
+        x.fill();
+        x.strokeStyle = "rgba(201,216,238,.18)"; x.lineWidth = 1; x.stroke();
+        x.shadowColor = "rgba(0,0,0,.9)"; x.shadowBlur = 10; x.shadowOffsetY = 2;
+        x.fillStyle = "#eef3fc";
+        lines.forEach(function (l, i) {
+          x.fillText(l, W / 2, barY + 18 + lineH * (i + .5));
+        });
+        x.restore();
+        return;
+      }
       x.save();
       x.globalAlpha = subtitleAlpha(f, sub);
       x.textBaseline = "middle";
@@ -5521,22 +5753,29 @@
     var playBtn = document.getElementById("playBtn");
     var playIcon = document.getElementById("playIcon");
     function tc(f) {
-      var n = f - 1, sec = Math.floor(n / FPS);
+      var fps = SHORT ? SHORT_FPS : FPS;
+      var n = f - 1, sec = Math.floor(n / fps);
       function two(v) { return (v < 10 ? "0" : "") + v; }
-      return two(Math.floor(sec / 60)) + ":" + two(sec % 60) + ":" + two(n % FPS);
+      return two(Math.floor(sec / 60)) + ":" + two(sec % 60) + ":" + two(n % fps);
     }
     function pad(n) { return ("000" + n).slice(-4); }
     /* the chapter list: all 36 beats, click to jump */
     (function buildBeats() {
       var host = document.getElementById("beats");
-      BEATS.forEach(function (b, i) {
+      var list = SHORT ? SHORT_BEATS.map(function (beat) { return BEATS[beat - 1]; })
+                       : BEATS;
+      list.forEach(function (b, i) {
         var btn = document.createElement("button");
         btn.className = "beat"; btn.type = "button";
-        btn.setAttribute("data-frame", i * 120 + 1);
+        btn.setAttribute("data-frame", SHORT ? i * 150 + 1 : i * 120 + 1);
         btn.setAttribute("data-beat", i);
         var fr = document.createElement("span"); fr.className = "fr";
-        fr.textContent = "BEAT " + (i + 1) + " · F" + pad(i * 120 + 1) + "–" + pad(i * 120 + 120) +
-          " · " + tc(i * 120 + 1).slice(0, 5);
+        fr.textContent = SHORT
+          ? "SEGMENT " + (i + 1) + " · BEAT " + SHORT_BEATS[i] + " · F" +
+            pad(i * 150 + 1) + "–" + pad(i * 150 + 150) + " · " +
+            tc(i * 150 + 1).slice(0, 5)
+          : "BEAT " + (i + 1) + " · F" + pad(i * 120 + 1) + "–" + pad(i * 120 + 120) +
+            " · " + tc(i * 120 + 1).slice(0, 5);
         var bt = document.createElement("span"); bt.className = "bt"; bt.textContent = b[0];
         var bd = document.createElement("span"); bd.className = "bd"; bd.textContent = b[1];
         btn.appendChild(fr); btn.appendChild(bt); btn.appendChild(bd);
@@ -5548,6 +5787,8 @@
     var startStamp = 0, startFrame = 1, rafId = 0, everPlayed = false, veilTimer = 0;
     var mode = "full", endFrame = FRAMES, selBeat = 0;
     function rangeOf() {
+      if (SHORT) return mode === "beat" ? [selBeat * 150 + 1, selBeat * 150 + 150]
+                                        : [1, SHORT_FRAMES];
       return mode === "beat" ? [selBeat * 120 + 1, selBeat * 120 + 120] : [1, FRAMES];
     }
     var shotBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode]"));
@@ -5559,20 +5800,29 @@
     }
 
     function show(f) {
-      frame = clamp(Math.round(f), 1, FRAMES);
+      frame = clamp(Math.round(f), 1, SHORT ? SHORT_FRAMES : FRAMES);
       renderFrame(frame);
       updateSubtitle(frame, subsOn);
       scrub.value = frame;
-      scrub.style.setProperty("--fill", ((frame - 1) / (FRAMES - 1) * 100) + "%");
+      scrub.style.setProperty("--fill",
+        ((frame - 1) / ((SHORT ? SHORT_FRAMES : FRAMES) - 1) * 100) + "%");
       frameNo.textContent = "F" + pad(frame);
       timeNo.textContent = tc(frame);
-      selBeat = beatOf(frame);
-      document.getElementById("beatNo").textContent = "BEAT " + (selBeat + 1) + " / 36";
-      document.getElementById("beatTitle").textContent = BEATS[selBeat][0];
-      document.getElementById("beatRange").textContent =
-        "F" + pad(selBeat * 120 + 1) + "–" + pad(selBeat * 120 + 120) + " · " +
-        tc(selBeat * 120 + 1).slice(0, 5) + "–" + tc(selBeat * 120 + 121 > FRAMES ? FRAMES : selBeat * 120 + 121).slice(0, 5);
-      document.getElementById("beatModeNote").textContent = "beat " + (selBeat + 1) + " · 5 s";
+      selBeat = SHORT ? shortSegOf(frame) : beatOf(frame);
+      document.getElementById("beatNo").textContent = SHORT
+        ? "SEGMENT " + (selBeat + 1) + " / 12 · BEAT " + SHORT_BEATS[selBeat]
+        : "BEAT " + (selBeat + 1) + " / 36";
+      document.getElementById("beatTitle").textContent =
+        BEATS[SHORT ? SHORT_BEATS[selBeat] - 1 : selBeat][0];
+      document.getElementById("beatRange").textContent = SHORT
+        ? "F" + pad(selBeat * 150 + 1) + "–" + pad(selBeat * 150 + 150) + " · " +
+          tc(selBeat * 150 + 1).slice(0, 5) + "–" +
+          tc(Math.min(selBeat * 150 + 151, SHORT_FRAMES)).slice(0, 5)
+        : "F" + pad(selBeat * 120 + 1) + "–" + pad(selBeat * 120 + 120) + " · " +
+          tc(selBeat * 120 + 1).slice(0, 5) + "–" + tc(selBeat * 120 + 121 > FRAMES ? FRAMES : selBeat * 120 + 121).slice(0, 5);
+      document.getElementById("beatModeNote").textContent = SHORT
+        ? "segment " + (selBeat + 1) + " · beat " + SHORT_BEATS[selBeat] + " · 5 s"
+        : "beat " + (selBeat + 1) + " · 5 s";
       beats.forEach(function (b, i) { b.classList.toggle("active", i === selBeat); });
     }
     function setPlayIcon() {
@@ -5604,7 +5854,7 @@
       var tick = function (now) {
         if (!playing) return;
         var elapsed = (now - startStamp) / 1000;
-        var f = startFrame + Math.floor(elapsed * FPS);
+        var f = startFrame + Math.floor(elapsed * (SHORT ? SHORT_FPS : FPS));
         if (f >= endFrame) {
           show(endFrame);
           pause(); /* hold the final frame before the replay cue */
@@ -5657,7 +5907,8 @@
         if (!blob) return;
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "the-boy-without-magic_ep01_F" + pad(frame) + ".png";
+        a.download = SHORT ? "episode-02-short_F" + pad(frame) + ".png"
+                           : "the-boy-without-magic_ep01_F" + pad(frame) + ".png";
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
@@ -5683,12 +5934,18 @@
     document.getElementById("srtBtn").addEventListener("click", function () {
       /* all eleven lines on the full three-minute timeline, frame
          timings straight from the film */
-      var out = SUBS.map(function (sub, i) {
-        return (i + 1) + "\r\n" +
-          srtTime((sub.from - 1) / FPS) + " --> " + srtTime(sub.to / FPS) + "\r\n" +
-          sub.text;
-      }).join("\r\n\r\n") + "\r\n";
-      downloadBlob(new Blob([out], { type: "text/plain;charset=utf-8" }), "the-boy-without-magic_ep02.srt");
+      var out = SHORT
+        ? SHORT_SUBS.map(function (sub, i) {
+            return (i + 1) + "\r\n" +
+              srtTime(sub.start) + " --> " + srtTime(sub.end) + "\r\n" + sub.text;
+          }).join("\r\n\r\n") + "\r\n"
+        : SUBS.map(function (sub, i) {
+            return (i + 1) + "\r\n" +
+              srtTime((sub.from - 1) / FPS) + " --> " + srtTime(sub.to / FPS) + "\r\n" +
+              sub.text;
+          }).join("\r\n\r\n") + "\r\n";
+      downloadBlob(new Blob([out], { type: "text/plain;charset=utf-8" }),
+        SHORT ? "subtitles-episode-02-short.srt" : "the-boy-without-magic_ep02.srt");
     });
 
     var renderState = document.getElementById("renderState");
@@ -5715,8 +5972,9 @@
     });
     async function renderWebM(mime) {
       var range = rangeOf(), first = range[0], last = range[1];
-      var total = Math.round((last - first + 1) / FPS * RENDER_FPS);
-      var step = FPS / RENDER_FPS; /* authored frames per output frame */
+      var total = SHORT ? (last - first + 1)
+                        : Math.round((last - first + 1) / FPS * RENDER_FPS);
+      var step = SHORT ? 1 : FPS / RENDER_FPS; /* frames per output frame */
       var controls = Array.prototype.slice.call(document.querySelectorAll(
         ".transport button, .transport input, .shots button, .beats button, .exports button"));
       rendering = true;
@@ -5724,7 +5982,7 @@
       veil.hidden = true;
       controls.forEach(function (c) { c.disabled = true; });
       var out = document.createElement("canvas");
-      out.width = 1920; out.height = 1080;
+      out.width = W; out.height = H;
       function sleepUntil(stamp) {
         /* always a real timer, even when a slow frame is already late,
            so the progress bar can paint and the encoder can breathe */
@@ -5732,13 +5990,14 @@
         return new Promise(function (r) { setTimeout(r, wait); });
       }
       function progress(f, done) {
-        frame = clamp(Math.round(f), 1, FRAMES);
+        frame = clamp(Math.round(f), 1, SHORT ? SHORT_FRAMES : FRAMES);
         if (done % 5 !== 0 && done !== total) return; /* DOM is not free */
         updateSubtitle(frame, subsOn);
         scrub.value = frame;
-        scrub.style.setProperty("--fill", ((frame - 1) / (FRAMES - 1) * 100) + "%");
+        scrub.style.setProperty("--fill",
+          ((frame - 1) / ((SHORT ? SHORT_FRAMES : FRAMES) - 1) * 100) + "%");
         frameNo.textContent = "F" + pad(frame);
-        renderMessage("Rendering " + RENDER_FPS + " fps · frame " + done + "/" + total +
+        renderMessage("Rendering " + (SHORT ? SHORT_FPS : RENDER_FPS) + " fps · frame " + done + "/" + total +
           " · " + Math.round(done / total * 100) + "%", done / total * 100);
       }
       try {
@@ -5746,7 +6005,7 @@
         var stream = out.captureStream(0);
         var track = stream.getVideoTracks()[0];
         if (!track.requestFrame) { /* older engines: let the canvas clock run */
-          stream = out.captureStream(RENDER_FPS);
+          stream = out.captureStream(SHORT ? SHORT_FPS : RENDER_FPS);
           track = stream.getVideoTracks()[0];
         }
         var chunks = [];
@@ -5761,19 +6020,22 @@
         var t0 = performance.now();
         if (track.requestFrame) track.requestFrame();
         for (var i = 1; i < total; i++) {
-          var f = clamp(first + i * step, 1, FRAMES);
+          var f = clamp(first + i * step, 1, SHORT ? SHORT_FRAMES : FRAMES);
           filmComposite.frame(f, out);
           progress(f, i + 1);
-          await sleepUntil(t0 + i * 1000 / RENDER_FPS);
+          await sleepUntil(t0 + i * 1000 / (SHORT ? SHORT_FPS : RENDER_FPS));
           if (track.requestFrame) track.requestFrame();
         }
-        await sleepUntil(t0 + total * 1000 / RENDER_FPS); /* last frame holds */
+        await sleepUntil(t0 + total * 1000 / (SHORT ? SHORT_FPS : RENDER_FPS)); /* last frame holds */
         rec.stop();
         await stopped;
         downloadBlob(new Blob(chunks, { type: "video/webm" }),
-          "the-boy-without-magic_ep01_" +
-          (mode === "beat" ? "beat-" + ("0" + (selBeat + 1)).slice(-2) : "full-3min") +
-          (RENDER_FPS !== FPS ? "-" + RENDER_FPS + "fps" : "") + ".webm");
+          SHORT ? "episode-02-short_" +
+                  (mode === "beat" ? "segment-" + ("0" + (selBeat + 1)).slice(-2)
+                                   : "60s") + ".webm"
+                : "the-boy-without-magic_ep01_" +
+                  (mode === "beat" ? "beat-" + ("0" + (selBeat + 1)).slice(-2) : "full-3min") +
+                  (RENDER_FPS !== FPS ? "-" + RENDER_FPS + "fps" : "") + ".webm");
         renderMessage("Done — silent WebM downloaded.", 100);
       } catch (e) {
         renderMessage("The render failed in this browser.", 0);
@@ -5785,6 +6047,32 @@
       setTimeout(function () {
         if (!rendering) { renderState.hidden = true; exportHint.hidden = false; }
       }, 6000);
+    }
+    if (SHORT) {
+      scrub.max = SHORT_FRAMES;
+      document.title = "The Boy Without Magic — Episode 02 Short (9:16, 60 s)";
+      var specEl = document.querySelector(".spec");
+      if (specEl) specEl.innerHTML =
+        "<b>1800 frames</b> · 30 fps · 1:00.000 · 12 segments<br />" +
+        "1080 × 1920 · real-time 3D · silent, with subtitles";
+      var epEl = document.querySelector(".ep");
+      if (epEl) epEl.textContent = "The Boy Without Magic · Episode 02 · Short";
+      var h1El = document.querySelector(".shot-head h1");
+      if (h1El) h1El.innerHTML = "The Chamber of Forgotten Names <em>— 60-second short</em>";
+      var totalEl = document.getElementById("frameTotal");
+      if (totalEl) totalEl.textContent = SHORT_FRAMES;
+      var veilSmall = document.querySelector(".veil .cue small");
+      if (veilSmall) veilSmall.textContent =
+        "sixty seconds · 12 segments · silent, with subtitles";
+      veilLabel.textContent = "Play the short";
+      var fullSmall = document.querySelector('[data-mode="full"] small');
+      if (fullSmall) fullSmall.textContent = "1:00 · F0001–1800";
+      var fullBtn = document.querySelector('[data-mode="full"]');
+      if (fullBtn) fullBtn.childNodes[0].textContent = "Play full short ";
+      var beatBtn = document.querySelector('[data-mode="beat"]');
+      if (beatBtn) beatBtn.childNodes[0].textContent = "Selected segment ";
+      var beatsEl = document.getElementById("beats");
+      if (beatsEl) beatsEl.setAttribute("aria-label", "All 12 segments");
     }
     document.addEventListener("keydown", function (e) {
       if (rendering) return;
@@ -5806,7 +6094,7 @@
         filmStarted = true;
         var m = /F(\d{1,4})/.exec(location.hash || "");
         if (m) { veil.hidden = true; everPlayed = true; }
-        show(m ? clamp(+m[1], 1, FRAMES) : 1);
+        show(m ? clamp(+m[1], 1, SHORT ? SHORT_FRAMES : FRAMES) : 1);
       }, 40);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startFilm);
