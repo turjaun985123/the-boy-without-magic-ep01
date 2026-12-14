@@ -1,1 +1,20 @@
-{"description":"CI renderer for THE BOY WITHOUT MAGIC Episode 01","devDependencies":{"playwright":"^1.49.1"},"name":"the-boy-without-magic-ep01","private":true,"type":"module"}
+{
+  "description": "CI renderer for THE BOY WITHOUT MAGIC Episode 01",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "name": "the-boy-without-magic-ep01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assemble": "python3 tools/assemble.py",
+    "qa:static": "node qa/check-static.mjs",
+    "qa": "node qa/qa.mjs",
+    "render:gpu": "node render/render-gpu.mjs",
+    "render:gpu:preview": "node render/render-gpu.mjs --preview",
+    "audio:voices": "node audio/generate_voices.mjs",
+    "audio:score": "python3 audio/build_score.py",
+    "audio:mix": "node audio/mix.mjs",
+    "master": "node render/master.mjs"
+  }
+}

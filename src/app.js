@@ -4476,9 +4476,11 @@
     /* the same 1920 x 1080 composite, frame after frame, for the video
        render: film, grade and the burned-in subtitle on one canvas */
     filmComposite = {
-      begin: function () {
+      begin: function (rw, rh) {
+        var outW = rw || 1920, outH = rh || 1080;
         if (SOFT) renderer.setSize(1280, 720, false);
-        else renderer.setSize(1920, 1080, false);
+        else renderer.setSize(outW, outH, false);
+        camera.aspect = outW / outH; camera.updateProjectionMatrix();
       },
       frame: function (f, out) {
         renderFrame(f);
@@ -4491,6 +4493,82 @@
         x.restore();
       },
       end: function () { sizeRenderer(); }
+    };
+
+    /* ---------- offline GPU master capture ----------
+       The browser player is a real-time preview. The master renderer asks
+       for one exact composite per authored frame, then screenshots that
+       canvas once. Nothing is clocked, so a slow GPU frame cannot become
+       a dropped or duplicated frame in the delivered 24 fps master. */
+    var captureCanvas = null, captureCtx = null, captureHidden = [];
+    function bwmCaptureCanvas() {
+      if (!captureCanvas) {
+        captureCanvas = document.createElement("canvas");
+        captureCanvas.id = "bwmCapture";
+        captureCanvas.width = 1920; captureCanvas.height = 1080;
+        captureCanvas.style.cssText =
+          "position:fixed;left:0;top:0;width:1920px;height:1080px;z-index:2147483647;" +
+          "display:block;background:#000;image-rendering:auto";
+        captureCtx = captureCanvas.getContext("2d", { alpha: false });
+        document.body.appendChild(captureCanvas);
+      }
+      return captureCanvas;
+    }
+    window.__bwmCapture = {
+      begin: function (quality, width, height) {
+        if (QUALITY[quality]) qualityName = quality;
+        var w = width || 1920, h = height || 1080;
+        var c = bwmCaptureCanvas();
+        c.width = w; c.height = h;
+        c.style.width = w + "px"; c.style.height = h + "px";
+        captureHidden = [];
+        Array.prototype.forEach.call(document.body.children, function (el) {
+          if (el === c) return;
+          captureHidden.push([el, el.style.visibility]);
+          el.style.visibility = "hidden";
+        });
+        document.documentElement.style.background = "#000";
+        document.body.style.margin = "0";
+        document.body.style.overflow = "hidden";
+        window.scrollTo(0, 0);
+        filmComposite.begin(w, h);
+        return { width: w, height: h, quality: qualityName, soft: SOFT,
+          renderer: (function () {
+            try {
+              var gl = renderer.getContext();
+              var dbg = gl.getExtension("WEBGL_debug_renderer_info");
+              return dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "unknown";
+            } catch (e) { return "unknown"; }
+          })() };
+      },
+      frame: function (f) {
+        if (!captureCanvas) throw new Error("capture.begin() has not run");
+        filmComposite.frame(f, captureCanvas);
+        return { frame: f, width: captureCanvas.width, height: captureCanvas.height };
+      },
+      dataURL: function (f, type, quality) {
+        if (!captureCanvas) throw new Error("capture.begin() has not run");
+        filmComposite.frame(f, captureCanvas);
+        return captureCanvas.toDataURL(type || "image/jpeg", quality == null ? .96 : quality);
+      },
+      end: function () {
+        captureHidden.forEach(function (pair) { pair[0].style.visibility = pair[1]; });
+        captureHidden = [];
+        if (captureCanvas) {
+          captureCanvas.remove();
+          captureCanvas = null; captureCtx = null;
+        }
+        document.body.style.margin = "";
+        document.body.style.overflow = "";
+        filmComposite.end();
+      },
+      stats: function () {
+        var info = renderer.info;
+        return { quality: qualityName, soft: SOFT,
+          drawCalls: info.render.calls, triangles: info.render.triangles,
+          geometries: info.memory.geometries, textures: info.memory.textures,
+          programs: info.programs ? info.programs.length : -1 };
+      }
     };
     } /* end of the 3D scene */
 

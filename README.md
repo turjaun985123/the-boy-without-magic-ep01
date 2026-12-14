@@ -4,7 +4,8 @@ A complete 3-minute 3D animated short film in a single self-contained HTML file.
 
 - **4320 frames · 24 fps · 180 seconds · 1920×1080 (16:9)**
 - 36 beats of 120 frames each, one continuous timeline
-- Silent, with burned-in subtitles (voice will be added later in an editor)
+- Full voice cast and scene-synchronised score (ElevenLabs, Kokoro fallback)
+- Burned-in subtitles plus a matching `subtitles.srt`
 - No external requests — open `index.html` in any modern browser, offline
 
 ## Story
@@ -21,7 +22,7 @@ wrong person."*
 
 Open `index.html`. Use **Play full film**, jump by the 36-beat chapter list,
 scrub/step frame by frame (F0001–F4320), toggle CC, export any frame as PNG,
-download the `.srt`, or render a silent WebM (selected beat or full film).
+download the `.srt`, or render a WebM preview (selected beat or full film).
 
 ## Files
 
@@ -30,8 +31,46 @@ download the `.srt`, or render a silent WebM (selected beat or full film).
 | `index.html` | The film: real-time 3D (Three.js, inlined) + player + exports |
 | `subtitles.srt` | 11 subtitle lines timed to the 3:00 timeline |
 | `script/episode-01-production-script.txt` | Frame-by-frame production script (F0001–F4320) |
+| `render/render-gpu.mjs` | Frame-exact GPU master renderer (ANGLE/GL, one binary capture per authored frame) |
 | `render/render.mjs` | CI renderer: drives the player's own frame-paced WebM render in headless Chromium |
+| `audio/dialogue.json` | Cast, cue timing, ElevenLabs voice IDs and Kokoro fallbacks |
+| `audio/generate_voices.mjs` | Voice generation with caching, trimming and cue-fit speed correction |
+| `audio/build_score.py` | Deterministic scene-synchronised score, ambience and SFX |
+| `audio/mix.mjs` | Dialogue EQ/reverb, ducking and two-pass loudness mastering |
+| `audio/final-mix.wav` | Mastered 48 kHz stereo mix (180.000 s) muxed into the film |
 | `.github/workflows/render-video.yml` | GitHub Actions pipeline that renders and verifies the MP4 |
+
+## Rendering
+
+The delivery master is rendered locally on the GPU:
+
+```bash
+npm run render:gpu
+# → output/the-boy-without-magic_ep01_gpu_1080p24.mp4
+```
+
+The renderer asks the page for one exact 1920×1080 composite per authored
+frame, captures it as one JPEG and streams the frames into x264 at a constant
+24 fps, so slow frames never become dropped or duplicated frames. It refuses
+software WebGL unless `--allow-software` is passed, and muxes the mastered
+`audio/final-mix.wav` at the end. The verified master is H.264, 1920×1080,
+exact `24/1` fps, 4320 frames, 180.000 s, with AAC stereo 48 kHz audio at
+about −15.6 LUFS.
+
+To rebuild the soundtrack from scratch:
+
+```bash
+npm run audio:voices   # ElevenLabs primary, Kokoro fallback, cached
+npm run audio:score    # music, ambience and SFX from the timeline
+npm run audio:mix      # dialogue treatment, ducking and mastering
+```
+
+All 11 dialogue lines in the current master were generated with ElevenLabs;
+the Kokoro path exists as an offline fallback and was not needed.
+
+Generated stems (`audio/*.wav`) are not committed. Run the three commands above
+to rebuild `audio/final-mix.wav` before rendering; the renderer warns and
+writes a silent master if it is absent.
 
 ## CI video render
 
@@ -52,9 +91,10 @@ Every push that touches the film/renderer/workflow (or a manual
 4. `episode-01.mp4` + `subtitles.srt` + probe report are uploaded as the
    **`the-boy-without-magic-ep01-video-<fps>fps`** workflow artifact.
 
-The rendered video is never committed to the repo — it lives only as a CI
-artifact. Voice acting will be recorded and mixed later; the silent MP4 and
-`.srt` share one timeline for that edit.
+The CI MP4 is a silent review copy; the local GPU master is the optional
+version with the full dialogue, score and final mix. Rendered video is
+never committed to the repo — it lives only as a CI artifact. The silent
+MP4 and `.srt` share one timeline for the user's own voice edit.
 
 ## Episode 02: The Chamber of Forgotten Names
 
@@ -66,7 +106,7 @@ and Lucien forcing his way in. Same format: 36 beats × 120 frames,
 subtitles (19 lines, no speaker names; voice added later by the user).
 
 - **Play:** open `episode-02/index.html` (self-contained, offline, like
-  Episode 1). Episode 1's `index.html` is unchanged.
+  Episode 1). Episode 1 stays at the repo root `index.html`.
 - **Production doc:** `docs/EPISODE-02.md` — continuity from Ep1 F4320,
   identity/magic locks (Kael never emits magic; pale blue =
   chamber/guardian/fox/map; violet = Lucien only; Elara is a distant

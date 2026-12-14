@@ -1,0 +1,132 @@
+{
+  "project": "THE BOY WITHOUT MAGIC — Episode 01",
+  "fps": 24,
+  "cast": {
+    "kael": {
+      "display": "Kael",
+      "elevenlabsVoiceId": "bIHbv24MWmeRgasZH58o",
+      "elevenlabsVoiceName": "Will — young, restrained, vulnerable",
+      "kokoroVoice": "am_adam",
+      "model": "eleven_multilingual_v2",
+      "stability": 0.38,
+      "similarity": 0.82,
+      "style": 0.32,
+      "speed": 1.0,
+      "processing": "kael"
+    },
+    "elara": {
+      "display": "Elara",
+      "elevenlabsVoiceId": "EXAVITQu4vr4xnSDxMaL",
+      "elevenlabsVoiceName": "Sarah — clear young female, controlled",
+      "kokoroVoice": "af_bella",
+      "model": "eleven_multilingual_v2",
+      "stability": 0.58,
+      "similarity": 0.82,
+      "style": 0.22,
+      "speed": 1.0,
+      "processing": "elara"
+    },
+    "guardian": {
+      "display": "The voice in the stone",
+      "elevenlabsVoiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "elevenlabsVoiceName": "George — warm, deep storyteller",
+      "kokoroVoice": "am_michael",
+      "model": "eleven_multilingual_v2",
+      "stability": 0.72,
+      "similarity": 0.82,
+      "style": 0.18,
+      "speed": 0.94,
+      "processing": "guardian"
+    }
+  },
+  "lines": [
+    {
+      "id": "01-kael-promise",
+      "speaker": "kael",
+      "start": 1.0,
+      "end": 3.5,
+      "text": "Elara... you promised you'd stay.",
+      "direction": "A plea that already knows it is too late; wet-eyed, restrained."
+    },
+    {
+      "id": "02-elara-more",
+      "speaker": "elara",
+      "start": 6.0,
+      "end": 8.5,
+      "text": "Kael... I want more than this.",
+      "direction": "Quiet, controlled, not cruel; the decision is already made."
+    },
+    {
+      "id": "03-kael-enough",
+      "speaker": "kael",
+      "start": 11.0,
+      "end": 13.5,
+      "text": "Was I... ever enough for you?",
+      "direction": "Barely held together; the question costs him more than the answer."
+    },
+    {
+      "id": "04-elara-kindness",
+      "speaker": "elara",
+      "start": 16.0,
+      "end": 19.5,
+      "text": "You were kind... but kindness cannot give me the life I want.",
+      "direction": "Measured and final; a soft edge, never a shout."
+    },
+    {
+      "id": "05-kael-easy",
+      "speaker": "kael",
+      "start": 66.0,
+      "end": 69.0,
+      "text": "Easy... I'm not going to hurt you.",
+      "direction": "Low, gentle, careful not to frighten the fox."
+    },
+    {
+      "id": "06-guardian-heart",
+      "speaker": "guardian",
+      "start": 106.0,
+      "end": 109.5,
+      "text": "A heart that protects is never empty.",
+      "direction": "Old stone remembering a royal vow; resonant, distant, unhurried."
+    },
+    {
+      "id": "07-guardian-gift",
+      "speaker": "guardian",
+      "start": 136.0,
+      "end": 138.5,
+      "text": "Who comes without a gift?",
+      "direction": "A sealed door testing a visitor; calm authority from inside the wall."
+    },
+    {
+      "id": "08-kael-nothing",
+      "speaker": "kael",
+      "start": 141.5,
+      "end": 145.0,
+      "text": "Someone who has nothing... but can still help.",
+      "direction": "Honest, tired, and certain of the only answer he has."
+    },
+    {
+      "id": "09-chamber-voice",
+      "speaker": "guardian",
+      "start": 161.0,
+      "end": 163.0,
+      "text": "Kael...",
+      "direction": "The chamber voice calls his name; low and distant, like lines 7 and 10. NOTE: committed take was generated with the Elara voice (wrong cast) and must be regenerated/re-recorded before a final mix."
+    },
+    {
+      "id": "10-guardian-returned",
+      "speaker": "guardian",
+      "start": 176.0,
+      "end": 178.0,
+      "text": "The last guardian has returned.",
+      "direction": "The chamber recognizes him; ancient certainty, no triumph."
+    },
+    {
+      "id": "11-kael-wrong-person",
+      "speaker": "kael",
+      "start": 178.2,
+      "end": 179.8,
+      "text": "You have the wrong person.",
+      "direction": "Frightened, quiet, immediate; he is refusing the call."
+    }
+  ]
+}
