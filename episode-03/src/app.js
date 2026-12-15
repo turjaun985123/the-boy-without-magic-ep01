@@ -2675,7 +2675,7 @@
        Hood up for the stranger beat, lowered at the reveal. */
     var mira = (function () {
       var root = new THREE.Group(); scene.add(root);
-      var cloakMat = cmat(0x2e4a34, .88, { side: THREE.DoubleSide }, 0xd8a04a, .16);
+      var cloakMat = cmat(0x1f3826, .92, { side: THREE.DoubleSide }, 0xd8a04a, .16);
       var cloakDark = cmat(0x223a28, .9, { side: THREE.DoubleSide }, 0xd8a04a, .14);
       var tunic = cmat(0x4a4230, .86, {}, 0xd8a04a, .14);
       var leather = cmat(0x3d2c1c, .58, {}, 0xd8a04a, .16);
@@ -4883,15 +4883,13 @@
       function gaitFoot(ph) {
         var t = ((ph % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / Math.PI;
         if (t < 1) return { z: 1 - 2 * t, lift: 0 };
-        var u = t - 1;
-        var sm = u < .25 ? 2.5 * u * u : u > .75 ? 1 - 2.5 * (1 - u) * (1 - u)
-               : .15625 + 1.25 * (u - .25);
-        return { z: -1 + 2 * sm, lift: Math.pow(Math.sin(u * Math.PI), .8) };
+        var u = t - 1, sm = u * u * (3 - 2 * u);
+        return { z: -1 + 2 * sm, lift: Math.pow(Math.sin(u * Math.PI), 1.2) };
       }
       var fR = gaitFoot(phase), fL = gaitFoot(phase + Math.PI);
       var liftR = fR.lift, liftL = fL.lift;
-      var standR = [.15 + fR.z * .36 * walk * GAIT[0], .878 - liftR * .15 * walk];
-      var standL = [-.16 + fL.z * .36 * walk * GAIT[0], .878 - liftL * .15 * walk];
+      var standR = [.15 + fR.z * .36 * walk * GAIT[0], .878 - liftR * .13 * walk];
+      var standL = [-.16 + fL.z * .36 * walk * GAIT[0], .878 - liftL * .13 * walk];
       function blend(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
       var legR = blend(blend(standR, [-.36, .42], kneel), [-.34, .37], knees);
       var legL = blend(blend(standL, [.3, .43], kneel), [-.27, .37], knees);
@@ -5097,6 +5095,7 @@
       [3660, { x: DX - .35, z: 47.35, yaw: 10, headX: .3, rF: .42, rD: .24, lF: .42, lD: .24, contact: .7, browL: .8 }],
       [3720, { headX: .18, headY: 30, pupil: 5, wide: 1.14 }],
       [3780, { x: DX + .7, z: 47.9, yaw: 62, lean: .14, headX: .08, gait: "nervous", armSwing: .9, rF: .24, rD: .42, lF: .24, lD: .42, contact: .4 }],
+      [3810, { x: DX + 2.45, z: 48.1, yaw: 28, lean: .15, headX: .14 }],
       [3840, { x: DX + 2.35, z: 48.9, yaw: 44, lean: .16, headX: .2, wide: 1.18, browL: 1 }],
       [3900, { x: DX + 2.6, z: 51.6, y: -.6, yaw: 2, lean: .2, headX: .3, lF: .46, lD: .22, armLY: -58, contact: .55, gait: "cautious", armSwing: .35, rF: .3, rD: .4 }],
       [3960, { x: DX + 2.6, z: 54.6, y: -1.6, yaw: -6, lean: .18, headX: .24, lF: .44, lD: .26, armLY: -52 }],
@@ -5267,6 +5266,7 @@
       [3670, { x: DX - .85, z: 47.05, yaw: 18, sit: .55, ear: .7 }],
       [3720, { ear: .9, headY: -26, tremble: .55 }],
       [3790, { x: DX + .35, z: 47.65, yaw: 60, walk: 1, sit: 0, ear: .9, tremble: .6 }],
+      [3815, { x: DX + 2.35, z: 48.05, yaw: 30, walk: 1, sit: 0 }],
       [3840, { x: DX + 2.3, z: 48.65, yaw: 42, sit: .35, walk: 0, ear: .95, tremble: .7 }],
       [3900, { x: DX + 2.48, z: 51.3, y: -.58, yaw: 0, walk: 1, sit: 0, tremble: .5 }],
       [3960, { x: DX + 2.48, z: 54.3, y: -1.45, yaw: -8, walk: 1 }],
@@ -5317,8 +5317,8 @@
       [1920, DX + 0.15, 1.54, 12.8, DX - 2.85, 0.92, 14.65],
       [1921, DX + 1.8, 2.05, 19.8, DX - 2.5, 1.2, 15.4],
       [2040, DX + 1.55, 1.96, 20.4, DX - 2.2, 1.2, 16.2],
-      [2041, DX + 2.9, 2.0, 15.6, DX - 1.2, 1.15, 19.2],
-      [2160, DX + 2.65, 1.92, 16.4, DX - 1.0, 1.12, 20.2],
+      [2041, DX - 4.6, 2.0, 17.8, DX + 2.2, 1.2, 22.6],
+      [2160, DX - 4.35, 1.92, 18.4, DX + 2.4, 1.18, 23.2],
       [2161, DX + 3.1, 1.95, 23.9, DX - 0.6, 1.1, 20.9],
       [2280, DX + 2.85, 1.88, 23.4, DX - 0.5, 1.1, 21.2],
       [2281, DX - 4.9, 2.0, 19.6, DX - 0.4, 1.15, 23.4],
@@ -5345,8 +5345,8 @@
       [3600, DX + 2.95, 1.92, 45.4, DX + 0.1, 1.32, 47.15],
       [3601, DX - 3.7, 1.9, 50.1, DX - 0.2, 1.25, 47.3],
       [3720, DX - 3.45, 1.82, 49.7, DX - 0.15, 1.22, 47.35],
-      [3721, DX - 4.8, 2.2, 44.6, DX + 0.4, 1.3, 48.0],
-      [3840, DX - 4.55, 2.12, 45.2, DX + 0.9, 1.28, 48.4],
+      [3721, DX + 4.9, 2.3, 49.6, DX - 0.6, 1.2, 45.2],
+      [3840, DX + 4.65, 2.22, 49.9, DX - 0.2, 1.24, 45.8],
       [3841, DX + 2.6, -0.55, 57.6, DX + 2.6, -0.7, 52.6],
       [3960, DX + 2.55, -0.75, 57.2, DX + 2.6, -0.95, 53.6],
       [3961, DX + 2.55, -0.55, 59.6, DX + 2.4, -1.25, 56.2],
