@@ -1199,8 +1199,8 @@
    "camera": {
     "script": "Slow push toward tunnel",
     "subject": "L",
-    "distance": 4.4,
-    "azimuthDeg": 160,
+    "distance": 4.2,
+    "azimuthDeg": 35,
     "heightAboveGround": 1.85,
     "targetHeight": 1.3,
     "move": "glide/push within beat, cut at beat boundary"
@@ -2090,8 +2090,8 @@
    "camera": {
     "script": "Rear tracking",
     "subject": "G",
-    "distance": 6.0,
-    "azimuthDeg": 185,
+    "distance": 5.2,
+    "azimuthDeg": 200,
     "heightAboveGround": 2.1,
     "targetHeight": 1.1,
     "move": "glide/push within beat, cut at beat boundary"
@@ -2585,9 +2585,9 @@
    "camera": {
     "script": "Macro push-in",
     "subject": "LOCK",
-    "distance": 2.6,
-    "azimuthDeg": 190,
-    "heightAboveGround": 1.7,
+    "distance": 3.2,
+    "azimuthDeg": 205,
+    "heightAboveGround": 1.9,
     "targetHeight": 1.05,
     "move": "glide/push within beat, cut at beat boundary"
    },
@@ -3773,9 +3773,9 @@
    "camera": {
     "script": "Crane up",
     "subject": "A",
-    "distance": 6.2,
-    "azimuthDeg": 185,
-    "heightAboveGround": 2.8,
+    "distance": 5.0,
+    "azimuthDeg": 195,
+    "heightAboveGround": 2.6,
     "targetHeight": 1.3,
     "move": "glide/push within beat, cut at beat boundary"
    },
@@ -4070,9 +4070,9 @@
    "camera": {
     "script": "Macro on key",
     "subject": "LOCK",
-    "distance": 1.9,
-    "azimuthDeg": 188,
-    "heightAboveGround": 1.35,
+    "distance": 2.4,
+    "azimuthDeg": 205,
+    "heightAboveGround": 1.55,
     "targetHeight": 1.05,
     "move": "glide/push within beat, cut at beat boundary"
    },
@@ -4664,9 +4664,9 @@
    "camera": {
     "script": "Macro close-up",
     "subject": "LOCK",
-    "distance": 1.65,
-    "azimuthDeg": 186,
-    "heightAboveGround": 1.3,
+    "distance": 2.2,
+    "azimuthDeg": 40,
+    "heightAboveGround": 1.5,
     "targetHeight": 1.05,
     "move": "glide/push within beat, cut at beat boundary"
    },
