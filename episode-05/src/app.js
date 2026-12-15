@@ -4188,7 +4188,7 @@
       /* ---- props: map folded at Kael's belt all film ---- */
       var kp = resolvedKael(f);
       var yr = kp.yaw * DEG, fx = Math.sin(yr), fz = Math.cos(yr);
-      ep2.map.visible = true;
+      ep2.map.visible = f < 4067; /* hidden with Kael, beats 33-34 */
       ep2.map.position.set(kp.x - DX - fz * .24 + fx * .08,
         (kp.y || 0) + .94 - (kp.kneel || 0) * .3,
         kp.z + fx * .24 + fz * .08);
@@ -4196,6 +4196,7 @@
       ep2.map.scale.set(.34, .35, 1);
       if (ep2.aurel) ep2.aurel.material.opacity = .16;
       ep2.mapGlow.position.copy(ep2.map.position);
+      ep2.mapGlow.visible = f < 4067;
       ep2.mapGlow.material.opacity = .02;
       /* ---- the crescent key: inserted unturned (Ep4 match), turned
          by ordinary effort in beat 14, left in the lock, archive open ---- */
@@ -5453,8 +5454,8 @@
       [2287, { x: DX+ 0.75, y: -2.6, z: 99.25, yaw: 66, lean: 0.18, headX: 0.18, headY: 0, torsoY: 0, shoulder: 0, rF: 0.42, rD: 0.36, lF: 0.06, lD: 0.5, curlR: 0.3, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.55, browL: 0.9, browK: 0.3, wide: 1.12, pupil: 0, gaze: 0, tear: 0.45, eyesShut: 0, contact: 0.5, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
       [2414, { x: DX+ 0.2, y: -2.6, z: 96.8, yaw: 178, lean: 0.08, headX: 0.02, headY: 0, torsoY: 0, shoulder: 0, rF: 0.16, rD: 0.46, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.4, browL: 0.3, browK: 0.6, wide: 1.12, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
       [2541, { x: DX+ 0.6, y: -2.6, z: 95.4, yaw: -72, lean: 0.1, headX: 0.08, headY: 0, torsoY: 0, shoulder: 0, rF: 0.18, rD: 0.46, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.5, browL: 0.6, browK: 0.5, wide: 1.08, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
-      [2668, { x: DX+ 1.15, y: -2.6, z: 95, yaw: 72, lean: 0.08, headX: 0.04, headY: 0, torsoY: 0, shoulder: 0, rF: 0.2, rD: 0.44, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.35, browL: 0.6, browK: 0.3, wide: 1.06, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
-      [2795, { x: DX- 0.4, y: -2.6, z: 85, yaw: 182, lean: 0.1, headX: 0.02, headY: 55, torsoY: 0, shoulder: 0, rF: 0.16, rD: 0.46, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.4, browL: 0.7, browK: 0.3, wide: 1.1, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
+      [2668, { x: DX+ 1.35, y: -2.6, z: 95.2, yaw: 72, lean: 0.08, headX: 0.04, headY: 0, torsoY: 0, shoulder: 0, rF: 0.2, rD: 0.44, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.35, browL: 0.6, browK: 0.3, wide: 1.06, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
+      [2795, { x: DX- 0.2, y: -2.6, z: 85, yaw: 182, lean: 0.1, headX: 0.02, headY: 55, torsoY: 0, shoulder: 0, rF: 0.16, rD: 0.46, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.4, browL: 0.7, browK: 0.3, wide: 1.1, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
       [2922, { x: DX- 0.5, y: -2.25, z: 77, yaw: 180, lean: 0.06, headX: -0.14, headY: 0, torsoY: 0, shoulder: 0, rF: 0.14, rD: 0.46, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.25, browL: 0.7, browK: 0.3, wide: 1.12, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
       [3049, { x: DX- 0.55, y: -2.1, z: 69.5, yaw: 178, lean: 0.06, headX: 0.02, headY: -38, torsoY: 0, shoulder: 0, rF: 0.16, rD: 0.46, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.3, browL: 0.6, browK: 0.3, wide: 1, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "relaxed", aura: 0, palm: 0 }],
       [3176, { x: DX- 0.55, y: -2.1, z: 63.5, yaw: 180, lean: 0.16, headX: 0.34, headY: 0, torsoY: 0, shoulder: 0, rF: 0.24, rD: 0.42, lF: 0.06, lD: 0.5, curlR: 0.45, curlL: 0.45, spreadR: 0.3, spreadL: 0.28, armRY: 16, armLY: -10, armOut: 0.13, armSwing: 1, wristR: 0.12, wristL: 0.12, kneel: 0, knees: 0, walk: 0, sad: 0.3, browL: 0.7, browK: 0.3, wide: 1.08, pupil: 0, gaze: 0, tear: 0, eyesShut: 0, contact: 0.2, cheek: 0, gait: "cautious", aura: 0, palm: 0 }],
@@ -5689,14 +5690,14 @@
       [1779, DX+ 1.18, -1.14, 91.1, DX+ 0, -1.52, 92.5],
       [1780, DX+ 0, 0.15, 86.4, DX+ 0, -0.9, 96.8],
       [1906, DX+ 0, 1.25, 87.7, DX+ 0, -0.6, 98.2],
-      [1907, DX- 3.2, -0.4, 102.8, DX+ 0.4, -1.45, 98.2],
-      [2033, DX- 3.05, -0.45, 101.4, DX+ 0.4, -1.45, 98.4],
-      [2034, DX+ 3.35, -0.85, 95.9, DX+ 1.85, -1.55, 99.8],
-      [2160, DX+ 3.25, -0.82, 96.15, DX+ 1.85, -1.55, 99.8],
+      [1907, DX- 2.6, -0.2, 100.6, DX+ 0.4, -1.45, 98],
+      [2033, DX- 2.45, -0.25, 100, DX+ 0.4, -1.45, 98.1],
+      [2034, DX+ 3.1, -0.85, 94.9, DX+ 1.85, -1.55, 99.8],
+      [2160, DX+ 3, -0.82, 95.15, DX+ 1.85, -1.55, 99.8],
       [2161, DX+ 3.3, -0.9, 96.9, DX+ 1.95, -1.6, 99.9],
       [2287, DX+ 3.2, -0.88, 97.1, DX+ 1.95, -1.6, 99.9],
-      [2288, DX+ 2.6, -0.35, 87.8, DX- 0.6, -1.25, 94.8],
-      [2414, DX+ 2.45, -0.3, 88.4, DX- 0.6, -1.25, 95],
+      [2288, DX+ 0, -0.2, 86.5, DX+ 0, -1.35, 95.5],
+      [2414, DX+ 0.15, -0.25, 87.1, DX- 0.1, -1.35, 95.6],
       [2415, DX+ 3.6, -0.8, 93.2, DX- 0.2, -1.35, 95.3],
       [2541, DX+ 3.45, -0.78, 93.5, DX- 0.2, -1.35, 95.3],
       [2542, DX+ 3.8, -0.8, 92.6, DX+ 0.7, -1.35, 95.4],
