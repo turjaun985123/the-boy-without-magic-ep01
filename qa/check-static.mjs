@@ -39,11 +39,12 @@ const EPISODES = {
   ep02: { html: "episode-02/index.html", srt: "episode-02/subtitles.srt", cues: 19, label: "Ep02" },
   ep03: { html: "episode-03/index.html", srt: "episode-03/subtitles.srt", cues: 8, label: "Ep03" },
   ep04: { html: "episode-04/index.html", srt: "episode-04/subtitles.srt", cues: 59, label: "Ep04" },
+  ep05: { html: "episode-05/index.html", srt: "episode-05/subtitles.srt", cues: 30, label: "Ep05" },
 };
 const episode = process.env.EPISODE || "ep01";
 const cfg = EPISODES[episode];
 if (!cfg) {
-  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02, ep03 or ep04)`);
+  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02, ep03, ep04 or ep05)`);
   process.exit(1);
 }
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
