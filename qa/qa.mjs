@@ -78,6 +78,17 @@ const EPISODES = {
       { frame: 2666, away: 782 },
     ],
   },
+  ep05: {
+    html: "episode-05/index.html",
+    srt: "episode-05/subtitles.srt",
+    label: "Ep05",
+    beats: 34,
+    contactFrames: [64, 445, 826, 1208, 1589, 1970, 2351, 2732, 3113, 3495, 3876, 4003, 4130, 4257],
+    determinism: [
+      { frame: 1589, away: 3622 },
+      { frame: 2732, away: 64 },
+    ],
+  },
   ep02: {
     html: "episode-02/index.html",
     srt: "episode-02/subtitles.srt",
@@ -97,7 +108,7 @@ const EPISODES = {
 const episode = process.env.EPISODE || "ep01";
 const cfg = EPISODES[episode];
 if (!cfg) {
-  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02, ep03 or ep04)`);
+  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02, ep03, ep04 or ep05)`);
   process.exit(1);
 }
 if (!existsSync(resolve(root, cfg.html))) {
@@ -239,6 +250,10 @@ try {
 
   console.log("[2] deterministic seek (same frame => same pixels)");
   for (const { frame, away } of DETERMINISM) {
+    // Warm-up seek: the first render after page load can differ by a
+    // few pixels under SwiftShader (shader/shadow-map first use);
+    // determinism is judged on steady-state repeat + away/back seeks.
+    await seek(frame);
     const a = await seek(frame);
     const a2 = await seek(frame);
     const b = await seek(away);

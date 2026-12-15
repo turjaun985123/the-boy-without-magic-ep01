@@ -1,0 +1,4028 @@
+{
+  "episode": 5,
+  "title": "THE PROMISE THAT REMAINS",
+  "finale": true,
+  "format": {
+    "frames": 4320,
+    "fps": 24,
+    "seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "beats": 34
+  },
+  "styleBible": {
+    "units": "1 unit = 1 metre, +Y up, yaw 0 = +Z (archive/north), 180 = south (exit/town)",
+    "stage": "doorSet local x (world x = 140 + local); lock pedestal (0,-2.6,92.5), Gate wall z96, archive z96-108, buried road z54-84, forest z44-74, Moon Bridge deck y=-0.85 z16-46, town z<16",
+    "characters": {
+      "kael": "19, messy black hair, dark-brown tunic, charcoal trousers, brown cloak; NO magic/aura/glow ever; crescent birthmark faint, never glows",
+      "mira": "short auburn hair, green cloak, amber lantern + amber charm (unlit in Ep5); amber is Mira only",
+      "aurel": "elderly, pale braid, ash-grey robes, crescent token placed beside lock beat 4; no aura",
+      "lucien": "long white hair, black royal coat, purple gem dark from beat 6; violet only, no aura in Ep5",
+      "fox": "silver-grey moon-fox, pale-blue eyes, bandaged front paw + limp all film; glow 0",
+      "elara": "MEMORY ONLY beat 29, faded/desaturated; never physically present, no reunion",
+      "guards": "two hooded silhouettes beat 19+, faces hidden"
+    },
+    "gait": "distance-driven phase/amp (gaitAt), stride Kael .40 Mira .39 Aurel .34 Lucien .47 fox .30",
+    "camera": "authored two keys/beat, cuts at beat boundaries, subject-tracking blend (0 close/macro, .08 travel), lens 38-47 envelope",
+    "collision": "static+dynamic collider table (walls/pillars/gate doors/lock/shutters/trees/sign/bench/witness stones/bridge rails/guards) + supports (chamber/road/slope/forest rise/bridge/town); resolver safety net, penetration measured all 4320 frames"
+  },
+  "continuityIn": "Exact Ep4 final: Kael hand on crescent key inserted NOT turned in central lock; Mira/Aurel/fox/Lucien behind; shutters descended",
+  "continuityOut": "Series complete: Kael + fox walk from Moon Bridge into morning town; title card; fade fully to black; no sequel hook",
+  "shots": [
+    {
+      "id": 1,
+      "title": "The Choice Is Yours",
+      "startFrame": 1,
+      "endFrame": 127,
+      "startTime": 0.0,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Key inserted and unturned; shutters descend; Kael's fingers tremble, then relax.",
+      "action": "Resume with key inserted and unturned; shutters descend.",
+      "performance": "Kael's fingers tremble, then relax.",
+      "camera": {
+        "script": "Macro match to Episode 4",
+        "startPos": [
+          1.55,
+          -1.0,
+          94.9
+        ],
+        "startTarget": [
+          0,
+          -1.48,
+          92.5
+        ],
+        "endPos": [
+          1.45,
+          -0.97,
+          94.7
+        ],
+        "endTarget": [
+          0,
+          -1.48,
+          92.5
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.5
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.5
+          ],
+          "yawStart": 0,
+          "yawEnd": 0
+        },
+        "mira": {
+          "start": [
+            2.0,
+            -2.6,
+            90.3
+          ],
+          "end": [
+            2.0,
+            -2.6,
+            90.3
+          ],
+          "yawStart": -25,
+          "yawEnd": -32
+        },
+        "aurel": {
+          "start": [
+            1.35,
+            -2.6,
+            90.7
+          ],
+          "end": [
+            1.35,
+            -2.6,
+            90.7
+          ],
+          "yawStart": -45,
+          "yawEnd": -42
+        },
+        "lucien": {
+          "start": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "end": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "yawStart": 30,
+          "yawEnd": 34
+        },
+        "fox": {
+          "start": [
+            0,
+            -2.6,
+            91.05
+          ],
+          "end": [
+            0,
+            -2.6,
+            91.05
+          ],
+          "yawStart": 0,
+          "yawEnd": 4
+        }
+      },
+      "dialogue": "AUREL: “The choice is yours.”",
+      "continuity": "Exact visual match to Episode 4 final frame.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film",
+        "Key/lock macro readable; key turns by physical effort, pale-blue light from Gate only"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Choose Freely",
+      "startFrame": 128,
+      "endFrame": 254,
+      "startTime": 5.292,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Kael asks everyone to witness freely, not because he commands them.",
+      "action": "Kael asks everyone to witness freely, not because he commands them.",
+      "performance": "He turns to see them, one hand on key.",
+      "camera": {
+        "script": "Over Kael's shoulder",
+        "startPos": [
+          2.6,
+          -0.7,
+          94.6
+        ],
+        "startTarget": [
+          0.2,
+          -1.35,
+          91.2
+        ],
+        "endPos": [
+          2.45,
+          -0.68,
+          94.3
+        ],
+        "endTarget": [
+          0.2,
+          -1.35,
+          91.2
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.5
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": 0,
+          "yawEnd": 118
+        },
+        "mira": {
+          "start": [
+            2.0,
+            -2.6,
+            90.3
+          ],
+          "end": [
+            1.85,
+            -2.6,
+            90.55
+          ],
+          "yawStart": -32,
+          "yawEnd": -38
+        },
+        "aurel": {
+          "start": [
+            1.35,
+            -2.6,
+            90.7
+          ],
+          "end": [
+            1.3,
+            -2.6,
+            90.85
+          ],
+          "yawStart": -42,
+          "yawEnd": -30
+        },
+        "lucien": {
+          "start": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "end": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "yawStart": 34,
+          "yawEnd": 42
+        },
+        "fox": {
+          "start": [
+            0,
+            -2.6,
+            91.05
+          ],
+          "end": [
+            -0.1,
+            -2.6,
+            91.1
+          ],
+          "yawStart": 4,
+          "yawEnd": 10
+        }
+      },
+      "dialogue": "KAEL: “I won't ask anyone to follow me. Choose freely.”",
+      "continuity": "Consent, not a spell.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "I Will Witness It",
+      "startFrame": 255,
+      "endFrame": 381,
+      "startTime": 10.583,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Mira steps forward and accepts witness, including responsibility for her past.",
+      "action": "Mira steps forward and accepts witness, including responsibility for her past.",
+      "performance": "She speaks without asking to be forgiven.",
+      "camera": {
+        "script": "Close Mira",
+        "startPos": [
+          2.95,
+          -0.75,
+          90.1
+        ],
+        "startTarget": [
+          1.55,
+          -1.3,
+          90.9
+        ],
+        "endPos": [
+          2.85,
+          -0.72,
+          90.35
+        ],
+        "endTarget": [
+          1.55,
+          -1.3,
+          90.9
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": 118,
+          "yawEnd": 55
+        },
+        "mira": {
+          "start": [
+            1.85,
+            -2.6,
+            90.55
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -38,
+          "yawEnd": -35
+        },
+        "aurel": {
+          "start": [
+            1.3,
+            -2.6,
+            90.85
+          ],
+          "end": [
+            1.25,
+            -2.6,
+            91.0
+          ],
+          "yawStart": -30,
+          "yawEnd": -28
+        },
+        "lucien": {
+          "start": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "end": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "yawStart": 42,
+          "yawEnd": 38
+        },
+        "fox": {
+          "start": [
+            -0.1,
+            -2.6,
+            91.1
+          ],
+          "end": [
+            -0.2,
+            -2.6,
+            91.12
+          ],
+          "yawStart": 10,
+          "yawEnd": 14
+        }
+      },
+      "dialogue": "MIRA: “I will witness it. And I will tell the truth about what I did.”",
+      "continuity": "Amber charm remains unlit.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Token Beside the Lock",
+      "startFrame": 382,
+      "endFrame": 508,
+      "startTime": 15.875,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Aurel places her crescent token beside the lock and renews her witness.",
+      "action": "Aurel places her crescent token beside the lock and renews her witness.",
+      "performance": "Her aged hands shake but voice is clear.",
+      "camera": {
+        "script": "Close Aurel",
+        "startPos": [
+          1.55,
+          -0.8,
+          88.7
+        ],
+        "startTarget": [
+          0.95,
+          -1.35,
+          91.35
+        ],
+        "endPos": [
+          1.45,
+          -0.78,
+          89.0
+        ],
+        "endTarget": [
+          0.95,
+          -1.35,
+          91.35
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": 55,
+          "yawEnd": 25
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -35,
+          "yawEnd": -18
+        },
+        "aurel": {
+          "start": [
+            1.25,
+            -2.6,
+            91.0
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -28,
+          "yawEnd": -30
+        },
+        "lucien": {
+          "start": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "end": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "yawStart": 38,
+          "yawEnd": 35
+        },
+        "fox": {
+          "start": [
+            -0.2,
+            -2.6,
+            91.12
+          ],
+          "end": [
+            -0.35,
+            -2.6,
+            91.14
+          ],
+          "yawStart": 14,
+          "yawEnd": 16
+        }
+      },
+      "dialogue": "AUREL: “I witnessed the first promise. I will witness its return.”",
+      "continuity": "Same token from Episode 4.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Little Keeper",
+      "startFrame": 509,
+      "endFrame": 635,
+      "startTime": 21.167,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "The moon-fox limps forward and sits beside Kael; bandage and limp remain.",
+      "action": "Moon-fox limps forward and sits beside Kael; its eyes reflect the inscriptions.",
+      "performance": "Kael crouches briefly and lets it choose its place.",
+      "camera": {
+        "script": "Low close-up fox",
+        "startPos": [
+          1.7,
+          -1.85,
+          88.9
+        ],
+        "startTarget": [
+          -0.35,
+          -2.25,
+          91.15
+        ],
+        "endPos": [
+          1.55,
+          -1.8,
+          89.2
+        ],
+        "endTarget": [
+          -0.35,
+          -2.25,
+          91.15
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.3,
+            -2.6,
+            91.35
+          ],
+          "yawStart": 25,
+          "yawEnd": 18
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -18,
+          "yawEnd": -30
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -30,
+          "yawEnd": -25
+        },
+        "lucien": {
+          "start": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "end": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "yawStart": 35,
+          "yawEnd": 30
+        },
+        "fox": {
+          "start": [
+            -0.35,
+            -2.6,
+            91.14
+          ],
+          "end": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "yawStart": 16,
+          "yawEnd": 18
+        }
+      },
+      "dialogue": "KAEL: “You too, little keeper.” [SFX: fox chirr.]",
+      "continuity": "Bandage and limp remain.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "They Will Think I Have Changed",
+      "startFrame": 636,
+      "endFrame": 762,
+      "startTime": 26.458,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Everyone looks to Lucien; he studies the names and his dark gemstone.",
+      "action": "Everyone looks to Lucien; he studies the names and dark gemstone.",
+      "performance": "Pride and shame compete.",
+      "camera": {
+        "script": "Medium Lucien",
+        "startPos": [
+          -3.15,
+          -0.75,
+          90.3
+        ],
+        "startTarget": [
+          -1.5,
+          -1.3,
+          90.55
+        ],
+        "endPos": [
+          -3.05,
+          -0.72,
+          90.55
+        ],
+        "endTarget": [
+          -1.5,
+          -1.3,
+          90.55
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.3,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": 18,
+          "yawEnd": -28
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -30,
+          "yawEnd": -45
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -25,
+          "yawEnd": -55
+        },
+        "lucien": {
+          "start": [
+            -1.55,
+            -2.6,
+            90.4
+          ],
+          "end": [
+            -1.5,
+            -2.6,
+            90.55
+          ],
+          "yawStart": 30,
+          "yawEnd": 36
+        },
+        "fox": {
+          "start": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "end": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "yawStart": 18,
+          "yawEnd": 8
+        }
+      },
+      "dialogue": "LUCIEN: “If I stand here, they will think I have changed.”",
+      "continuity": "No violet aura.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Witnessing Is Not Forgiveness",
+      "startFrame": 763,
+      "endFrame": 889,
+      "startTime": 31.75,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Aurel says witnessing means refusing to hide the truth; she does not excuse him.",
+      "action": "Aurel says witnessing is not forgiveness; it means refusing to hide the truth.",
+      "performance": "She does not excuse him.",
+      "camera": {
+        "script": "Close Aurel / reverse Lucien",
+        "startPos": [
+          0,
+          -0.65,
+          88.1
+        ],
+        "startTarget": [
+          -0.3,
+          -1.32,
+          91.0
+        ],
+        "endPos": [
+          0.12,
+          -0.62,
+          88.4
+        ],
+        "endTarget": [
+          -0.3,
+          -1.32,
+          91.0
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": -28,
+          "yawEnd": -42
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -45,
+          "yawEnd": -48
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -55,
+          "yawEnd": -88
+        },
+        "lucien": {
+          "start": [
+            -1.5,
+            -2.6,
+            90.55
+          ],
+          "end": [
+            -1.5,
+            -2.6,
+            90.55
+          ],
+          "yawStart": 36,
+          "yawEnd": 62
+        },
+        "fox": {
+          "start": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "end": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "yawStart": 8,
+          "yawEnd": -6
+        }
+      },
+      "dialogue": "AUREL: “Witnessing is not forgiveness.”",
+      "continuity": "Accountability remains.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Never Look Past Me",
+      "startFrame": 890,
+      "endFrame": 1016,
+      "startTime": 37.042,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Lucien admits he wanted the Gate because he feared being powerless and forgotten.",
+      "action": "Lucien admits he wanted the Gate because he feared being powerless and forgotten.",
+      "performance": "He struggles to meet Kael's eyes.",
+      "camera": {
+        "script": "Close Lucien",
+        "startPos": [
+          -3.05,
+          -0.78,
+          90.2
+        ],
+        "startTarget": [
+          -1.35,
+          -1.32,
+          90.7
+        ],
+        "endPos": [
+          -2.95,
+          -0.75,
+          90.45
+        ],
+        "endTarget": [
+          -1.35,
+          -1.32,
+          90.7
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": -42,
+          "yawEnd": -38
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -48,
+          "yawEnd": -45
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -88,
+          "yawEnd": -85
+        },
+        "lucien": {
+          "start": [
+            -1.5,
+            -2.6,
+            90.55
+          ],
+          "end": [
+            -1.35,
+            -2.6,
+            90.7
+          ],
+          "yawStart": 62,
+          "yawEnd": 48
+        },
+        "fox": {
+          "start": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "end": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "yawStart": -6,
+          "yawEnd": -14
+        }
+      },
+      "dialogue": "LUCIEN: “I wanted a kingdom that could never look past me again.”",
+      "continuity": "Motive explained, not excused.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "By Erasing Everyone Else",
+      "startFrame": 1017,
+      "endFrame": 1144,
+      "startTime": 42.333,
+      "duration": 5.333,
+      "location": "Central lock",
+      "purpose": "Kael says Lucien cannot force people to see him by erasing others.",
+      "action": "Kael says Lucien cannot force people to see him by erasing others.",
+      "performance": "Kael is firm, not cruel.",
+      "camera": {
+        "script": "Close Kael",
+        "startPos": [
+          2.15,
+          -0.75,
+          90.6
+        ],
+        "startTarget": [
+          0.42,
+          -1.3,
+          91.45
+        ],
+        "endPos": [
+          2.05,
+          -0.72,
+          90.85
+        ],
+        "endTarget": [
+          0.42,
+          -1.3,
+          91.45
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": -38,
+          "yawEnd": -34
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -45,
+          "yawEnd": -40
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -85,
+          "yawEnd": -70
+        },
+        "lucien": {
+          "start": [
+            -1.35,
+            -2.6,
+            90.7
+          ],
+          "end": [
+            -1.35,
+            -2.6,
+            90.7
+          ],
+          "yawStart": 48,
+          "yawEnd": 44
+        },
+        "fox": {
+          "start": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "end": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "yawStart": -14,
+          "yawEnd": -8
+        }
+      },
+      "dialogue": "KAEL: “You cannot make people see you by erasing everyone else.”",
+      "continuity": "No instant friendship.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "What I Tried to Destroy",
+      "startFrame": 1145,
+      "endFrame": 1271,
+      "startTime": 47.667,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Lucien places his hand on the stone, not on the key, and chooses to witness.",
+      "action": "Lucien steps forward and places his hand on the stone, not on the key.",
+      "performance": "He chooses to witness without taking control.",
+      "camera": {
+        "script": "Wide group shot",
+        "startPos": [
+          0,
+          -0.35,
+          85.6
+        ],
+        "startTarget": [
+          0,
+          -1.45,
+          92.2
+        ],
+        "endPos": [
+          0.15,
+          -0.32,
+          86.0
+        ],
+        "endTarget": [
+          0,
+          -1.45,
+          92.2
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "yawStart": -34,
+          "yawEnd": -20
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "yawStart": -40,
+          "yawEnd": -35
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "yawStart": -70,
+          "yawEnd": -55
+        },
+        "lucien": {
+          "start": [
+            -1.35,
+            -2.6,
+            90.7
+          ],
+          "end": [
+            -1.05,
+            -2.6,
+            91.35
+          ],
+          "yawStart": 44,
+          "yawEnd": 58
+        },
+        "fox": {
+          "start": [
+            -0.55,
+            -2.6,
+            91.15
+          ],
+          "end": [
+            -0.6,
+            -2.6,
+            91.1
+          ],
+          "yawStart": -8,
+          "yawEnd": -4
+        }
+      },
+      "dialogue": "LUCIEN: “I will witness what I tried to destroy.”",
+      "continuity": "Gemstone remains dark.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "No One Above Another",
+      "startFrame": 1272,
+      "endFrame": 1398,
+      "startTime": 52.958,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Aurel asks all witnesses to stand equally around the lock; no hierarchy.",
+      "action": "Aurel asks all witnesses to stand equally around the lock; no hierarchy.",
+      "performance": "Kael waits until everyone is ready.",
+      "camera": {
+        "script": "Overhead descent",
+        "startPos": [
+          0,
+          3.4,
+          88.2
+        ],
+        "startTarget": [
+          0,
+          -2.2,
+          92.4
+        ],
+        "endPos": [
+          0,
+          3.1,
+          89.0
+        ],
+        "endTarget": [
+          0,
+          -2.2,
+          92.4
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.42,
+            -2.6,
+            91.45
+          ],
+          "end": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "yawStart": -20,
+          "yawEnd": 0
+        },
+        "mira": {
+          "start": [
+            1.55,
+            -2.6,
+            90.9
+          ],
+          "end": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "yawStart": -35,
+          "yawEnd": -82
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "yawStart": -55,
+          "yawEnd": -168
+        },
+        "lucien": {
+          "start": [
+            -1.05,
+            -2.6,
+            91.35
+          ],
+          "end": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "yawStart": 58,
+          "yawEnd": 82
+        },
+        "fox": {
+          "start": [
+            -0.6,
+            -2.6,
+            91.1
+          ],
+          "end": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "yawStart": -4,
+          "yawEnd": 22
+        }
+      },
+      "dialogue": "AUREL: “No one above another. No one beneath another.”",
+      "continuity": "Keep clear spacing between hands.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Three Stone Clicks",
+      "startFrame": 1399,
+      "endFrame": 1525,
+      "startTime": 58.25,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Mira, Aurel and Lucien place hands on separate carved points; the fox rests its uninjured paw nearby.",
+      "action": "Mira, Aurel and Lucien place hands on separate carved points; fox rests its uninjured paw nearby.",
+      "performance": "Each waits for the others.",
+      "camera": {
+        "script": "Matched hand inserts",
+        "startPos": [
+          2.9,
+          -1.15,
+          89.6
+        ],
+        "startTarget": [
+          0,
+          -1.75,
+          92.3
+        ],
+        "endPos": [
+          2.7,
+          -1.1,
+          90.0
+        ],
+        "endTarget": [
+          0,
+          -1.75,
+          92.3
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "end": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "yawStart": 0,
+          "yawEnd": 0
+        },
+        "mira": {
+          "start": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "end": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "yawStart": -82,
+          "yawEnd": -82
+        },
+        "aurel": {
+          "start": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "end": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "yawStart": -168,
+          "yawEnd": -168
+        },
+        "lucien": {
+          "start": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "end": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "yawStart": 82,
+          "yawEnd": 82
+        },
+        "fox": {
+          "start": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "end": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "yawStart": 22,
+          "yawEnd": 26
+        }
+      },
+      "dialogue": "[SFX: three stone clicks, then fox chirr.]",
+      "continuity": "Fox's injured paw stays wrapped and lifted.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "The People Whose Names Are Here",
+      "startFrame": 1526,
+      "endFrame": 1652,
+      "startTime": 63.542,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Kael asks whether the archive belongs to the people whose names it carries.",
+      "action": "Kael asks whether the archive belongs to the people whose names it carries.",
+      "performance": "His voice is quiet and vulnerable.",
+      "camera": {
+        "script": "Close Kael and key",
+        "startPos": [
+          1.7,
+          -0.72,
+          93.9
+        ],
+        "startTarget": [
+          0,
+          -1.35,
+          91.3
+        ],
+        "endPos": [
+          1.6,
+          -0.7,
+          93.7
+        ],
+        "endTarget": [
+          0,
+          -1.35,
+          91.3
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "end": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "yawStart": 0,
+          "yawEnd": 8
+        },
+        "mira": {
+          "start": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "end": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "yawStart": -82,
+          "yawEnd": -70
+        },
+        "aurel": {
+          "start": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "end": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "yawStart": -168,
+          "yawEnd": -175
+        },
+        "lucien": {
+          "start": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "end": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "yawStart": 82,
+          "yawEnd": 76
+        },
+        "fox": {
+          "start": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "end": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "yawStart": 26,
+          "yawEnd": 20
+        }
+      },
+      "dialogue": "KAEL: “Does this belong to the people whose names are here?” AUREL: “It always did.”",
+      "continuity": "No magical command from Kael.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "The Key Turns",
+      "startFrame": 1653,
+      "endFrame": 1779,
+      "startTime": 68.833,
+      "duration": 5.292,
+      "location": "Central lock",
+      "purpose": "Kael turns the key slowly with ordinary physical effort; the lock turns mechanically.",
+      "action": "Kael turns the key slowly using ordinary physical effort; the lock turns mechanically.",
+      "performance": "Shoulders and wrist show the weight.",
+      "camera": {
+        "script": "Macro rotation",
+        "startPos": [
+          1.28,
+          -1.18,
+          90.95
+        ],
+        "startTarget": [
+          0,
+          -1.52,
+          92.5
+        ],
+        "endPos": [
+          1.18,
+          -1.14,
+          91.1
+        ],
+        "endTarget": [
+          0,
+          -1.52,
+          92.5
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "end": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "yawStart": 8,
+          "yawEnd": 0
+        },
+        "mira": {
+          "start": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "end": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "yawStart": -70,
+          "yawEnd": -82
+        },
+        "aurel": {
+          "start": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "end": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "yawStart": -175,
+          "yawEnd": -168
+        },
+        "lucien": {
+          "start": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "end": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "yawStart": 76,
+          "yawEnd": 82
+        },
+        "fox": {
+          "start": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "end": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "yawStart": 20,
+          "yawEnd": 24
+        }
+      },
+      "dialogue": "[SFX: heavy lock rotation; layered stone clicks.]",
+      "continuity": "Pale-blue light comes only from Gate.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film",
+        "Key/lock macro readable; key turns by physical effort, pale-blue light from Gate only"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Every Shutter Opens",
+      "startFrame": 1780,
+      "endFrame": 1906,
+      "startTime": 74.125,
+      "duration": 5.292,
+      "location": "Archive interior",
+      "purpose": "Every archive shutter opens, revealing countless names and memory alcoves; no throne or weapon.",
+      "action": "Every archive shutter opens, revealing countless names and memory alcoves; no throne or weapon.",
+      "performance": "Everyone looks up; Lucien lowers his head.",
+      "camera": {
+        "script": "Crane reveal",
+        "startPos": [
+          0,
+          0.15,
+          86.4
+        ],
+        "startTarget": [
+          0,
+          -0.9,
+          96.8
+        ],
+        "endPos": [
+          0,
+          1.25,
+          87.7
+        ],
+        "endTarget": [
+          0,
+          -0.6,
+          98.2
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0,
+            -2.6,
+            90.85
+          ],
+          "end": [
+            0.85,
+            -2.6,
+            90.8
+          ],
+          "yawStart": 0,
+          "yawEnd": 0
+        },
+        "mira": {
+          "start": [
+            1.5,
+            -2.6,
+            91.9
+          ],
+          "end": [
+            1.65,
+            -2.6,
+            91.7
+          ],
+          "yawStart": -82,
+          "yawEnd": -60
+        },
+        "aurel": {
+          "start": [
+            0.9,
+            -2.6,
+            93.6
+          ],
+          "end": [
+            0.95,
+            -2.6,
+            93.85
+          ],
+          "yawStart": -168,
+          "yawEnd": -160
+        },
+        "lucien": {
+          "start": [
+            -1.68,
+            -2.6,
+            92.2
+          ],
+          "end": [
+            -1.72,
+            -2.6,
+            92.0
+          ],
+          "yawStart": 82,
+          "yawEnd": 70
+        },
+        "fox": {
+          "start": [
+            -0.8,
+            -2.6,
+            90.95
+          ],
+          "end": [
+            -0.85,
+            -2.6,
+            90.8
+          ],
+          "yawStart": 24,
+          "yawEnd": 16
+        }
+      },
+      "dialogue": "[MUSIC: restrained orchestral release.]",
+      "continuity": "Archive is shared and accessible.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Ordinary Memories",
+      "startFrame": 1907,
+      "endFrame": 2033,
+      "startTime": 79.417,
+      "duration": 5.292,
+      "location": "Memory alcoves",
+      "purpose": "Peaceful memories: a child learning, neighbours sharing food, a family repairing a roof, a healer returning home.",
+      "action": "Show peaceful memories: a child learning, neighbours sharing food, a family repairing a roof, healer returning home.",
+      "performance": "Ordinary people move naturally.",
+      "camera": {
+        "script": "Slow lateral glide",
+        "startPos": [
+          -4.4,
+          -0.55,
+          103.4
+        ],
+        "startTarget": [
+          0,
+          -1.45,
+          98.6
+        ],
+        "endPos": [
+          -4.25,
+          -0.5,
+          101.2
+        ],
+        "endTarget": [
+          0,
+          -1.45,
+          98.8
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.85,
+            -2.6,
+            90.8
+          ],
+          "end": [
+            0.9,
+            -2.6,
+            97.8
+          ],
+          "yawStart": 0,
+          "yawEnd": 12
+        },
+        "mira": {
+          "start": [
+            1.65,
+            -2.6,
+            91.7
+          ],
+          "end": [
+            1.8,
+            -2.6,
+            97.8
+          ],
+          "yawStart": -60,
+          "yawEnd": -15
+        },
+        "aurel": {
+          "start": [
+            0.95,
+            -2.6,
+            93.85
+          ],
+          "end": [
+            0.7,
+            -2.6,
+            98.6
+          ],
+          "yawStart": -160,
+          "yawEnd": 175
+        },
+        "lucien": {
+          "start": [
+            -1.72,
+            -2.6,
+            92.0
+          ],
+          "end": [
+            -1.9,
+            -2.6,
+            97.2
+          ],
+          "yawStart": 70,
+          "yawEnd": 25
+        },
+        "fox": {
+          "start": [
+            -0.85,
+            -2.6,
+            90.8
+          ],
+          "end": [
+            -1.2,
+            -2.6,
+            97.0
+          ],
+          "yawStart": 16,
+          "yawEnd": 10
+        }
+      },
+      "dialogue": "AUREL (V.O.): “A kingdom is not its crown. It is the lives it remembers.”",
+      "continuity": "Anonymous memories only.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Time to Rest",
+      "startFrame": 2034,
+      "endFrame": 2160,
+      "startTime": 84.708,
+      "duration": 5.292,
+      "location": "Archive interior",
+      "purpose": "Aurel's strength fades; she sits, exhausted but peaceful; Kael helps her.",
+      "action": "Aurel's strength fades; she sits, exhausted but peaceful; Kael helps her.",
+      "performance": "She accepts his arm.",
+      "camera": {
+        "script": "Gentle close-up",
+        "startPos": [
+          3.35,
+          -0.85,
+          95.9
+        ],
+        "startTarget": [
+          1.85,
+          -1.55,
+          99.8
+        ],
+        "endPos": [
+          3.25,
+          -0.82,
+          96.15
+        ],
+        "endTarget": [
+          1.85,
+          -1.55,
+          99.8
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.9,
+            -2.6,
+            97.8
+          ],
+          "end": [
+            0.8,
+            -2.6,
+            99.3
+          ],
+          "yawStart": 12,
+          "yawEnd": 62
+        },
+        "mira": {
+          "start": [
+            1.8,
+            -2.6,
+            97.8
+          ],
+          "end": [
+            2.2,
+            -2.6,
+            98.6
+          ],
+          "yawStart": -15,
+          "yawEnd": -55
+        },
+        "aurel": {
+          "start": [
+            0.7,
+            -2.6,
+            98.6
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": 175,
+          "yawEnd": -118
+        },
+        "lucien": {
+          "start": [
+            -1.9,
+            -2.6,
+            97.2
+          ],
+          "end": [
+            -1.9,
+            -2.6,
+            97.6
+          ],
+          "yawStart": 25,
+          "yawEnd": 55
+        },
+        "fox": {
+          "start": [
+            -1.2,
+            -2.6,
+            97.0
+          ],
+          "end": [
+            -0.2,
+            -2.6,
+            98.8
+          ],
+          "yawStart": 10,
+          "yawEnd": 40
+        }
+      },
+      "dialogue": "KAEL: “You should rest.” AUREL: “I have waited a long time to do that.”",
+      "continuity": "Aurel remains human and mortal.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Stay a Person",
+      "startFrame": 2161,
+      "endFrame": 2287,
+      "startTime": 90.0,
+      "duration": 5.292,
+      "location": "Archive interior",
+      "purpose": "Aurel tells Kael he need not become a legend; he should stay a person.",
+      "action": "Aurel tells Kael he need not become a legend; he should stay a person.",
+      "performance": "Kael listens with wet eyes, no melodramatic sob.",
+      "camera": {
+        "script": "Intimate close-up",
+        "startPos": [
+          3.3,
+          -0.9,
+          96.9
+        ],
+        "startTarget": [
+          1.95,
+          -1.6,
+          99.9
+        ],
+        "endPos": [
+          3.2,
+          -0.88,
+          97.1
+        ],
+        "endTarget": [
+          1.95,
+          -1.6,
+          99.9
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.8,
+            -2.6,
+            99.3
+          ],
+          "end": [
+            0.75,
+            -2.6,
+            99.25
+          ],
+          "yawStart": 62,
+          "yawEnd": 66
+        },
+        "mira": {
+          "start": [
+            2.2,
+            -2.6,
+            98.6
+          ],
+          "end": [
+            2.15,
+            -2.6,
+            98.55
+          ],
+          "yawStart": -55,
+          "yawEnd": -58
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -118,
+          "yawEnd": -122
+        },
+        "lucien": {
+          "start": [
+            -1.9,
+            -2.6,
+            97.6
+          ],
+          "end": [
+            -1.85,
+            -2.6,
+            97.6
+          ],
+          "yawStart": 55,
+          "yawEnd": 70
+        },
+        "fox": {
+          "start": [
+            -0.2,
+            -2.6,
+            98.8
+          ],
+          "end": [
+            -0.15,
+            -2.6,
+            98.8
+          ],
+          "yawStart": 40,
+          "yawEnd": 44
+        }
+      },
+      "dialogue": "AUREL: “Do not become a symbol. Stay a person.”",
+      "continuity": "Defines Kael's non-magical ending.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "No Orders",
+      "startFrame": 2288,
+      "endFrame": 2414,
+      "startTime": 95.292,
+      "duration": 5.292,
+      "location": "Archive entrance",
+      "purpose": "Two royal guards arrive; Lucien chooses not to command them.",
+      "action": "Two royal guards arrive and see Lucien without aura, among the witnesses.",
+      "performance": "Lucien chooses not to command them.",
+      "camera": {
+        "script": "Pan to doorway",
+        "startPos": [
+          2.6,
+          -0.5,
+          87.8
+        ],
+        "startTarget": [
+          -0.6,
+          -1.4,
+          94.8
+        ],
+        "endPos": [
+          2.45,
+          -0.45,
+          88.4
+        ],
+        "endTarget": [
+          -0.6,
+          -1.4,
+          95.0
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.75,
+            -2.6,
+            99.25
+          ],
+          "end": [
+            0.2,
+            -2.6,
+            96.8
+          ],
+          "yawStart": 66,
+          "yawEnd": 178
+        },
+        "mira": {
+          "start": [
+            2.15,
+            -2.6,
+            98.55
+          ],
+          "end": [
+            1.4,
+            -2.6,
+            97.4
+          ],
+          "yawStart": -58,
+          "yawEnd": 192
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -122,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.85,
+            -2.6,
+            97.6
+          ],
+          "end": [
+            -0.8,
+            -2.6,
+            95.8
+          ],
+          "yawStart": 70,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.15,
+            -2.6,
+            98.8
+          ],
+          "end": [
+            0,
+            -2.6,
+            97.8
+          ],
+          "yawStart": 44,
+          "yawEnd": 178
+        }
+      },
+      "dialogue": "GUARD (O.S.): “My lord?” LUCIEN: “No orders. Not today.”",
+      "continuity": "No violence; accountability begins.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "I Don't Know",
+      "startFrame": 2415,
+      "endFrame": 2541,
+      "startTime": 100.583,
+      "duration": 5.292,
+      "location": "Archive entrance",
+      "purpose": "Lucien asks if Kael hates him; Kael will remember but not let hatred define him.",
+      "action": "Lucien asks if Kael hates him; Kael says he will remember but not let hatred define him.",
+      "performance": "Neither reaches for the other.",
+      "camera": {
+        "script": "Profile two-shot",
+        "startPos": [
+          3.6,
+          -0.8,
+          93.2
+        ],
+        "startTarget": [
+          -0.2,
+          -1.35,
+          95.3
+        ],
+        "endPos": [
+          3.45,
+          -0.78,
+          93.5
+        ],
+        "endTarget": [
+          -0.2,
+          -1.35,
+          95.3
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.2,
+            -2.6,
+            96.8
+          ],
+          "end": [
+            0.6,
+            -2.6,
+            95.4
+          ],
+          "yawStart": 178,
+          "yawEnd": -72
+        },
+        "mira": {
+          "start": [
+            1.4,
+            -2.6,
+            97.4
+          ],
+          "end": [
+            1.7,
+            -2.6,
+            97.6
+          ],
+          "yawStart": 192,
+          "yawEnd": 205
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -0.8,
+            -2.6,
+            95.8
+          ],
+          "end": [
+            -0.9,
+            -2.6,
+            95.2
+          ],
+          "yawStart": 180,
+          "yawEnd": 72
+        },
+        "fox": {
+          "start": [
+            0,
+            -2.6,
+            97.8
+          ],
+          "end": [
+            -0.1,
+            -2.6,
+            96.9
+          ],
+          "yawStart": 178,
+          "yawEnd": 150
+        }
+      },
+      "dialogue": "LUCIEN: “Can you forgive me?” KAEL: “I don't know. But I won't let this decide who I become.”",
+      "continuity": "No instant forgiveness.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Start With the Names",
+      "startFrame": 2542,
+      "endFrame": 2668,
+      "startTime": 105.875,
+      "duration": 5.292,
+      "location": "Archive entrance",
+      "purpose": "Mira plans to restore the archive records and the names removed by the royal court.",
+      "action": "Mira plans to restore the archive records and the names removed by the royal court.",
+      "performance": "Kael thanks her; she smiles faintly.",
+      "camera": {
+        "script": "Medium on Mira and Kael",
+        "startPos": [
+          3.8,
+          -0.8,
+          92.6
+        ],
+        "startTarget": [
+          0.7,
+          -1.35,
+          95.4
+        ],
+        "endPos": [
+          3.65,
+          -0.78,
+          92.9
+        ],
+        "endTarget": [
+          0.7,
+          -1.35,
+          95.4
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.6,
+            -2.6,
+            95.4
+          ],
+          "end": [
+            1.15,
+            -2.6,
+            95.0
+          ],
+          "yawStart": -72,
+          "yawEnd": 72
+        },
+        "mira": {
+          "start": [
+            1.7,
+            -2.6,
+            97.6
+          ],
+          "end": [
+            2.0,
+            -2.6,
+            96.2
+          ],
+          "yawStart": 205,
+          "yawEnd": -62
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -0.9,
+            -2.6,
+            95.2
+          ],
+          "end": [
+            -1.6,
+            -2.6,
+            94.6
+          ],
+          "yawStart": 72,
+          "yawEnd": 150
+        },
+        "fox": {
+          "start": [
+            -0.1,
+            -2.6,
+            96.9
+          ],
+          "end": [
+            -1.1,
+            -2.6,
+            96.4
+          ],
+          "yawStart": 150,
+          "yawEnd": 120
+        }
+      },
+      "dialogue": "MIRA: “There is a lot to put right.” KAEL: “Start with the names.”",
+      "continuity": "Mira's future is truth-telling and rebuilding.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "The Buried Road Exit",
+      "startFrame": 2669,
+      "endFrame": 2795,
+      "startTime": 111.167,
+      "duration": 5.292,
+      "location": "Buried road exit",
+      "purpose": "Kael, Mira and the fox leave; Aurel rests among the names; Lucien stays to face the guards.",
+      "action": "Kael, Mira and fox leave; Aurel remains to rest among the names; Lucien stays to face the guards.",
+      "performance": "Kael pauses and looks back once.",
+      "camera": {
+        "script": "Rear tracking",
+        "startPos": [
+          1.4,
+          0.5,
+          94.6
+        ],
+        "startTarget": [
+          -0.3,
+          -1.7,
+          87.8
+        ],
+        "endPos": [
+          1.3,
+          0.55,
+          92.9
+        ],
+        "endTarget": [
+          -0.3,
+          -1.75,
+          86.8
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            1.15,
+            -2.6,
+            95.0
+          ],
+          "end": [
+            -0.4,
+            -2.6,
+            85.0
+          ],
+          "yawStart": 72,
+          "yawEnd": 182
+        },
+        "mira": {
+          "start": [
+            2.0,
+            -2.6,
+            96.2
+          ],
+          "end": [
+            0.35,
+            -2.6,
+            86.2
+          ],
+          "yawStart": -62,
+          "yawEnd": 180
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.6,
+            -2.6,
+            94.6
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 150,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -1.1,
+            -2.6,
+            96.4
+          ],
+          "end": [
+            -1.0,
+            -2.6,
+            86.0
+          ],
+          "yawStart": 120,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[MUSIC: theme shifts from minor to warm major.]",
+      "continuity": "Aurel is not abandoned; Lucien faces consequences.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Morning Forest",
+      "startFrame": 2796,
+      "endFrame": 2922,
+      "startTime": 116.458,
+      "duration": 5.292,
+      "location": "Forest above road",
+      "purpose": "The trio emerges into morning forest; birds begin calling.",
+      "action": "The trio emerges into morning forest; birds begin calling.",
+      "performance": "Kael breathes deeply; fox sniffs the air.",
+      "camera": {
+        "script": "Crane reveal",
+        "startPos": [
+          2.1,
+          -0.6,
+          71.5
+        ],
+        "startTarget": [
+          -0.2,
+          -1.5,
+          78.5
+        ],
+        "endPos": [
+          2.0,
+          -0.5,
+          73.0
+        ],
+        "endTarget": [
+          -0.2,
+          -1.45,
+          79.5
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.4,
+            -2.6,
+            85.0
+          ],
+          "end": [
+            -0.5,
+            -2.25,
+            77.0
+          ],
+          "yawStart": 182,
+          "yawEnd": 180
+        },
+        "mira": {
+          "start": [
+            0.35,
+            -2.6,
+            86.2
+          ],
+          "end": [
+            0.65,
+            -2.31,
+            78.2
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -1.0,
+            -2.6,
+            86.0
+          ],
+          "end": [
+            -1.05,
+            -2.3000000000000003,
+            78.0
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[SFX: birds, leaves, stream.]",
+      "continuity": "Transition from underground cool palette to natural dawn.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "A Goodbye Owed",
+      "startFrame": 2923,
+      "endFrame": 3049,
+      "startTime": 121.75,
+      "duration": 5.292,
+      "location": "Forest path",
+      "purpose": "Mira asks what Kael will do; he will return to the bridge to say goodbye to the past.",
+      "action": "Mira asks what Kael will do; he plans to return to the bridge, not to win Elara back but to say goodbye to the past.",
+      "performance": "He speaks without bitterness.",
+      "camera": {
+        "script": "Side tracking two-shot",
+        "startPos": [
+          -2.1,
+          -0.7,
+          66.0
+        ],
+        "startTarget": [
+          0,
+          -1.45,
+          70.2
+        ],
+        "endPos": [
+          -2.0,
+          -0.65,
+          67.2
+        ],
+        "endTarget": [
+          0,
+          -1.45,
+          70.8
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.5,
+            -2.25,
+            77.0
+          ],
+          "end": [
+            -0.55,
+            -2.1,
+            69.5
+          ],
+          "yawStart": 180,
+          "yawEnd": 178
+        },
+        "mira": {
+          "start": [
+            0.65,
+            -2.31,
+            78.2
+          ],
+          "end": [
+            0.6,
+            -2.1,
+            70.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 182
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -1.05,
+            -2.3000000000000003,
+            78.0
+          ],
+          "end": [
+            -1.1,
+            -2.1,
+            70.5
+          ],
+          "yawStart": 180,
+          "yawEnd": 178
+        }
+      },
+      "dialogue": "MIRA: “Where will you go?” KAEL: “Back to the bridge. I owe myself a goodbye.”",
+      "continuity": "Elara need not return.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 25,
+      "title": "No Hurry",
+      "startFrame": 3050,
+      "endFrame": 3176,
+      "startTime": 127.042,
+      "duration": 5.292,
+      "location": "Forest path",
+      "purpose": "The fox tests its injured paw; stronger, but still limping. Kael slows and waits.",
+      "action": "Fox tests its injured paw; it is stronger but still limps.",
+      "performance": "Kael slows and waits.",
+      "camera": {
+        "script": "Low tracking insert",
+        "startPos": [
+          2.05,
+          -1.7,
+          60.2
+        ],
+        "startTarget": [
+          -0.7,
+          -1.95,
+          64.4
+        ],
+        "endPos": [
+          1.95,
+          -1.65,
+          60.8
+        ],
+        "endTarget": [
+          -0.7,
+          -1.95,
+          64.4
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.55,
+            -2.1,
+            69.5
+          ],
+          "end": [
+            -0.55,
+            -2.1,
+            63.5
+          ],
+          "yawStart": 178,
+          "yawEnd": 180
+        },
+        "mira": {
+          "start": [
+            0.6,
+            -2.1,
+            70.8
+          ],
+          "end": [
+            0.55,
+            -2.1,
+            64.8
+          ],
+          "yawStart": 182,
+          "yawEnd": 180
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -1.1,
+            -2.1,
+            70.5
+          ],
+          "end": [
+            -1.2,
+            -2.1,
+            64.6
+          ],
+          "yawStart": 178,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "KAEL: “No hurry.”",
+      "continuity": "Gradual recovery only.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Find Me",
+      "startFrame": 3177,
+      "endFrame": 3304,
+      "startTime": 132.333,
+      "duration": 5.333,
+      "location": "Forest fork",
+      "purpose": "At the forest fork Mira chooses the village road; she and Kael part respectfully.",
+      "action": "Mira chooses the village road to restore records; she and Kael part respectfully.",
+      "performance": "They clasp forearms briefly, then release.",
+      "camera": {
+        "script": "Medium two-shot",
+        "startPos": [
+          -2.0,
+          -0.75,
+          53.8
+        ],
+        "startTarget": [
+          0.7,
+          -1.5,
+          58.2
+        ],
+        "endPos": [
+          -1.9,
+          -0.72,
+          54.1
+        ],
+        "endTarget": [
+          0.7,
+          -1.5,
+          58.2
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.55,
+            -2.1,
+            63.5
+          ],
+          "end": [
+            0.1,
+            -2.1,
+            57.5
+          ],
+          "yawStart": 180,
+          "yawEnd": 118
+        },
+        "mira": {
+          "start": [
+            0.55,
+            -2.1,
+            64.8
+          ],
+          "end": [
+            1.15,
+            -2.1,
+            58.6
+          ],
+          "yawStart": 180,
+          "yawEnd": 238
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -1.2,
+            -2.1,
+            64.6
+          ],
+          "end": [
+            -0.75,
+            -2.1,
+            58.6
+          ],
+          "yawStart": 180,
+          "yawEnd": 196
+        }
+      },
+      "dialogue": "MIRA: “If you need the truth recorded, find me.” KAEL: “I will.”",
+      "continuity": "No forced romance or kiss.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Ready, Not Abandoned",
+      "startFrame": 3305,
+      "endFrame": 3431,
+      "startTime": 137.667,
+      "duration": 5.292,
+      "location": "Forest clearing",
+      "purpose": "Mira walks away; Kael watches until she disappears, then turns toward the bridge.",
+      "action": "Mira walks away; Kael watches until she disappears, then turns toward the bridge.",
+      "performance": "He looks ready, not abandoned.",
+      "camera": {
+        "script": "Wide pullback",
+        "startPos": [
+          -2.2,
+          -0.3,
+          49.6
+        ],
+        "startTarget": [
+          1.0,
+          -1.45,
+          57.2
+        ],
+        "endPos": [
+          -2.35,
+          -0.2,
+          48.4
+        ],
+        "endTarget": [
+          0.4,
+          -1.4,
+          54.5
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            0.1,
+            -2.1,
+            57.5
+          ],
+          "end": [
+            -0.3,
+            -1.7875,
+            51.0
+          ],
+          "yawStart": 118,
+          "yawEnd": 182
+        },
+        "mira": {
+          "start": [
+            1.15,
+            -2.1,
+            58.6
+          ],
+          "end": [
+            7.6,
+            -2.1,
+            63.8
+          ],
+          "yawStart": 238,
+          "yawEnd": 82
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.75,
+            -2.1,
+            58.6
+          ],
+          "end": [
+            -1.0,
+            -1.8916666666666668,
+            52.0
+          ],
+          "yawStart": 196,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[MUSIC: soft theme; Mira's footsteps fade.]",
+      "continuity": "Mira exits with a complete arc.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Moon Bridge Again",
+      "startFrame": 3432,
+      "endFrame": 3558,
+      "startTime": 142.958,
+      "duration": 5.292,
+      "location": "Moon Bridge approach",
+      "purpose": "Kael reaches the same stone bridge from Episode 1; rain has stopped and the river shines.",
+      "action": "Kael reaches the same stone bridge from Episode 1; rain has stopped and river shines.",
+      "performance": "He pauses and breathes.",
+      "camera": {
+        "script": "Wide establishing shot",
+        "startPos": [
+          3.2,
+          0.5,
+          38.4
+        ],
+        "startTarget": [
+          -0.2,
+          -0.1,
+          43.2
+        ],
+        "endPos": [
+          3.05,
+          0.6,
+          39.4
+        ],
+        "endTarget": [
+          -0.2,
+          -0.05,
+          43.4
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.3,
+            -1.7875,
+            51.0
+          ],
+          "end": [
+            -0.25,
+            -0.9020833333333333,
+            42.5
+          ],
+          "yawStart": 182,
+          "yawEnd": 180
+        },
+        "mira": {
+          "start": [
+            7.6,
+            -2.1,
+            63.8
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 82,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -1.0,
+            -1.8916666666666668,
+            52.0
+          ],
+          "end": [
+            -0.95,
+            -1.00625,
+            43.5
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[SFX: river, birds, distant town.]",
+      "continuity": "Bridge architecture and screen direction match Episode 1.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Only a Memory",
+      "startFrame": 3559,
+      "endFrame": 3685,
+      "startTime": 148.25,
+      "duration": 5.292,
+      "location": "Moon Bridge",
+      "purpose": "A brief desaturated memory of Elara leaving crosses the composition, then dissolves.",
+      "action": "A brief desaturated memory of Elara leaving crosses the composition, then dissolves to present.",
+      "performance": "Kael closes his eyes and lets it pass.",
+      "camera": {
+        "script": "Locked medium close-up",
+        "startPos": [
+          2.1,
+          0.5,
+          34.4
+        ],
+        "startTarget": [
+          -0.55,
+          0.2,
+          37.6
+        ],
+        "endPos": [
+          2.05,
+          0.5,
+          34.5
+        ],
+        "endTarget": [
+          -0.55,
+          0.2,
+          37.6
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.25,
+            -0.9020833333333333,
+            42.5
+          ],
+          "end": [
+            -0.2,
+            -0.85,
+            36.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 186
+        },
+        "mira": {
+          "start": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 80,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.95,
+            -1.00625,
+            43.5
+          ],
+          "end": [
+            -0.85,
+            -0.85,
+            37.9
+          ],
+          "yawStart": 180,
+          "yawEnd": 184
+        },
+        "elaraMemory": {
+          "start": [
+            -1.02,
+            -0.85,
+            39.0
+          ],
+          "end": [
+            -1.02,
+            -0.85,
+            35.2
+          ],
+          "note": "MEMORY ONLY: faded/desaturated, never physically present"
+        }
+      },
+      "dialogue": "[MUSIC: Episode 1 piano motif.]",
+      "continuity": "Elara appears only as memory; no reunion.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film",
+        "Elara readable as memory only (faded, desaturated grade), no reunion"
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Enough to Begin Again",
+      "startFrame": 3686,
+      "endFrame": 3812,
+      "startTime": 153.542,
+      "duration": 5.292,
+      "location": "Moon Bridge",
+      "purpose": "Kael removes his hand from the railing and turns toward town, with a small genuine smile.",
+      "action": "Kael removes his hand from the railing and turns toward town.",
+      "performance": "A small genuine smile; pain acknowledged, not erased.",
+      "camera": {
+        "script": "Close Kael",
+        "startPos": [
+          1.85,
+          0.5,
+          33.0
+        ],
+        "startTarget": [
+          -0.15,
+          0.3,
+          35.8
+        ],
+        "endPos": [
+          1.72,
+          0.48,
+          33.3
+        ],
+        "endTarget": [
+          -0.15,
+          0.3,
+          35.8
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.2,
+            -0.85,
+            36.8
+          ],
+          "end": [
+            -0.15,
+            -0.85,
+            35.8
+          ],
+          "yawStart": 186,
+          "yawEnd": 196
+        },
+        "mira": {
+          "start": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 80,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.85,
+            -0.85,
+            37.9
+          ],
+          "end": [
+            -0.8,
+            -0.85,
+            36.8
+          ],
+          "yawStart": 184,
+          "yawEnd": 190
+        }
+      },
+      "dialogue": "KAEL: “I was enough to begin again.”",
+      "continuity": "Emotional resolution does not depend on Elara.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 31,
+      "title": "The Long Road",
+      "startFrame": 3813,
+      "endFrame": 3939,
+      "startTime": 158.833,
+      "duration": 5.292,
+      "location": "Moon Bridge",
+      "purpose": "The fox nudges Kael's boot; Kael adjusts the loose bandage carefully. No magical healing.",
+      "action": "Fox nudges Kael's boot; Kael adjusts the loose bandage carefully.",
+      "performance": "They share a calm moment.",
+      "camera": {
+        "script": "Low intimate shot",
+        "startPos": [
+          2.0,
+          0.35,
+          32.2
+        ],
+        "startTarget": [
+          -0.45,
+          -0.55,
+          35.4
+        ],
+        "endPos": [
+          1.9,
+          0.4,
+          32.5
+        ],
+        "endTarget": [
+          -0.45,
+          -0.55,
+          35.4
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.15,
+            -0.85,
+            35.8
+          ],
+          "end": [
+            -0.1,
+            -0.85,
+            34.8
+          ],
+          "yawStart": 196,
+          "yawEnd": 188
+        },
+        "mira": {
+          "start": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 80,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.8,
+            -0.85,
+            36.8
+          ],
+          "end": [
+            -0.72,
+            -0.85,
+            35.6
+          ],
+          "yawStart": 190,
+          "yawEnd": 196
+        }
+      },
+      "dialogue": "KAEL: “Come on, little keeper. We have a long road.”",
+      "continuity": "No magical healing; bandage remains.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Toward the Waking Town",
+      "startFrame": 3940,
+      "endFrame": 4066,
+      "startTime": 164.125,
+      "duration": 5.292,
+      "location": "Bridge exit",
+      "purpose": "Kael and the fox walk toward the waking town; the fox keeps pace with a slight limp.",
+      "action": "Kael and fox walk toward the waking town; fox keeps pace with a slight limp.",
+      "performance": "Kael's gait is relaxed and grounded.",
+      "camera": {
+        "script": "Rear wide crane back",
+        "startPos": [
+          0.4,
+          1.6,
+          39.0
+        ],
+        "startTarget": [
+          -0.1,
+          -0.1,
+          30.0
+        ],
+        "endPos": [
+          0.3,
+          2.3,
+          37.2
+        ],
+        "endTarget": [
+          -0.1,
+          -0.2,
+          25.5
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.1,
+            -0.85,
+            34.8
+          ],
+          "end": [
+            -0.1,
+            -0.85,
+            27.0
+          ],
+          "yawStart": 188,
+          "yawEnd": 180
+        },
+        "mira": {
+          "start": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 80,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.72,
+            -0.85,
+            35.6
+          ],
+          "end": [
+            -0.85,
+            -0.85,
+            28.0
+          ],
+          "yawStart": 196,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[MUSIC: full series theme, gentle and hopeful.]",
+      "continuity": "No sequel hook; final journey forward.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 33,
+      "title": "The Empty Bridge",
+      "startFrame": 4067,
+      "endFrame": 4193,
+      "startTime": 169.417,
+      "duration": 5.292,
+      "location": "Bridge and sky",
+      "purpose": "The empty bridge and flowing river, now simply part of the road.",
+      "action": "Hold on the empty bridge and flowing river, now simply part of the road.",
+      "performance": "No characters in frame.",
+      "camera": {
+        "script": "Slow tilt upward",
+        "startPos": [
+          0.5,
+          0.6,
+          15.2
+        ],
+        "startTarget": [
+          0,
+          0,
+          30.0
+        ],
+        "endPos": [
+          0.45,
+          1.6,
+          15.5
+        ],
+        "endTarget": [
+          0,
+          1.1,
+          33.0
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.1,
+            -0.85,
+            27.0
+          ],
+          "end": [
+            -0.1,
+            -0.85,
+            15.0
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "mira": {
+          "start": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 80,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.85,
+            -0.85,
+            28.0
+          ],
+          "end": [
+            -0.85,
+            -0.85,
+            16.0
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[MUSIC: theme resolves; let final note breathe.]",
+      "continuity": "Visual echo of Episode 1 opening.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film"
+      ]
+    },
+    {
+      "id": 34,
+      "title": "The Promise That Remains",
+      "startFrame": 4194,
+      "endFrame": 4320,
+      "startTime": 174.708,
+      "duration": 5.292,
+      "location": "Final title card",
+      "purpose": "Final title card: THE BOY WITHOUT MAGIC — a story about the power to choose. Fade to black.",
+      "action": "Show THE BOY WITHOUT MAGIC; subtitle: A story about the power to choose. Fade to black.",
+      "performance": "No characters.",
+      "camera": {
+        "script": "Static 16:9 composition",
+        "startPos": [
+          0,
+          0.9,
+          15.5
+        ],
+        "startTarget": [
+          0,
+          0.7,
+          30.0
+        ],
+        "endPos": [
+          0,
+          0.9,
+          15.5
+        ],
+        "endTarget": [
+          0,
+          0.7,
+          30.0
+        ],
+        "note": "local x rel. stage offset DX=140; cut at beat boundary, glide inside; subject-tracking blend by beat class"
+      },
+      "characters": {
+        "kael": {
+          "start": [
+            -0.1,
+            -0.85,
+            15.0
+          ],
+          "end": [
+            -0.1,
+            -0.85,
+            11.0
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "mira": {
+          "start": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "end": [
+            10.5,
+            -2.1,
+            66.0
+          ],
+          "yawStart": 80,
+          "yawEnd": 80
+        },
+        "aurel": {
+          "start": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "end": [
+            2.6,
+            -2.25,
+            100.2
+          ],
+          "yawStart": -120,
+          "yawEnd": -120
+        },
+        "lucien": {
+          "start": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "end": [
+            -1.4,
+            -2.6,
+            93.8
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        },
+        "fox": {
+          "start": [
+            -0.85,
+            -0.85,
+            16.0
+          ],
+          "end": [
+            -0.85,
+            -0.85,
+            12.0
+          ],
+          "yawStart": 180,
+          "yawEnd": 180
+        }
+      },
+      "dialogue": "[MUSIC: final piano note, then silence.]",
+      "continuity": "Definitive end of five-episode series.",
+      "acceptance": [
+        "No actor teleports; root motion continuous from previous beat end",
+        "Post-resolve collision penetration 0 (lock/shutters/gate/trees/rails/guards colliders)",
+        "Kael no aura/glow; pale blue ancient/fox/map only; violet Lucien only (dark); amber Mira only; Aurel no aura",
+        "Fox bandage + limp visible; key/map/lantern/charm/token continuity exact",
+        "Subtitle exact, no speaker names; silent film",
+        "Final composition per script; title card then fade fully to black, no sequel hook"
+      ]
+    }
+  ]
+}

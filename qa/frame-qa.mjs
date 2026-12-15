@@ -31,16 +31,18 @@ const EP_CFG = {
   ep02: { html: "episode-02/index.html", srt: "episode-02/subtitles.srt" },
   ep03: { html: "episode-03/index.html", srt: "episode-03/subtitles.srt" },
   ep04: { html: "episode-04/index.html", srt: "episode-04/subtitles.srt" },
+  ep05: { html: "episode-05/index.html", srt: "episode-05/subtitles.srt" },
 }[EPISODE];
-if (!EP_CFG) { console.error(`unknown EPISODE '${EPISODE}' (expected ep02, ep03 or ep04)`); process.exit(1); }
+if (!EP_CFG) { console.error(`unknown EPISODE '${EPISODE}' (expected ep02, ep03, ep04 or ep05)`); process.exit(1); }
 const HTML = resolve(root, EP_CFG.html);
 const SRT = resolve(root, EP_CFG.srt);
 mkdirSync(resolve(outDir, "frames"), { recursive: true });
 if (!existsSync(HTML)) { console.error(`missing ${HTML}`); process.exit(1); }
 
 const FPS = 24, FRAMES = 4320, BEAT = 120;
-const BEAT_RANGES = EPISODE === "ep04" ? [[1,92],[93,184],[185,276],[277,368],[369,460],[461,551],[552,643],[644,735],[736,827],[828,919],[920,1011],[1012,1103],[1104,1195],[1196,1287],[1288,1379],[1380,1471],[1472,1563],[1564,1654],[1655,1746],[1747,1838],[1839,1930],[1931,2022],[2023,2114],[2115,2206],[2207,2298],[2299,2390],[2391,2482],[2483,2574],[2575,2666],[2667,2757],[2758,2849],[2850,2941],[2942,3033],[3034,3125],[3126,3217],[3218,3309],[3310,3401],[3402,3493],[3494,3585],[3586,3677],[3678,3769],[3770,3860],[3861,3952],[3953,4044],[4045,4136],[4137,4228],[4229,4320]] : null;
-const NBEATS = BEAT_RANGES ? 47 : 36;
+const BEAT_RANGES = EPISODE === "ep05" ? [[1,127],[128,254],[255,381],[382,508],[509,635],[636,762],[763,889],[890,1016],[1017,1144],[1145,1271],[1272,1398],[1399,1525],[1526,1652],[1653,1779],[1780,1906],[1907,2033],[2034,2160],[2161,2287],[2288,2414],[2415,2541],[2542,2668],[2669,2795],[2796,2922],[2923,3049],[3050,3176],[3177,3304],[3305,3431],[3432,3558],[3559,3685],[3686,3812],[3813,3939],[3940,4066],[4067,4193],[4194,4320]]
+  : EPISODE === "ep04" ? [[1,92],[93,184],[185,276],[277,368],[369,460],[461,551],[552,643],[644,735],[736,827],[828,919],[920,1011],[1012,1103],[1104,1195],[1196,1287],[1288,1379],[1380,1471],[1472,1563],[1564,1654],[1655,1746],[1747,1838],[1839,1930],[1931,2022],[2023,2114],[2115,2206],[2207,2298],[2299,2390],[2391,2482],[2483,2574],[2575,2666],[2667,2757],[2758,2849],[2850,2941],[2942,3033],[3034,3125],[3126,3217],[3218,3309],[3310,3401],[3402,3493],[3494,3585],[3586,3677],[3678,3769],[3770,3860],[3861,3952],[3953,4044],[4045,4136],[4137,4228],[4229,4320]] : null;
+const NBEATS = BEAT_RANGES ? BEAT_RANGES.length : 36;
 const pad = (n) => String(n).padStart(4, "0");
 const beatOf = (f) => BEAT_RANGES
   ? Math.max(0, BEAT_RANGES.findIndex((r) => f <= r[1]))
@@ -68,7 +70,9 @@ const CUT_FRAMES = new Set(BEAT_RANGES
   ? BEAT_RANGES.slice(1).map((r) => r[0])
   : Array.from({ length: 35 }, (_, i) => (i + 1) * BEAT + 1));
 // Authored visibility toggles: [frame, what]. Anything else is a pop.
-const VIS_WHITELIST = EPISODE === "ep04" ? new Map([
+const VIS_WHITELIST = EPISODE === "ep05" ? new Map([
+  [2288, "guards arrive"], [3559, "elara memory in"], [3686, "elara memory out"],
+]) : EPISODE === "ep04" ? new Map([
   [920, "lucien voice/enters"],
 ]) : EPISODE === "ep03" ? new Map([
   [961, "lucien left behind"], [1081, "mira enters"], [2041, "watcher appears"],
@@ -261,6 +265,13 @@ function analyse(S) {
   const at = (f) => S[f - 1];
   const supportY = (s, x, z) => {
     let y = 0; // chamber floor
+    if (EPISODE === "ep05") {
+      if (z >= 84) return -2.6;
+      if (z >= 74) return -2.1 - 0.5 * (z - 74) / 10;
+      if (z >= 54) return -2.1;
+      if (z >= 44) return -2.1 + (54 - z) * 0.11;
+      return -0.85;
+    }
     if (EPISODE === "ep04") {
       if (z < 74) return -2.1;
       if (z >= 84) return -2.6;
@@ -299,7 +310,7 @@ function analyse(S) {
     flush();
   }
 
-  for (const who of (EPISODE === "ep04" ? ["kael", "lucien", "mira", "aurel"] : EPISODE === "ep03" ? ["kael", "lucien", "mira"] : ["kael", "lucien"])) {
+  for (const who of ((EPISODE === "ep04" || EPISODE === "ep05") ? ["kael", "lucien", "mira", "aurel"] : EPISODE === "ep03" ? ["kael", "lucien", "mira"] : ["kael", "lucien"])) {
     const vis = S.map((s) => s.actors?.[who]?.visible);
     // root velocity / accel / jerk
     const vel = S.map((s, i) => (i && vis[i] && vis[i - 1])
@@ -365,7 +376,7 @@ function analyse(S) {
   // fox-on-shoulder attachment, beats 15-19 (F1681-2280)
   const attach = S.map((s, i) => {
     const f = i + 1;
-    if (EPISODE === "ep04") return null; // fox walks beside Kael, never carried
+    if (EPISODE === "ep04" || EPISODE === "ep05") return null; // fox walks beside Kael, never carried
     if (EPISODE === "ep03") {
       // cradled at Kael's chest across the bridge, beats 21-24
       if (f < 2540 || f > 2940 || !s.actors?.fox?.visible) return null;
@@ -409,7 +420,7 @@ function analyse(S) {
   }
 
   // prop continuity: position jumps + visibility toggles
-  const propNames = EPISODE === "ep04"
+  const propNames = (EPISODE === "ep04" || EPISODE === "ep05")
     ? ["key", "map", "gate", "lock", "shutters", "token"]
     : EPISODE === "ep03"
     ? ["door", "panel", "key", "archive", "map", "guardian", "watcher"]
@@ -424,7 +435,7 @@ function analyse(S) {
         // Ep03: map/key are carried at a run; continuity is judged
         // relative to the carrier root, not absolute speed.
         let limit = T.propJumpFail;
-        if ((EPISODE === "ep03" || EPISODE === "ep04") && (name === "map" || name === "key")) {
+        if ((EPISODE === "ep03" || EPISODE === "ep04" || EPISODE === "ep05") && (name === "map" || name === "key")) {
           const ka = S[i - 1].actors?.kael?.root, kb = S[i].actors?.kael?.root;
           if (ka && kb) limit = Math.max(limit, dist(kb, ka) + 0.06);
         }
@@ -457,7 +468,7 @@ function analyse(S) {
   // post-resolve (what renders). Max post penetration must be 0.
   const coll = { maxPenetrationPost: 0, maxPenetrationAuthored: 0,
                  maxCorrection: 0, minCameraSurface: 9, actors: {} };
-  for (const who of (EPISODE === "ep04" ? ["kael", "fox", "lucien", "mira", "aurel", "cam"] : EPISODE === "ep03" ? ["kael", "fox", "lucien", "mira", "cam"] : ["kael", "fox", "lucien", "cam"])) {
+  for (const who of ((EPISODE === "ep04" || EPISODE === "ep05") ? ["kael", "fox", "lucien", "mira", "aurel", "cam"] : EPISODE === "ep03" ? ["kael", "fox", "lucien", "mira", "cam"] : ["kael", "fox", "lucien", "cam"])) {
     let worstPost = null, worstAuth = null, worstCorr = null, worstSup = null;
     S.forEach((smp, i) => {
       const c = smp.collision?.[who];
@@ -532,7 +543,7 @@ function analyse(S) {
       `camera surface distance ${wv.toFixed(3)}m < 0.35m rule`);
   }
   // M22: occlusion runs > 24 consecutive frames inside a beat (WARN)
-  for (const who of (EPISODE === "ep04" ? ["kael", "fox", "mira", "aurel"] : EPISODE === "ep03" ? ["kael", "fox", "mira"] : ["kael", "fox"])) {
+  for (const who of ((EPISODE === "ep04" || EPISODE === "ep05") ? ["kael", "fox", "mira", "aurel"] : EPISODE === "ep03" ? ["kael", "fox", "mira"] : ["kael", "fox"])) {
     let run = null;
     const flush = () => { if (run && run.len > 24)
       find("WARN", `M22-occlusion-${who}`, run.from,
@@ -551,7 +562,7 @@ function analyse(S) {
   // Fox glow law: 0 everywhere, single 0.12 pulse in beat 20 only.
   S.forEach((smp, i) => {
     const f = i + 1, gl = smp.pose?.fox?.glow ?? 0;
-    const inPulse = EPISODE === "ep04" ? (f >= 3310 && f <= 3401) : EPISODE === "ep03" ? false : (f >= 2281 && f <= 2400);
+    const inPulse = EPISODE === "ep04" ? (f >= 3310 && f <= 3401) : (EPISODE === "ep03" || EPISODE === "ep05") ? false : (f >= 2281 && f <= 2400);
     if (gl > 0.125 || (gl > 0.005 && !inPulse))
       find("FAIL", "fox-glow-law", f,
         `fox glow ${gl.toFixed(3)} outside beat-20 0.12 pulse allowance`);

@@ -146,3 +146,32 @@ no speaker names; voice added later by the user).
   silent AAC, subtitles burned in, ffprobe-verified, artifact only —
   never committed. Frame-QA samples all 4320 authored frames
   (collision penetration, gait, camera rates) with contact stills.
+
+## Episode 05 (finale): The Promise That Remains
+
+Episode 5 continues from Episode 4's final frame: Kael's hand grips
+the crescent key already inserted in the central lock, unturned, as
+the shutters descend. Mira, Aurel, the moon-fox and Lucien witness
+freely — no hierarchy, no instant forgiveness — Kael turns the key
+with ordinary physical effort, every archive shutter opens on
+countless ordinary names, and the archive belongs to everyone.
+Aurel rests among the names, Lucien stays to face the royal guards
+without commanding them, Mira leaves at the forest fork to restore
+the records, and Kael crosses Moon Bridge in morning light: Elara
+appears only as a faded memory, never a reunion. Kael and the
+bandaged, limping fox walk toward the waking town. Final title
+card, fade to black, no sequel hook. Same format: 34 beats × 127
+frames, 4320 authored frames · 180 seconds · 1920×1080, silent with
+burned-in subtitles (30 lines, no speaker names). Kael has no magic
+and no aura; pale blue is ancient/Gate/fox/map, violet is Lucien
+only (dark in the finale), amber is Mira only, Aurel has no aura.
+
+- **Play:** open `episode-05/index.html` (self-contained, offline).
+- **Director spec:** `docs/episode-05/shots.json` — exact positions,
+  timing, camera and acceptance checks per beat.
+- **Files:** `episode-05/script/episode-05-production-script.txt`
+  and `episode-05/subtitles.srt` (30 cues on the 3:00 timeline).
+- **Render/QA:** CI renders true 30 fps (5400 evaluated frames),
+  silent AAC, subtitles burned in, ffprobe-verified, artifact only —
+  never committed. Frame-QA samples all 4320 authored frames
+  (collision penetration, gait, camera rates) with contact stills.
