@@ -85,7 +85,7 @@ const EPISODES = {
     beats: 34,
     contactFrames: [64, 445, 826, 1208, 1589, 1970, 2351, 2732, 3113, 3495, 3876, 4003, 4130, 4257],
     determinism: [
-      { frame: 1716, away: 3622 },
+      { frame: 1589, away: 3622 },
       { frame: 2732, away: 64 },
     ],
   },
