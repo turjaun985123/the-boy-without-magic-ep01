@@ -6650,7 +6650,7 @@
       if (showElara) {
         poseElaraG(f, elaraTrack(f));
         setElaraOpacity(.62 * ss((f - 3559) / 42) * (1 - ss((f - 3643) / 42)));
-      }
+      } else if (_elaraMats) setElaraOpacity(1); /* deterministic seek */
       if (showLucien) poseLucienG(f, resolvedLucien(f));
       if (showMira) poseMiraG(f, resolvedMira(f));
       if (showAurel) poseAurelG(f, resolvedAurel(f));
