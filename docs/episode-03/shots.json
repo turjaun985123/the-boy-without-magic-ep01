@@ -3800,26 +3800,26 @@
     "type": "authored cut at beat boundary, glide + subject-track inside beat",
     "start": {
      "pos": [
-      4.9,
-      2.3,
-      49.6
+      5.6,
+      2.4,
+      47.8
      ],
      "target": [
-      -0.6,
+      -0.4,
       1.2,
-      45.2
+      45.6
      ]
     },
     "end": {
      "pos": [
-      4.65,
-      2.22,
-      49.9
+      5.35,
+      2.32,
+      48.2
      ],
      "target": [
-      -0.2,
+      0.1,
       1.24,
-      45.8
+      46.1
      ]
     }
    },

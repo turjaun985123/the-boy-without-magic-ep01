@@ -3988,6 +3988,7 @@
       ep2.archive.rotation.y = archP.rot;
       ep2.archive.position.x = archP.x;
       ep3.corrGlow.material.opacity = K(f, [[1, 0], [500, 0], [575, .8], [720, .55], [960, .1], [4320, 0]]);
+      ep3.corrLight.intensity = K(f, [[1, 0], [480, 0], [560, 7], [840, 9], [960, 2], [1080, 0], [4320, 0]]);
       driftDust(ep3.corrDust, f, true);
       ep3.corrDust.material.opacity = K(f, [[1, .18], [720, .4], [800, .75], [900, .3], [1320, .1]]);
       /* archive shakes beat 4; tower vibrates beat 31 */
@@ -4187,6 +4188,8 @@
       rocks(ep3.corridor, 1201, 14, -7.3, -5.4, -9, 4.5, .16);
       var corrGlow = glowSprite(0x8fd0ff, 2.6, 3.2, 0);
       corrGlow.position.set(-6.2, 1.7, -10.4); ep3.corridor.add(corrGlow);
+      ep3.corrLight = new THREE.PointLight(0x8fd0ff, 0, 9, 1.6);
+      ep3.corrLight.position.set(-6.2, 2.5, -2.2); ep3.corridor.add(ep3.corrLight);
       ep3.corrGlow = corrGlow;
       ep3.corrDust = dustPoints(220, 1202, 2.2, 3.2, 14, 0x9fc4ee, .04);
       ep3.corrDust.position.set(-6.3, .2, -3); ep3.corrDust.material.opacity = .3;
@@ -5293,8 +5296,8 @@
       [600, DX - 1.85, 1.88, -11.3, DX - 2.8, 1.35, -10.0],
       [601, DX - 4.2, 2.05, -5.0, DX - 4.3, 1.25, -8.8],
       [720, DX - 4.45, 1.98, -5.9, DX - 5.5, 1.25, -9.5],
-      [721, DX - 5.7, 1.85, -3.6, DX - 6.2, 1.1, -0.6],
-      [840, DX - 5.7, 1.8, -1.2, DX - 6.1, 1.15, 1.6],
+      [721, DX - 5.7, 1.85, -3.6, DX - 6.2, 1.1, -1.4],
+      [840, DX - 5.7, 1.8, -1.6, DX - 6.05, 1.15, 1.2],
       [841, DX + 0.4, 2.1, 4.6, DX - 4.6, 1.25, 7.4],
       [960, DX + 0.65, 2.0, 5.6, DX - 3.4, 1.25, 9.2],
       [961, DX + 0.6, 1.85, 13.6, DX - 2.3, 1.2, 10.5],
@@ -5343,8 +5346,8 @@
       [3600, DX + 2.95, 1.92, 45.4, DX + 0.1, 1.32, 47.15],
       [3601, DX - 3.7, 1.9, 50.1, DX - 0.2, 1.25, 47.3],
       [3720, DX - 3.45, 1.82, 49.7, DX - 0.15, 1.22, 47.35],
-      [3721, DX + 4.9, 2.3, 49.6, DX - 0.6, 1.2, 45.2],
-      [3840, DX + 4.65, 2.22, 49.9, DX - 0.2, 1.24, 45.8],
+      [3721, DX + 5.6, 2.4, 47.8, DX - 0.4, 1.2, 45.6],
+      [3840, DX + 5.35, 2.32, 48.2, DX + 0.1, 1.24, 46.1],
       [3841, DX + 2.6, -0.55, 57.6, DX + 2.6, -0.7, 52.6],
       [3960, DX + 2.55, -0.75, 57.2, DX + 2.6, -0.95, 53.6],
       [3961, DX + 2.55, -0.55, 59.6, DX + 2.4, -1.25, 56.2],
@@ -5704,7 +5707,7 @@
       if (subj > .5) {
         var ux = dx / subj, uz = dz / subj, hit = null;
         coll.solid.forEach(function (c) {
-          if (/^(door|facade|wall|name-wall|corridor|city|stair-wall)/.test(c.id)) return;
+          if (/^(door|facade|wall|name-wall|corridor|city|stair-wall|watchtower|tree|ravine|archive|pillar|facade-pillar)/.test(c.id)) return;
           var t = _rayHit(c, lx, lz, ux, uz);
           if (t == null || t >= subj - .35 || t < .15) return;
           var hy = lerp(py, cam.ty, t / subj);
@@ -5832,10 +5835,10 @@
       var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
       /* authored close shots (fox/panel/case/door) get little or no
          formula drift: it fought their clearance and framing */
-      var W8 = { 5: [0, .3], 6: [0, .3], 7: [.05, .15], 10: [0, .2], 13: [0, .25],
-                 14: [0, .25], 20: [.05, .4], 21: [.05, .35], 22: [0, .3],
-                 23: [0, .3], 27: [0, .25], 33: [0, .25], 34: [0, .2],
-                 35: [0, .25] }[beat];
+      var W8 = { 4: [0, .3], 5: [0, .3], 6: [.05, .15], 9: [0, .2], 12: [0, .25],
+                 13: [0, .25], 19: [.05, .4], 20: [.05, .35], 21: [0, .3],
+                 22: [0, .3], 26: [0, .25], 32: [0, .25], 33: [0, .2],
+                 34: [0, .25] }[beat]; /* beatOf is 0-indexed */
       var blend = W8 ? W8[0] : .14, orbitK = W8 ? W8[1] : .8;
       o.tx = lerp(o.tx, mx, blend); o.tz = lerp(o.tz, mz, blend);
       o.ty = lerp(o.ty, 1.22, blend ? .25 : 0);
@@ -5951,7 +5954,7 @@
         /* distant silhouette between the trees, face hidden; it
            withdraws behind the trunk as the beat ends */
         var withdraw = ss((f - 2190) / 80);
-        watcher.position.set(DX + lerp(6.35, 7.55, withdraw), 0, lerp(24.6, 25.9, withdraw));
+        watcher.position.set(DX + lerp(5.1, 6.5, withdraw), 0, lerp(23.6, 25.1, withdraw));
         watcher.rotation.y = -2.25 + Math.sin(f * .05) * .015 + withdraw * .5;
         watcher.userData.eyes.forEach(function (e) {
           e.material.opacity = (1 - withdraw) * (.35 + Math.max(0, Math.sin(f * .11)) * .4);
