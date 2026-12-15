@@ -407,8 +407,8 @@
    "camera": {
     "script": "Slow lateral reveal",
     "subject": "A",
-    "distance": 4.6,
-    "azimuthDeg": 205,
+    "distance": 4.2,
+    "azimuthDeg": 235,
     "heightAboveGround": 1.9,
     "targetHeight": 1.25,
     "move": "glide/push within beat, cut at beat boundary"
@@ -2882,8 +2882,8 @@
    "camera": {
     "script": "Slow dolly through doorway",
     "subject": "K",
-    "distance": 4.8,
-    "azimuthDeg": 185,
+    "distance": 4.4,
+    "azimuthDeg": 150,
     "heightAboveGround": 2.0,
     "targetHeight": 1.2,
     "move": "glide/push within beat, cut at beat boundary"
@@ -3872,8 +3872,8 @@
    "camera": {
     "script": "Slow push on Lucien",
     "subject": "L",
-    "distance": 3.2,
-    "azimuthDeg": 150,
+    "distance": 3.6,
+    "azimuthDeg": 135,
     "heightAboveGround": 1.6,
     "targetHeight": 1.1,
     "move": "glide/push within beat, cut at beat boundary"
@@ -4664,8 +4664,8 @@
    "camera": {
     "script": "Macro close-up",
     "subject": "LOCK",
-    "distance": 3.4,
-    "azimuthDeg": 55,
+    "distance": 3.8,
+    "azimuthDeg": 30,
     "heightAboveGround": 1.7,
     "targetHeight": 1.15,
     "move": "glide/push within beat, cut at beat boundary"
