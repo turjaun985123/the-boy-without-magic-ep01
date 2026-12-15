@@ -765,26 +765,26 @@
     "type": "authored cut at beat boundary, glide + subject-track inside beat",
     "start": {
      "pos": [
-      -6.9,
+      -5.7,
       1.85,
-      0.8
+      -4.2
      ],
      "target": [
       -6.2,
       1.1,
-      -2.6
+      -0.8
      ]
     },
     "end": {
      "pos": [
-      -6.85,
+      -5.7,
       1.8,
-      2.6
+      -0.9
      ],
      "target": [
-      -6.05,
+      -6.1,
       1.15,
-      0.2
+      1.8
      ]
     }
    },
@@ -1125,26 +1125,26 @@
     "type": "authored cut at beat boundary, glide + subject-track inside beat",
     "start": {
      "pos": [
-      0.4,
-      2.1,
-      6.2
+      -1.8,
+      2.2,
+      5.2
      ],
      "target": [
-      0.8,
+      1.0,
       1.25,
-      12.2
+      12.4
      ]
     },
     "end": {
      "pos": [
-      0.55,
-      2.02,
-      6.7
+      -1.6,
+      2.12,
+      5.7
      ],
      "target": [
-      0.7,
+      0.9,
       1.25,
-      12.15
+      12.3
      ]
     }
    },
