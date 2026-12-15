@@ -4508,7 +4508,7 @@
                      kp.z + fz * .16 + fx * .2];
       var handPos = [kp.x - DX + fx * .5, (kp.y || 0) + 1.42, kp.z + fz * .5];
       var slotPos = [0, 3.12, 48.42];
-      var toSlot = ss((f - 3285) / 30) * (1 - ss((f - 3375) / 35));
+      var toSlot = ss((f - 3262) / 58) * (1 - ss((f - 3368) / 58));
       ep2.key.position.set(
         lerp(lerp(beltPos[0], handPos[0], keyRaise), slotPos[0], toSlot),
         lerp(lerp(beltPos[1], handPos[1], keyRaise), slotPos[1], toSlot),
@@ -4542,7 +4542,7 @@
       ep3.towerSet = grp(doorSet); ep3.stairSet = grp(doorSet);
 
       /* ---- west escape corridor (x -7.6..-5.0, z -11..5) ---- */
-      var innerWall = box(ep3.corridor, .45, 5.2, 13.5, stoneDarkMat, -5.05, 2.6, -2.4);
+      var innerWall = box(ep3.corridor, .45, 5.2, 12.1, stoneDarkMat, -5.05, 2.6, -1.75);
       for (var bz = -10; bz <= 4; bz += 2.8)
         box(ep3.corridor, 2.9, .34, .42, woodDarkMat, -6.3, 3.35, bz);
       /* the low beam Kael ducks under (beat 7) */
@@ -5250,13 +5250,15 @@
       function gaitFoot(ph) {
         var t = ((ph % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / Math.PI;
         if (t < 1) return { z: 1 - 2 * t, lift: 0 };
-        var u = t - 1, sm = u * u * (3 - 2 * u);
-        return { z: -1 + 2 * sm, lift: Math.pow(Math.sin(u * Math.PI), 1.5) };
+        var u = t - 1;
+        var sm = u < .25 ? 2.5 * u * u : u > .75 ? 1 - 2.5 * (1 - u) * (1 - u)
+               : .15625 + 1.25 * (u - .25);
+        return { z: -1 + 2 * sm, lift: Math.pow(Math.sin(u * Math.PI), .8) };
       }
       var fR = gaitFoot(phase), fL = gaitFoot(phase + Math.PI);
       var liftR = fR.lift, liftL = fL.lift;
-      var standR = [.15 + fR.z * .36 * walk * GAIT[0], .878 - liftR * .11 * walk];
-      var standL = [-.16 + fL.z * .36 * walk * GAIT[0], .878 - liftL * .11 * walk];
+      var standR = [.15 + fR.z * .36 * walk * GAIT[0], .878 - liftR * .15 * walk];
+      var standL = [-.16 + fL.z * .36 * walk * GAIT[0], .878 - liftL * .15 * walk];
       function blend(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
       var legR = blend(blend(standR, [-.36, .42], kneel), [-.34, .37], knees);
       var legL = blend(blend(standL, [.3, .43], kneel), [-.27, .37], knees);
@@ -5404,9 +5406,11 @@
       [695, { x: DX - 6.15, z: -8.55, yaw: -58, lean: .26, headY: 30, pupil: 5 }],
        [720, { x: DX - 6.2, z: -7.3, yaw: -10, lean: .26, headX: .1, headY: 0 }],
       [775, { x: DX - 6.2, z: -2.6, yaw: 0, kneel: .14, lean: .52, headX: .34, gait: "nervous", armSwing: .85 }],
-      [800, { x: DX - 6.15, z: -.7, yaw: 4, kneel: .3, lean: .52, headX: .34, rF: .48, rD: .2, contact: .8, wide: 1.2 }],
+      [800, { x: DX - 6.15, z: -.7, yaw: 4, kneel: .06, lean: .52, headX: .34, rF: .48, rD: .2, contact: .8, wide: 1.2 }],
+      [815, { x: DX - 6.1, z: .15, yaw: 3, kneel: .28, lean: .48, headX: .3, rF: .5, rD: .16, contact: .85 }],
       [825, { x: DX - 6.05, z: 1.4, yaw: 2, kneel: 0, lean: .3, headX: .12, rF: .2, rD: .46, contact: .3 }],
       [840, { x: DX - 6.0, z: 3.4, yaw: 6, lean: .22, headX: .08 }],
+      [870, { x: DX - 5.45, z: 5.15, yaw: 26, lean: .18, headX: -.08, gait: "nervous", armSwing: .8 }],
       [900, { x: DX - 4.6, z: 6.8, yaw: 38, lean: .12, headX: -.14, gaze: -4, gait: "cautious", armSwing: .7, sad: .5, tear: .2 }],
       [960, { x: DX - 2.7, z: 9.4, yaw: 52, lean: .06, headX: -.2, headY: 18, wide: 1.1, browL: .5, sad: .4 }],
       [1020, { x: DX - 1.6, z: 10.5, yaw: 24, headX: .34, gaze: 5, rF: .42, rD: .24, lF: .42, lD: .24, contact: .7, armRY: 24, armLY: -24 }],
@@ -5420,7 +5424,8 @@
       [1500, { x: DX - 1.15, z: 11.3, yaw: 66, kneel: .3, lean: .24, headX: .3, lF: .42, lD: .36, armLY: -34, contact: .5 }],
       [1560, { kneel: .12, lean: .14, headX: .14, headY: -18, pupil: -4, browL: .8 }],
       [1620, { x: DX - 2.5, z: 13.1, yaw: -32, kneel: 0, lean: .1, gait: "cautious", armSwing: .6, headX: .16 }],
-      [1680, { x: DX - 3.15, z: 14.35, yaw: -72, kneel: .38, lean: .34, headX: .36, rF: .42, rD: .44, lF: .36, lD: .44, contact: .65, sad: .55 }],
+      [1650, { x: DX - 3.05, z: 14.2, yaw: -64, kneel: .05, lean: .2, headX: .26 }],
+      [1680, { x: DX - 3.15, z: 14.35, yaw: -72, kneel: .5, lean: .34, headX: .36, rF: .42, rD: .44, lF: .36, lD: .44, contact: .65, sad: .55 }],
       [1740, { kneel: .78, lean: .38, headX: .42, rF: .44, rD: .5, eyesShut: .2 }],
       [1800, { kneel: .55, lean: .26, headX: .24, eyesShut: 0, rF: .3, rD: .44, contact: .4 }],
       [1860, { kneel: .72, lean: .3, headX: .44, gaze: 5, sad: .9, tear: .45, shoulder: .05, rF: .22, rD: .5, lF: .22, lD: .5, contact: .3 }],
@@ -5440,6 +5445,7 @@
       [2640, { x: DX - 2.4, z: 31.1, y: .55, headX: .3, browK: .75, sad: .5 }],
       [2700, { x: DX - 2.4, z: 33.2, y: .55, lean: .18, headX: .36, gait: "cautious", armSwing: .2 }],
       [2760, { x: DX - 2.4, z: 35.4, y: .55, headX: .3, wide: 1.14 }],
+      [2792, { x: DX - 2.38, z: 36.05, y: .5, kneel: .12, lean: .3, headX: .24, wide: 1.2, browL: 1 }],
       [2820, { x: DX - 2.35, z: 36.1, y: .28, kneel: .68, lean: .4, headX: .2, headY: -30, rF: .5, rD: -.28, armRY: 6, contact: .95, curlR: .95, spreadR: .15, lF: .44, lD: .3, wide: 1.22, browL: 1, mouth0: .18 }],
       [2880, { kneel: .55, lean: .34, headX: .3, rF: .48, rD: -.2, mouth0: 0, sad: .6 }],
       [2940, { x: DX - 2.4, z: 37.6, y: .55, kneel: .15, lean: .22, headX: .24, rF: .4, rD: .34, lF: .4, lD: .34, contact: .7 }],
@@ -5480,6 +5486,7 @@
     }), [
       [1, {}],
       [120, { aura: 1.85, palm: .8, lean: .05 }],
+      [165, { x: DX + .63, y: .24, z: -2.2, yaw: 180, aura: 1.5, palm: .55, rF: .4, rD: .22 }],
       [200, { x: DX + .58, y: .12, z: -3.1, yaw: 182, aura: 1.35, palm: .45, rF: .46, rD: .16, curlR: .18, spreadR: .85 }],
       [240, { x: DX + .55, y: 0, z: -4.55, aura: 1.25, palm: .6, headX: .06 }],
       [300, { headY: 26, pupil: 5, aura: 1.1, palm: .3, rF: .34, rD: .3 }],
@@ -5537,9 +5544,9 @@
       [2880, { lean: -.1, headX: .08, rF: .5, rD: -.1, mouth0: 0, sad: .55 }],
       [2940, { x: DX - 2.2, z: 34.9, y: .55, lean: .18, headX: .18, rF: .5, rD: -.24, armRY: 10, contact: .8, curlR: .55, spreadR: .55, browK: .85, wide: 1.12 }],
       [3000, { x: DX - 2.2, z: 38.6, y: .55, lean: .14, headX: .22, gait: "cautious", rF: .34, rD: .42, contact: .45 }],
-      [3035, { x: DX - 2.05, z: 39.8, y: 0, yaw: 172, lean: .07, headX: -.12 }],
+      [3035, { x: DX - 2.05, z: 39.8, y: 0, yaw: 112, lean: .07, headX: -.12 }],
       [3060, { x: DX - 1.95, z: 40.1, y: 0, yaw: 172, lean: .06, headX: -.14, headY: -10, wide: 1.14, browL: 1 }],
-      [3120, { yaw: 18, headY: 8, lean: .13, headX: .08 }],
+      [3120, { yaw: 56, headY: 8, lean: .13, headX: .08 }],
       [3180, { x: DX - .7, z: 43.2, yaw: 10, lean: .11, headX: -.1, gait: "cautious" }],
       [3240, { x: DX + .15, z: 45.7, yaw: -6, lean: .05, headX: -.22, gaze: -4, wide: 1.08, sad: .4 }],
       [3300, { x: DX + .55, z: 47.3, yaw: -16, headX: -.16, headY: -20, pupil: -5, browK: .6 }],
@@ -5703,8 +5710,8 @@
       [3480, DX - 3.15, 2.2, 44.3, DX + 0.1, 2.25, 48.7],
       [3481, DX + 3.2, 2.0, 44.8, DX + 0.1, 1.35, 47.1],
       [3600, DX + 2.95, 1.92, 45.4, DX + 0.1, 1.32, 47.15],
-      [3601, DX - 2.9, 1.9, 50.6, DX - 0.2, 1.25, 47.3],
-      [3720, DX - 2.65, 1.82, 50.1, DX - 0.15, 1.22, 47.35],
+      [3601, DX - 3.7, 1.9, 50.1, DX - 0.2, 1.25, 47.3],
+      [3720, DX - 3.45, 1.82, 49.7, DX - 0.15, 1.22, 47.35],
       [3721, DX - 4.8, 2.2, 44.6, DX + 0.4, 1.3, 48.0],
       [3840, DX - 4.55, 2.12, 45.2, DX + 0.9, 1.28, 48.4],
       [3841, DX + 2.6, -0.55, 57.6, DX + 2.6, -0.7, 52.6],
@@ -5807,7 +5814,7 @@
       if (fallP < .5) cyl("falling-pillar", -2.55, -6.55, .42, 0, 5.0);
       else obb("fallen-pillar", -1.15, -6.55, 1.55, .4, .1, 0, .85);
       /* ---- west corridor ---- */
-      obb("corridor-inner", -5.05, -2.4, .24, 6.75, 0, 0, 5.2);
+      obb("corridor-inner", -5.05, -1.75, .24, 6.05, 0, 0, 5.2);
       obb("corridor-beam", -6.3, -2.0, 1.45, .2, 0, 1.92, 2.13, soft);
       var slabY = lerp(4.6, 1.72, ss((f - 812) / 26));
       obb("corridor-slab", -6.3, -.55, 1.25, .2, 0, slabY - 1.7, slabY + 1.7);
