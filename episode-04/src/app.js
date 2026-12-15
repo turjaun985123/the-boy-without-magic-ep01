@@ -204,7 +204,7 @@
       [153.5000, 155.2917, "aurel", "The last choice is yours."],
       [157.3333, 159.1250, "mira", "Whatever you choose, let it be yours."],
       [161.1250, 163.8333, "kael", "Leave it open. Let everyone remember. Let no one own it."],
-      [164.9583, 167.0000, "aurel", "Then the oath must be witnessed\u2014not owned."],
+      [164.9583, 167.0000, "aurel", "Then the oath must be witnessed—not owned."],
       [168.7917, 170.1667, "lucien", "What will they call me?"],
       [170.3333, 172.1250, "aurel", "That is still yours to decide."],
       [172.6250, 174.9167, "aurel", "The road will seal when the first light passes."],
