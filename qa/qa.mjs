@@ -67,6 +67,17 @@ const EPISODES = {
       { frame: 2940, away: 1140 },
     ],
   },
+  ep04: {
+    html: "episode-04/index.html",
+    srt: "episode-04/subtitles.srt",
+    label: "Ep04",
+    beats: 47,
+    contactFrames: [46, 322, 506, 782, 1100, 1518, 1930, 2345, 2666, 3033, 3401, 3769, 4136, 4275],
+    determinism: [
+      { frame: 1518, away: 3401 },
+      { frame: 2666, away: 782 },
+    ],
+  },
   ep02: {
     html: "episode-02/index.html",
     srt: "episode-02/subtitles.srt",
@@ -86,7 +97,7 @@ const EPISODES = {
 const episode = process.env.EPISODE || "ep01";
 const cfg = EPISODES[episode];
 if (!cfg) {
-  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02 or ep03)`);
+  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02, ep03 or ep04)`);
   process.exit(1);
 }
 if (!existsSync(resolve(root, cfg.html))) {
@@ -144,9 +155,10 @@ try {
   await page.waitForSelector("#webmBtn", { timeout: 60_000 });
   // First frame paints ~40 ms after load; beat list is built synchronously.
   await page.waitForFunction(
-    () =>
-      document.querySelectorAll(".beat").length === 36 &&
+    (n) =>
+      document.querySelectorAll(".beat").length === n &&
       /F\d{4}/.test(document.getElementById("frameNo")?.textContent || ""),
+    cfg.beats || 36,
     { timeout: 120_000 },
   );
   const glInfo = await page.evaluate(() => {
@@ -180,7 +192,7 @@ try {
   record("scrubber range 1/4320/1", controls.scrub === "1/4320/1", controls.scrub);
   record("transport/export controls present", controls.buttons);
   record("mode buttons (full/beat)", controls.modes === 2, `${controls.modes}`);
-  record("36 beat buttons", controls.beats === 36, `${controls.beats}`);
+  record(`${cfg.beats || 36} beat buttons`, controls.beats === (cfg.beats || 36), `${controls.beats}`);
 
   // Seek + hash + stats, all in one synchronous page task (see header).
   async function seek(frame) {

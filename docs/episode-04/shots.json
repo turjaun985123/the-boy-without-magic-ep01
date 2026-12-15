@@ -1,0 +1,4683 @@
+{
+ "episode": "THE BOY WITHOUT MAGIC Episode 4 - The First Witness",
+ "directorSeat": "threejs-director skill; spec written before code, review loop on CI contact sheets",
+ "script": "episode-04/script/episode-04-production-script.txt (47 beats, 91-92 authored frames, 4320 total, 24fps, 180s)",
+ "format": {
+  "frames": 4320,
+  "fps": 24,
+  "renderFps": 30,
+  "renderFrames": 5400,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "silent": true,
+  "subtitles": "simple, no speaker names"
+ },
+ "coordinateFrame": "doorSet-local metres, +Y up, +Z north, yaw 0=facing +Z. World x=local x+140 (DX). Ground y=-2.1 buried road descending to -2.6 Gate chamber.",
+ "worldLayout": "buried road z54-74 (tunnel mouth south z54, dawn beam z64) -> east side passage x3-5.6,z61-76 -> lower road z74-84 descending -> First Gate chamber z84-96, lock pedestal (0,92.5), Gate wall z96 -> archive z96-108 alcoves/names; shutters z89.5",
+ "characters": {
+  "kael": "19, messy black hair, blue-grey eyes, dark-brown tunic, brown cloak. NO magic/aura/glow. Faint crescent birthmark never glows.",
+  "mira": "short auburn hair, green eyes, dark-green cloak, amber lantern left hand + amber charm (amber hers only), hood down.",
+  "aurel": "elderly woman, pale braided hair, ash-grey robes, worn crescent token, NO aura. Silhouette/backlit beats1-3, revealed beat4.",
+  "lucien": "24, long white hair, golden eyes, black royal mage coat, purple gem, violet magic only. Enters beat11-12.",
+  "moonFox": "small silver-grey, pale-blue eyes, bandaged front paw + limp every beat; single pale pulse beat37 only."
+ },
+ "clearanceLaw": "Capsule radii kael/lucien/aurel/camera 0.35, mira 0.33, fox 0.25+head/tail; colliders road/passage/lower road/chamber/gate doors(dynamic)/archive/pedestal/shutters; measured post-resolve penetration 0 over 4320 frames (frame-QA).",
+ "ending": "Beat47 macro: Kael inserts crescent key in central lock, does NOT turn it; Mira/Aurel/fox/Lucien behind him; stone shutters descend; cut to black F4320.",
+ "shots": [
+  {
+   "id": "B01",
+   "beat": 1,
+   "frames": [
+    1,
+    92
+   ],
+   "startTime": 0.0,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Aurel's voice finishes; Kael, Mira and the bandaged moon-fox face the light.",
+   "performance": "Kael freezes; Mira becomes wary; fox ears lift.",
+   "dialogue": "AUREL (V.O.): \u201cI have been waiting for you, Kael.\u201d",
+   "continuity": "Match Episode 3 final frame exactly.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.3,
+      -2.1,
+      56.9
+     ],
+     "end": [
+      2.3,
+      -2.1,
+      56.9
+     ],
+     "yawDeg": -15
+    },
+    "mira": {
+     "start": [
+      2.85,
+      -2.1,
+      56.55
+     ],
+     "end": [
+      2.85,
+      -2.1,
+      56.55
+     ],
+     "yawDeg": -30
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      64.5
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      64.5
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.75,
+      -2.1,
+      57.2
+     ],
+     "end": [
+      1.75,
+      -2.1,
+      57.2
+     ],
+     "yawDeg": 5
+    }
+   },
+   "camera": {
+    "script": "Wide dolly toward dawn beam",
+    "subject": "G",
+    "distance": 7.0,
+    "azimuthDeg": 205,
+    "heightAboveGround": 2.2,
+    "targetHeight": 1.1,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B02",
+   "beat": 2,
+   "frames": [
+    93,
+    184
+   ],
+   "startTime": 3.833,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "A distant human silhouette waits beyond the beam and does not approach.",
+   "performance": "Kael takes half a step; Mira raises a cautioning hand.",
+   "dialogue": "KAEL: \u201cWho are you?\u201d AUREL: \u201cThe one who remembers.\u201d",
+   "continuity": "Keep Aurel's face hidden.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.3,
+      -2.1,
+      56.9
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      57.6
+     ],
+     "yawDeg": -12
+    },
+    "mira": {
+     "start": [
+      2.85,
+      -2.1,
+      56.55
+     ],
+     "end": [
+      2.7,
+      -2.1,
+      57.0
+     ],
+     "yawDeg": -25
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      64.5
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      64.3
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.75,
+      -2.1,
+      57.2
+     ],
+     "end": [
+      1.7,
+      -2.1,
+      57.7
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Over Kael's shoulder",
+    "subject": "K",
+    "distance": 3.4,
+    "azimuthDeg": 215,
+    "heightAboveGround": 1.9,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B03",
+   "beat": 3,
+   "frames": [
+    185,
+    276
+   ],
+   "startTime": 7.667,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Mira recognises the voice and says Aurel was thought to be a story.",
+   "performance": "Her guarded expression cracks.",
+   "dialogue": "MIRA: \u201cI thought you were a story.\u201d AUREL: \u201cStories remain when witnesses are silenced.\u201d",
+   "continuity": "Lantern stays at Mira's left hip.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.15,
+      -2.1,
+      57.6
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      57.6
+     ],
+     "yawDeg": -15
+    },
+    "mira": {
+     "start": [
+      2.7,
+      -2.1,
+      57.0
+     ],
+     "end": [
+      2.55,
+      -2.1,
+      57.6
+     ],
+     "yawDeg": -20
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      64.3
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      63.6
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.7,
+      -2.1,
+      57.7
+     ],
+     "end": [
+      1.7,
+      -2.1,
+      57.7
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Close Mira, rack focus to silhouette",
+    "subject": "M",
+    "distance": 2.6,
+    "azimuthDeg": 235,
+    "heightAboveGround": 1.75,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B04",
+   "beat": 4,
+   "frames": [
+    277,
+    368
+   ],
+   "startTime": 11.5,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Aurel steps into natural dawn: elderly woman, pale hair braided back, ash-grey robes, crescent token.",
+   "performance": "She walks slowly, steadily; Mira lowers her head.",
+   "dialogue": "AUREL: \u201cI was the first witness to the oath. Not its ruler. Not its weapon.\u201d",
+   "continuity": "Aurel is human; no aura or glowing eyes.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.15,
+      -2.1,
+      57.6
+     ],
+     "end": [
+      1.9,
+      -2.1,
+      58.2
+     ],
+     "yawDeg": -8
+    },
+    "mira": {
+     "start": [
+      2.55,
+      -2.1,
+      57.6
+     ],
+     "end": [
+      2.4,
+      -2.1,
+      58.0
+     ],
+     "yawDeg": -18
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      63.6
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      62.3
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.7,
+      -2.1,
+      57.7
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      58.4
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Slow lateral reveal",
+    "subject": "A",
+    "distance": 4.6,
+    "azimuthDeg": 205,
+    "heightAboveGround": 1.9,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B05",
+   "beat": 5,
+   "frames": [
+    369,
+    460
+   ],
+   "startTime": 15.333,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Aurel explains the old promise: protect the powerless without demanding reward.",
+   "performance": "She turns the worn token between thumb and finger.",
+   "dialogue": "AUREL: \u201cThe oath was never about who could command magic.\u201d",
+   "continuity": "Token matches the established crescent design.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.9,
+      -2.1,
+      58.2
+     ],
+     "end": [
+      1.9,
+      -2.1,
+      58.2
+     ],
+     "yawDeg": -8
+    },
+    "mira": {
+     "start": [
+      2.4,
+      -2.1,
+      58.0
+     ],
+     "end": [
+      2.4,
+      -2.1,
+      58.0
+     ],
+     "yawDeg": -18
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      62.3
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      61.8
+     ],
+     "yawDeg": 185
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.45,
+      -2.1,
+      58.4
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      58.4
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Insert token, tilt to Aurel",
+    "subject": "A",
+    "distance": 2.3,
+    "azimuthDeg": 195,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B06",
+   "beat": 6,
+   "frames": [
+    461,
+    551
+   ],
+   "startTime": 19.167,
+   "duration": 3.792,
+   "location": "Buried road",
+   "purpose": "Kael asks why the chamber called him guardian when he has no magic.",
+   "performance": "His voice catches; he looks down, then meets her eyes.",
+   "dialogue": "KAEL: \u201cI have no magic.\u201d AUREL: \u201cYou carried the fox when you could have walked away.\u201d",
+   "continuity": "Kael's wrist mark stays non-glowing.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.9,
+      -2.1,
+      58.2
+     ],
+     "end": [
+      1.75,
+      -2.1,
+      58.7
+     ],
+     "yawDeg": -5
+    },
+    "mira": {
+     "start": [
+      2.4,
+      -2.1,
+      58.0
+     ],
+     "end": [
+      2.4,
+      -2.1,
+      58.0
+     ],
+     "yawDeg": -18
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      61.8
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      61.6
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.45,
+      -2.1,
+      58.4
+     ],
+     "end": [
+      1.4,
+      -2.1,
+      58.7
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Close Kael",
+    "subject": "K",
+    "distance": 2.3,
+    "azimuthDeg": 25,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B07",
+   "beat": 7,
+   "frames": [
+    552,
+    643
+   ],
+   "startTime": 22.958,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Fox presses its head against Kael's knee; Aurel explains it guarded the path.",
+   "performance": "Kael crouches carefully and pets its shoulder.",
+   "dialogue": "AUREL: \u201cIt stayed because you were kind.\u201d",
+   "continuity": "Keep injured front paw bandaged and limp.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.75,
+      -2.1,
+      58.7
+     ],
+     "end": [
+      1.5,
+      -2.1,
+      59.0
+     ],
+     "yawDeg": -15
+    },
+    "mira": {
+     "start": [
+      2.4,
+      -2.1,
+      58.0
+     ],
+     "end": [
+      2.35,
+      -2.1,
+      58.3
+     ],
+     "yawDeg": -20
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      61.6
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      61.5
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.4,
+      -2.1,
+      58.7
+     ],
+     "end": [
+      1.35,
+      -2.1,
+      59.6
+     ],
+     "yawDeg": 185
+    }
+   },
+   "camera": {
+    "script": "Tilt to moon-fox",
+    "subject": "F",
+    "distance": 3.0,
+    "azimuthDeg": 220,
+    "heightAboveGround": 1.35,
+    "targetHeight": 0.75,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B08",
+   "beat": 8,
+   "frames": [
+    644,
+    735
+   ],
+   "startTime": 26.792,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Aurel reveals Lucien wants the First Gate to make the kingdom answer only to him.",
+   "performance": "Mira stiffens; Kael looks toward the tunnel.",
+   "dialogue": "AUREL: \u201cHe would turn a promise into a chain.\u201d",
+   "continuity": "Lucien's motive is control and fear of being forgotten.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.5,
+      -2.1,
+      59.0
+     ],
+     "end": [
+      1.6,
+      -2.1,
+      59.2
+     ],
+     "yawDeg": -10
+    },
+    "mira": {
+     "start": [
+      2.35,
+      -2.1,
+      58.3
+     ],
+     "end": [
+      2.35,
+      -2.1,
+      59.0
+     ],
+     "yawDeg": -20
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      61.5
+     ],
+     "end": [
+      0,
+      -2.1,
+      61.5
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.35,
+      -2.1,
+      59.6
+     ],
+     "end": [
+      1.1,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": 20
+    }
+   },
+   "camera": {
+    "script": "Wide frontal group shot",
+    "subject": "G",
+    "distance": 6.4,
+    "azimuthDeg": 180,
+    "heightAboveGround": 2.1,
+    "targetHeight": 1.15,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B09",
+   "beat": 9,
+   "frames": [
+    736,
+    827
+   ],
+   "startTime": 30.625,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Mira admits she served the royal archive and hid the map, not knowing the Gate's full danger.",
+   "performance": "She avoids Kael's eyes, then meets them.",
+   "dialogue": "MIRA: \u201cI kept the map because the truth deserved to survive.\u201d",
+   "continuity": "Build on Episode 3 confession.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.6,
+      -2.1,
+      59.2
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      59.4
+     ],
+     "yawDeg": 55
+    },
+    "mira": {
+     "start": [
+      2.35,
+      -2.1,
+      59.0
+     ],
+     "end": [
+      2.0,
+      -2.1,
+      59.4
+     ],
+     "yawDeg": -55
+    },
+    "aurel": {
+     "start": [
+      0,
+      -2.1,
+      61.5
+     ],
+     "end": [
+      0,
+      -2.1,
+      61.3
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.1,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      1.2,
+      -2.1,
+      60.0
+     ],
+     "yawDeg": 40
+    }
+   },
+   "camera": {
+    "script": "Intimate two-shot",
+    "subject": "M",
+    "distance": 3.0,
+    "azimuthDeg": 205,
+    "heightAboveGround": 1.75,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B10",
+   "beat": 10,
+   "frames": [
+    828,
+    919
+   ],
+   "startTime": 34.458,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Kael says Mira can still help stop Lucien; he does not erase her responsibility.",
+   "performance": "He offers an open hand, not demanding contact.",
+   "dialogue": "KAEL: \u201cHelp us stop him. We can decide what happens next.\u201d",
+   "continuity": "Kael's kindness is not na\u00efvet\u00e9.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.45,
+      -2.1,
+      59.4
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      59.4
+     ],
+     "yawDeg": 50
+    },
+    "mira": {
+     "start": [
+      2.0,
+      -2.1,
+      59.4
+     ],
+     "end": [
+      1.95,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": -50
+    },
+    "aurel": {
+     "start": [
+      0,
+      -2.1,
+      61.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      61.3
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.2,
+      -2.1,
+      60.0
+     ],
+     "end": [
+      1.2,
+      -2.1,
+      60.0
+     ],
+     "yawDeg": 40
+    }
+   },
+   "camera": {
+    "script": "Close Kael",
+    "subject": "K",
+    "distance": 2.6,
+    "azimuthDeg": 35,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B11",
+   "beat": 11,
+   "frames": [
+    920,
+    1011
+   ],
+   "startTime": 38.292,
+   "duration": 3.833,
+   "location": "Tunnel mouth",
+   "purpose": "Lucien's voice echoes; violet lines trace the tunnel seams.",
+   "performance": "Kael steps between fox and entrance.",
+   "dialogue": "LUCIEN (O.S.): \u201cAurel. Step away from the boy.\u201d",
+   "continuity": "Violet belongs only to Lucien.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.45,
+      -2.1,
+      59.4
+     ],
+     "end": [
+      1.5,
+      -2.1,
+      59.3
+     ],
+     "yawDeg": 175
+    },
+    "mira": {
+     "start": [
+      1.95,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      2.1,
+      -2.1,
+      59.6
+     ],
+     "yawDeg": 165
+    },
+    "aurel": {
+     "start": [
+      0,
+      -2.1,
+      61.3
+     ],
+     "end": [
+      0,
+      -2.1,
+      61.2
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0,
+      -2.1,
+      52.3
+     ],
+     "end": [
+      0.3,
+      -2.1,
+      53.2
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.2,
+      -2.1,
+      60.0
+     ],
+     "end": [
+      1.15,
+      -2.1,
+      59.9
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Motivated pan toward violet spill",
+    "subject": "G",
+    "distance": 6.2,
+    "azimuthDeg": 15,
+    "heightAboveGround": 2.0,
+    "targetHeight": 1.15,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B12",
+   "beat": 12,
+   "frames": [
+    1012,
+    1103
+   ],
+   "startTime": 42.125,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Lucien enters, white hair and black royal mage coat unchanged; purple chest gem visible.",
+   "performance": "His composure briefly breaks at seeing Aurel.",
+   "dialogue": "LUCIEN: \u201cThe first witness. At last.\u201d",
+   "continuity": "Preserve Lucien's model and costume.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.5,
+      -2.1,
+      59.3
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      59.2
+     ],
+     "yawDeg": 180
+    },
+    "mira": {
+     "start": [
+      2.1,
+      -2.1,
+      59.6
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": 175
+    },
+    "aurel": {
+     "start": [
+      0,
+      -2.1,
+      61.2
+     ],
+     "end": [
+      0,
+      -2.1,
+      61.0
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.3,
+      -2.1,
+      53.2
+     ],
+     "end": [
+      0.4,
+      -2.1,
+      56.2
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      1.15,
+      -2.1,
+      59.9
+     ],
+     "end": [
+      1.1,
+      -2.1,
+      59.8
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Slow push toward tunnel",
+    "subject": "L",
+    "distance": 4.4,
+    "azimuthDeg": 160,
+    "heightAboveGround": 1.85,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B13",
+   "beat": 13,
+   "frames": [
+    1104,
+    1195
+   ],
+   "startTime": 45.958,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Aurel calls Lucien frightened, seeking a throne so people must follow him.",
+   "performance": "Lucien's jaw tightens.",
+   "dialogue": "AUREL: \u201cYou are afraid no one would follow without a throne.\u201d",
+   "continuity": "Aurel does not use magic.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.45,
+      -2.1,
+      59.2
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      59.2
+     ],
+     "yawDeg": 180
+    },
+    "mira": {
+     "start": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": 175
+    },
+    "aurel": {
+     "start": [
+      0,
+      -2.1,
+      61.0
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      60.7
+     ],
+     "yawDeg": 178
+    },
+    "lucien": {
+     "start": [
+      0.4,
+      -2.1,
+      56.2
+     ],
+     "end": [
+      0.5,
+      -2.1,
+      56.8
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.1,
+      -2.1,
+      59.8
+     ],
+     "end": [
+      1.1,
+      -2.1,
+      59.8
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Over Lucien's shoulder",
+    "subject": "A",
+    "distance": 3.2,
+    "azimuthDeg": 215,
+    "heightAboveGround": 1.8,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B14",
+   "beat": 14,
+   "frames": [
+    1196,
+    1287
+   ],
+   "startTime": 49.792,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Lucien argues that a kingdom needs one will; restrained violet threads form a lattice.",
+   "performance": "His fingers articulate one by one.",
+   "dialogue": "LUCIEN: \u201cA kingdom cannot survive on kindness. It needs one will.\u201d",
+   "continuity": "Violet effects controlled and distinct.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.45,
+      -2.1,
+      59.2
+     ],
+     "end": [
+      1.45,
+      -2.1,
+      59.2
+     ],
+     "yawDeg": 180
+    },
+    "mira": {
+     "start": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": 175
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      60.7
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      60.6
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.5,
+      -2.1,
+      56.8
+     ],
+     "end": [
+      0.55,
+      -2.1,
+      57.3
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.1,
+      -2.1,
+      59.8
+     ],
+     "end": [
+      1.1,
+      -2.1,
+      59.8
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Low medium on Lucien",
+    "subject": "L",
+    "distance": 3.0,
+    "azimuthDeg": 150,
+    "heightAboveGround": 1.55,
+    "targetHeight": 1.35,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B15",
+   "beat": 15,
+   "frames": [
+    1288,
+    1379
+   ],
+   "startTime": 53.625,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Aurel says the Gate requires a willing witness and cannot be forced.",
+   "performance": "She holds Kael's gaze.",
+   "dialogue": "AUREL: \u201cSomeone must freely witness the oath.\u201d",
+   "continuity": "This is a moral choice, not a bloodline prophecy.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.45,
+      -2.1,
+      59.2
+     ],
+     "end": [
+      1.4,
+      -2.1,
+      59.1
+     ],
+     "yawDeg": 10
+    },
+    "mira": {
+     "start": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": 160
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      60.6
+     ],
+     "end": [
+      0.15,
+      -2.1,
+      60.4
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.55,
+      -2.1,
+      57.3
+     ],
+     "end": [
+      0.55,
+      -2.1,
+      57.4
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.1,
+      -2.1,
+      59.8
+     ],
+     "end": [
+      1.05,
+      -2.1,
+      59.7
+     ],
+     "yawDeg": 60
+    }
+   },
+   "camera": {
+    "script": "Close Aurel",
+    "subject": "A",
+    "distance": 2.5,
+    "azimuthDeg": 200,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B16",
+   "beat": 16,
+   "frames": [
+    1380,
+    1471
+   ],
+   "startTime": 57.458,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Kael checks his ordinary crescent birthmark and asks the cost.",
+   "performance": "Fear and resolve coexist.",
+   "dialogue": "KAEL: \u201cWhat does it cost?\u201d AUREL: \u201cThe truth. And the right to choose.\u201d",
+   "continuity": "Birthmark never glows.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.4,
+      -2.1,
+      59.1
+     ],
+     "end": [
+      1.35,
+      -2.1,
+      59.3
+     ],
+     "yawDeg": 20
+    },
+    "mira": {
+     "start": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "yawDeg": 150
+    },
+    "aurel": {
+     "start": [
+      0.15,
+      -2.1,
+      60.4
+     ],
+     "end": [
+      0.15,
+      -2.1,
+      60.4
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.55,
+      -2.1,
+      57.4
+     ],
+     "end": [
+      0.55,
+      -2.1,
+      57.5
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      1.05,
+      -2.1,
+      59.7
+     ],
+     "end": [
+      1.0,
+      -2.1,
+      59.8
+     ],
+     "yawDeg": 40
+    }
+   },
+   "camera": {
+    "script": "Insert Kael's wrist, rack focus",
+    "subject": "K",
+    "distance": 2.0,
+    "azimuthDeg": 45,
+    "heightAboveGround": 1.55,
+    "targetHeight": 1.15,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B17",
+   "beat": 17,
+   "frames": [
+    1472,
+    1563
+   ],
+   "startTime": 61.292,
+   "duration": 3.833,
+   "location": "Buried road",
+   "purpose": "Lucien sends violet restraints; Mira uses her modest amber binding charm to pin them to a pillar.",
+   "performance": "Mira braces; Kael shields the fox.",
+   "dialogue": "MIRA: \u201cRun!\u201d [SFX: cords snap taut; charm chimes.]",
+   "continuity": "Amber and violet never merge.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.35,
+      -2.1,
+      59.3
+     ],
+     "end": [
+      1.2,
+      -2.1,
+      59.6
+     ],
+     "yawDeg": 150
+    },
+    "mira": {
+     "start": [
+      2.15,
+      -2.1,
+      59.5
+     ],
+     "end": [
+      2.0,
+      -2.1,
+      59.3
+     ],
+     "yawDeg": 170
+    },
+    "aurel": {
+     "start": [
+      0.15,
+      -2.1,
+      60.4
+     ],
+     "end": [
+      0.1,
+      -2.1,
+      60.6
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.55,
+      -2.1,
+      57.5
+     ],
+     "end": [
+      0.6,
+      -2.1,
+      57.6
+     ],
+     "yawDeg": 10
+    },
+    "fox": {
+     "start": [
+      1.0,
+      -2.1,
+      59.8
+     ],
+     "end": [
+      0.85,
+      -2.1,
+      60.1
+     ],
+     "yawDeg": 160
+    }
+   },
+   "camera": {
+    "script": "Wide action composition",
+    "subject": "G",
+    "distance": 6.6,
+    "azimuthDeg": 185,
+    "heightAboveGround": 2.15,
+    "targetHeight": 1.15,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B18",
+   "beat": 18,
+   "frames": [
+    1564,
+    1654
+   ],
+   "startTime": 65.125,
+   "duration": 3.792,
+   "location": "Side passage",
+   "purpose": "Kael guides the limping fox into a side passage while Aurel and Mira delay Lucien.",
+   "performance": "Kael glances back, reluctant to leave.",
+   "dialogue": "KAEL: \u201cMira, come with us!\u201d AUREL: \u201cGo.\u201d",
+   "continuity": "Fox is supported gently; no injury change.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.2,
+      -2.1,
+      59.6
+     ],
+     "end": [
+      3.6,
+      -2.1,
+      62.8
+     ],
+     "yawDeg": 80
+    },
+    "mira": {
+     "start": [
+      2.0,
+      -2.1,
+      59.3
+     ],
+     "end": [
+      2.3,
+      -2.1,
+      60.2
+     ],
+     "yawDeg": 150
+    },
+    "aurel": {
+     "start": [
+      0.1,
+      -2.1,
+      60.6
+     ],
+     "end": [
+      0.6,
+      -2.1,
+      60.8
+     ],
+     "yawDeg": 160
+    },
+    "lucien": {
+     "start": [
+      0.6,
+      -2.1,
+      57.6
+     ],
+     "end": [
+      0.7,
+      -2.1,
+      58.0
+     ],
+     "yawDeg": 20
+    },
+    "fox": {
+     "start": [
+      0.85,
+      -2.1,
+      60.1
+     ],
+     "end": [
+      3.2,
+      -2.1,
+      62.3
+     ],
+     "yawDeg": 75
+    }
+   },
+   "camera": {
+    "script": "Tracking behind Kael",
+    "subject": "K",
+    "distance": 4.6,
+    "azimuthDeg": 250,
+    "heightAboveGround": 1.9,
+    "targetHeight": 1.1,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B19",
+   "beat": 19,
+   "frames": [
+    1655,
+    1746
+   ],
+   "startTime": 68.917,
+   "duration": 3.833,
+   "location": "Side passage",
+   "purpose": "Mira turns back to help Aurel, who has faltered; Aurel accepts her support.",
+   "performance": "Mira supports Aurel's elbow.",
+   "dialogue": "MIRA: \u201cYou are not staying alone.\u201d AUREL: \u201cThen we leave together.\u201d",
+   "continuity": "Aurel remains physically vulnerable.",
+   "characters": {
+    "kael": {
+     "start": [
+      3.6,
+      -2.1,
+      62.8
+     ],
+     "end": [
+      4.6,
+      -2.1,
+      65.5
+     ],
+     "yawDeg": 35
+    },
+    "mira": {
+     "start": [
+      2.3,
+      -2.1,
+      60.2
+     ],
+     "end": [
+      2.6,
+      -2.1,
+      61.8
+     ],
+     "yawDeg": 95
+    },
+    "aurel": {
+     "start": [
+      0.6,
+      -2.1,
+      60.8
+     ],
+     "end": [
+      2.05,
+      -2.1,
+      61.5
+     ],
+     "yawDeg": 95
+    },
+    "lucien": {
+     "start": [
+      0.7,
+      -2.1,
+      58.0
+     ],
+     "end": [
+      0.8,
+      -2.1,
+      58.4
+     ],
+     "yawDeg": 30
+    },
+    "fox": {
+     "start": [
+      3.2,
+      -2.1,
+      62.3
+     ],
+     "end": [
+      4.25,
+      -2.1,
+      65.0
+     ],
+     "yawDeg": 30
+    }
+   },
+   "camera": {
+    "script": "Medium two-shot",
+    "subject": "M",
+    "distance": 3.4,
+    "azimuthDeg": 230,
+    "heightAboveGround": 1.8,
+    "targetHeight": 1.2,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B20",
+   "beat": 20,
+   "frames": [
+    1747,
+    1838
+   ],
+   "startTime": 72.75,
+   "duration": 3.833,
+   "location": "Tunnel mouth",
+   "purpose": "Lucien breaks the amber binding; the pillar cracks after the group escapes.",
+   "performance": "Lucien's frustration replaces triumph.",
+   "dialogue": "LUCIEN: \u201cYou cannot hide the Gate from me!\u201d",
+   "continuity": "No one is struck or newly injured.",
+   "characters": {
+    "kael": {
+     "start": [
+      4.6,
+      -2.1,
+      65.5
+     ],
+     "end": [
+      4.8,
+      -2.1,
+      68.5
+     ],
+     "yawDeg": 10
+    },
+    "mira": {
+     "start": [
+      2.6,
+      -2.1,
+      61.8
+     ],
+     "end": [
+      3.8,
+      -2.1,
+      63.6
+     ],
+     "yawDeg": 70
+    },
+    "aurel": {
+     "start": [
+      2.05,
+      -2.1,
+      61.5
+     ],
+     "end": [
+      3.25,
+      -2.1,
+      63.2
+     ],
+     "yawDeg": 70
+    },
+    "lucien": {
+     "start": [
+      0.8,
+      -2.1,
+      58.4
+     ],
+     "end": [
+      0.9,
+      -2.1,
+      59.0
+     ],
+     "yawDeg": 45
+    },
+    "fox": {
+     "start": [
+      4.25,
+      -2.1,
+      65.0
+     ],
+     "end": [
+      4.45,
+      -2.1,
+      68.0
+     ],
+     "yawDeg": 5
+    }
+   },
+   "camera": {
+    "script": "Wide shot",
+    "subject": "L",
+    "distance": 5.2,
+    "azimuthDeg": 140,
+    "heightAboveGround": 2.0,
+    "targetHeight": 1.2,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B21",
+   "beat": 21,
+   "frames": [
+    1839,
+    1930
+   ],
+   "startTime": 76.583,
+   "duration": 3.833,
+   "location": "Lower buried road",
+   "purpose": "Kael, Mira and Aurel regroup on a descending path; Aurel says the Gate lies beneath the kingdom's foundation.",
+   "performance": "Kael slows to let them catch up.",
+   "dialogue": "AUREL: \u201cThe Gate is beneath the first promise.\u201d",
+   "continuity": "Maintain fatigue and fox limp.",
+   "characters": {
+    "kael": {
+     "start": [
+      4.8,
+      -2.1,
+      68.5
+     ],
+     "end": [
+      2.6,
+      -2.18,
+      75.5
+     ],
+     "yawDeg": -25
+    },
+    "mira": {
+     "start": [
+      3.8,
+      -2.1,
+      63.6
+     ],
+     "end": [
+      3.6,
+      -2.1,
+      73.8
+     ],
+     "yawDeg": -30
+    },
+    "aurel": {
+     "start": [
+      3.25,
+      -2.1,
+      63.2
+     ],
+     "end": [
+      3.1,
+      -2.1,
+      73.4
+     ],
+     "yawDeg": -30
+    },
+    "lucien": {
+     "start": [
+      0.9,
+      -2.1,
+      59.0
+     ],
+     "end": [
+      1.2,
+      -2.1,
+      62.5
+     ],
+     "yawDeg": 15
+    },
+    "fox": {
+     "start": [
+      4.45,
+      -2.1,
+      68.0
+     ],
+     "end": [
+      2.2,
+      -2.15,
+      75.0
+     ],
+     "yawDeg": -10
+    }
+   },
+   "camera": {
+    "script": "Rear tracking",
+    "subject": "G",
+    "distance": 6.0,
+    "azimuthDeg": 185,
+    "heightAboveGround": 2.1,
+    "targetHeight": 1.1,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B22",
+   "beat": 22,
+   "frames": [
+    1931,
+    2022
+   ],
+   "startTime": 80.417,
+   "duration": 3.833,
+   "location": "Lower road",
+   "purpose": "Kael unfolds the physical map; natural dawn reveals the final route markings.",
+   "performance": "Mira recognises the road symbols.",
+   "dialogue": "MIRA: \u201cThis was never a map to treasure.\u201d",
+   "continuity": "Map markings do not glow or animate.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.6,
+      -2.18,
+      75.5
+     ],
+     "end": [
+      1.8,
+      -2.33,
+      78.5
+     ],
+     "yawDeg": -10
+    },
+    "mira": {
+     "start": [
+      3.6,
+      -2.1,
+      73.8
+     ],
+     "end": [
+      2.45,
+      -2.31,
+      78.2
+     ],
+     "yawDeg": -35
+    },
+    "aurel": {
+     "start": [
+      3.1,
+      -2.1,
+      73.4
+     ],
+     "end": [
+      0.6,
+      -2.43,
+      80.5
+     ],
+     "yawDeg": 10
+    },
+    "lucien": {
+     "start": [
+      1.2,
+      -2.1,
+      62.5
+     ],
+     "end": [
+      1.0,
+      -2.1,
+      68.0
+     ],
+     "yawDeg": 10
+    },
+    "fox": {
+     "start": [
+      2.2,
+      -2.15,
+      75.0
+     ],
+     "end": [
+      1.35,
+      -2.35,
+      78.9
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Top-down map insert",
+    "subject": "K",
+    "distance": 2.8,
+    "azimuthDeg": 215,
+    "heightAboveGround": 2.5,
+    "targetHeight": 0.95,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B23",
+   "beat": 23,
+   "frames": [
+    2023,
+    2114
+   ],
+   "startTime": 84.25,
+   "duration": 3.833,
+   "location": "Old foundation",
+   "purpose": "A vast circular chamber and sealed stone Gate appear beneath the first kingdom.",
+   "performance": "The group stops, overwhelmed.",
+   "dialogue": "[MUSIC: restrained awe.] AUREL: \u201cHere, the kingdom began.\u201d",
+   "continuity": "Ancient carvings are dormant pale blue.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.8,
+      -2.33,
+      78.5
+     ],
+     "end": [
+      1.6,
+      -2.6,
+      84.5
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      2.45,
+      -2.31,
+      78.2
+     ],
+     "end": [
+      2.3,
+      -2.6,
+      84.2
+     ],
+     "yawDeg": -10
+    },
+    "aurel": {
+     "start": [
+      0.6,
+      -2.43,
+      80.5
+     ],
+     "end": [
+      0.5,
+      -2.6,
+      85.5
+     ],
+     "yawDeg": 15
+    },
+    "lucien": {
+     "start": [
+      1.0,
+      -2.1,
+      68.0
+     ],
+     "end": [
+      0.9,
+      -2.1,
+      74.0
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      1.35,
+      -2.35,
+      78.9
+     ],
+     "end": [
+      1.15,
+      -2.6,
+      84.9
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Crane reveal",
+    "subject": "GATE",
+    "distance": 8.5,
+    "azimuthDeg": 180,
+    "heightAboveGround": 3.0,
+    "targetHeight": 1.8,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B24",
+   "beat": 24,
+   "frames": [
+    2115,
+    2206
+   ],
+   "startTime": 88.083,
+   "duration": 3.833,
+   "location": "First Gate chamber",
+   "purpose": "Aurel explains the names preserve ordinary lives, not royal glory.",
+   "performance": "She gestures to carved names.",
+   "dialogue": "AUREL: \u201cNo life could be erased.\u201d",
+   "continuity": "Crescent/open-hand symbols match Episode 2.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.6,
+      -2.6,
+      84.5
+     ],
+     "end": [
+      1.5,
+      -2.6,
+      87.0
+     ],
+     "yawDeg": 20
+    },
+    "mira": {
+     "start": [
+      2.3,
+      -2.6,
+      84.2
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      86.8
+     ],
+     "yawDeg": 0
+    },
+    "aurel": {
+     "start": [
+      0.5,
+      -2.6,
+      85.5
+     ],
+     "end": [
+      0.2,
+      -2.6,
+      88.5
+     ],
+     "yawDeg": 120
+    },
+    "lucien": {
+     "start": [
+      0.9,
+      -2.1,
+      74.0
+     ],
+     "end": [
+      0.8,
+      -2.4,
+      80.0
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      1.15,
+      -2.6,
+      84.9
+     ],
+     "end": [
+      1.05,
+      -2.6,
+      87.4
+     ],
+     "yawDeg": 10
+    }
+   },
+   "camera": {
+    "script": "Slow orbit",
+    "subject": "A",
+    "distance": 5.6,
+    "azimuthDeg": 235,
+    "heightAboveGround": 2.3,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B25",
+   "beat": 25,
+   "frames": [
+    2207,
+    2298
+   ],
+   "startTime": 91.917,
+   "duration": 3.833,
+   "location": "First Gate chamber",
+   "purpose": "Mira asks whether Lucien could alter every name.",
+   "performance": "She studies the inscriptions.",
+   "dialogue": "MIRA: \u201cCan he change every name?\u201d AUREL: \u201cIf he defines the oath.\u201d",
+   "continuity": "Mira remains practical, not omniscient.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.5,
+      -2.6,
+      87.0
+     ],
+     "end": [
+      1.3,
+      -2.6,
+      87.8
+     ],
+     "yawDeg": 10
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      86.8
+     ],
+     "end": [
+      2.0,
+      -2.6,
+      88.2
+     ],
+     "yawDeg": -30
+    },
+    "aurel": {
+     "start": [
+      0.2,
+      -2.6,
+      88.5
+     ],
+     "end": [
+      0.6,
+      -2.6,
+      89.0
+     ],
+     "yawDeg": 140
+    },
+    "lucien": {
+     "start": [
+      0.8,
+      -2.4,
+      80.0
+     ],
+     "end": [
+      0.8,
+      -2.5,
+      82.0
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      1.05,
+      -2.6,
+      87.4
+     ],
+     "end": [
+      0.9,
+      -2.6,
+      88.1
+     ],
+     "yawDeg": 10
+    }
+   },
+   "camera": {
+    "script": "Close Mira",
+    "subject": "M",
+    "distance": 2.5,
+    "azimuthDeg": 225,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B26",
+   "beat": 26,
+   "frames": [
+    2299,
+    2390
+   ],
+   "startTime": 95.75,
+   "duration": 3.833,
+   "location": "Central recess",
+   "purpose": "Aurel asks Kael to place the crescent key in the recess, warning he cannot command the Gate.",
+   "performance": "Kael reaches slowly, uncertain.",
+   "dialogue": "AUREL: \u201cYou may open the way. You cannot command it.\u201d",
+   "continuity": "Key is the same recovered object.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.3,
+      -2.6,
+      87.8
+     ],
+     "end": [
+      0.55,
+      -2.6,
+      91.2
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      2.0,
+      -2.6,
+      88.2
+     ],
+     "end": [
+      2.1,
+      -2.6,
+      89.8
+     ],
+     "yawDeg": -20
+    },
+    "aurel": {
+     "start": [
+      0.6,
+      -2.6,
+      89.0
+     ],
+     "end": [
+      1.4,
+      -2.6,
+      90.6
+     ],
+     "yawDeg": -60
+    },
+    "lucien": {
+     "start": [
+      0.8,
+      -2.5,
+      82.0
+     ],
+     "end": [
+      0.7,
+      -2.6,
+      84.5
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      0.9,
+      -2.6,
+      88.1
+     ],
+     "end": [
+      0.15,
+      -2.6,
+      90.9
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Macro push-in",
+    "subject": "LOCK",
+    "distance": 2.6,
+    "azimuthDeg": 190,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.05,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B27",
+   "beat": 27,
+   "frames": [
+    2391,
+    2482
+   ],
+   "startTime": 99.583,
+   "duration": 3.833,
+   "location": "Central recess",
+   "purpose": "Kael places the key; pale-blue ancient lines illuminate through the stone.",
+   "performance": "He withdraws his hand; no energy enters him.",
+   "dialogue": "[SFX: deep stone lock turns.]",
+   "continuity": "Only Gate emits pale-blue light.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.55,
+      -2.6,
+      91.2
+     ],
+     "end": [
+      0.45,
+      -2.6,
+      91.35
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      2.1,
+      -2.6,
+      89.8
+     ],
+     "end": [
+      2.1,
+      -2.6,
+      89.8
+     ],
+     "yawDeg": -20
+    },
+    "aurel": {
+     "start": [
+      1.4,
+      -2.6,
+      90.6
+     ],
+     "end": [
+      1.4,
+      -2.6,
+      90.6
+     ],
+     "yawDeg": -60
+    },
+    "lucien": {
+     "start": [
+      0.7,
+      -2.6,
+      84.5
+     ],
+     "end": [
+      0.7,
+      -2.6,
+      85.5
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      0.15,
+      -2.6,
+      90.9
+     ],
+     "end": [
+      0.1,
+      -2.6,
+      91.0
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Insert then wide",
+    "subject": "LOCK",
+    "distance": 3.4,
+    "azimuthDeg": 205,
+    "heightAboveGround": 1.9,
+    "targetHeight": 1.1,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B28",
+   "beat": 28,
+   "frames": [
+    2483,
+    2574
+   ],
+   "startTime": 103.417,
+   "duration": 3.833,
+   "location": "Gate front",
+   "purpose": "The Gate opens a seam, revealing an archive of names and ordinary memories, not a throne.",
+   "performance": "Mira covers her mouth; Aurel closes her eyes.",
+   "dialogue": "KAEL: \u201cThat is all?\u201d AUREL: \u201cThat is everything they buried.\u201d",
+   "continuity": "Reveal Gate's true purpose: remembrance.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.45,
+      -2.6,
+      91.35
+     ],
+     "end": [
+      0.9,
+      -2.6,
+      90.8
+     ],
+     "yawDeg": 15
+    },
+    "mira": {
+     "start": [
+      2.1,
+      -2.6,
+      89.8
+     ],
+     "end": [
+      1.9,
+      -2.6,
+      90.2
+     ],
+     "yawDeg": -15
+    },
+    "aurel": {
+     "start": [
+      1.4,
+      -2.6,
+      90.6
+     ],
+     "end": [
+      1.35,
+      -2.6,
+      90.9
+     ],
+     "yawDeg": -40
+    },
+    "lucien": {
+     "start": [
+      0.7,
+      -2.6,
+      85.5
+     ],
+     "end": [
+      0.7,
+      -2.6,
+      86.5
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      0.1,
+      -2.6,
+      91.0
+     ],
+     "end": [
+      0.4,
+      -2.6,
+      91.0
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Symmetrical static frame",
+    "subject": "GATE",
+    "distance": 7.6,
+    "azimuthDeg": 180,
+    "heightAboveGround": 2.4,
+    "targetHeight": 1.7,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B29",
+   "beat": 29,
+   "frames": [
+    2575,
+    2666
+   ],
+   "startTime": 107.25,
+   "duration": 3.833,
+   "location": "Archive interior",
+   "purpose": "Memory alcoves show families sharing bread, neighbours rebuilding, a healer caring for a child.",
+   "performance": "Kael recognises ordinary acts of protection.",
+   "dialogue": "AUREL: \u201cThe kingdom was held by what people did for one another.\u201d",
+   "continuity": "Use anonymous peaceful tableaux.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.9,
+      -2.6,
+      90.8
+     ],
+     "end": [
+      0.6,
+      -2.6,
+      95.0
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      1.9,
+      -2.6,
+      90.2
+     ],
+     "end": [
+      1.3,
+      -2.6,
+      94.2
+     ],
+     "yawDeg": -10
+    },
+    "aurel": {
+     "start": [
+      1.35,
+      -2.6,
+      90.9
+     ],
+     "end": [
+      0.0,
+      -2.6,
+      95.8
+     ],
+     "yawDeg": 10
+    },
+    "lucien": {
+     "start": [
+      0.7,
+      -2.6,
+      86.5
+     ],
+     "end": [
+      0.7,
+      -2.6,
+      88.5
+     ],
+     "yawDeg": 5
+    },
+    "fox": {
+     "start": [
+      0.4,
+      -2.6,
+      91.0
+     ],
+     "end": [
+      0.15,
+      -2.6,
+      94.8
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Slow dolly through doorway",
+    "subject": "K",
+    "distance": 4.8,
+    "azimuthDeg": 185,
+    "heightAboveGround": 2.0,
+    "targetHeight": 1.2,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B30",
+   "beat": 30,
+   "frames": [
+    2667,
+    2757
+   ],
+   "startTime": 111.083,
+   "duration": 3.792,
+   "location": "Archive wall",
+   "purpose": "Kael sees names of farmers, children, healers and forgotten guardians.",
+   "performance": "He traces the air without touching stone.",
+   "dialogue": "KAEL: \u201cThey were all part of it.\u201d AUREL: \u201cThat was the promise.\u201d",
+   "continuity": "No new named cast members.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.6,
+      -2.6,
+      95.0
+     ],
+     "end": [
+      3.4,
+      -2.6,
+      99.5
+     ],
+     "yawDeg": 80
+    },
+    "mira": {
+     "start": [
+      1.3,
+      -2.6,
+      94.2
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      97.8
+     ],
+     "yawDeg": 40
+    },
+    "aurel": {
+     "start": [
+      0.0,
+      -2.6,
+      95.8
+     ],
+     "end": [
+      2.6,
+      -2.6,
+      99.0
+     ],
+     "yawDeg": 60
+    },
+    "lucien": {
+     "start": [
+      0.7,
+      -2.6,
+      88.5
+     ],
+     "end": [
+      0.6,
+      -2.6,
+      92.8
+     ],
+     "yawDeg": 10
+    },
+    "fox": {
+     "start": [
+      0.15,
+      -2.6,
+      94.8
+     ],
+     "end": [
+      2.9,
+      -2.6,
+      98.9
+     ],
+     "yawDeg": 70
+    }
+   },
+   "camera": {
+    "script": "Insert carved names, rack focus",
+    "subject": "K",
+    "distance": 3.2,
+    "azimuthDeg": 250,
+    "heightAboveGround": 1.85,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B31",
+   "beat": 31,
+   "frames": [
+    2758,
+    2849
+   ],
+   "startTime": 114.875,
+   "duration": 3.833,
+   "location": "Archive interior",
+   "purpose": "Aurel says there is no chosen bloodline; the witness is whoever chooses to protect.",
+   "performance": "She opens both empty palms.",
+   "dialogue": "AUREL: \u201cOnly a choice, made again and again.\u201d",
+   "continuity": "Destiny is ethical, not genetic.",
+   "characters": {
+    "kael": {
+     "start": [
+      3.4,
+      -2.6,
+      99.5
+     ],
+     "end": [
+      2.9,
+      -2.6,
+      99.8
+     ],
+     "yawDeg": -95
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      97.8
+     ],
+     "end": [
+      2.5,
+      -2.6,
+      98.6
+     ],
+     "yawDeg": -60
+    },
+    "aurel": {
+     "start": [
+      2.6,
+      -2.6,
+      99.0
+     ],
+     "end": [
+      1.8,
+      -2.6,
+      100.5
+     ],
+     "yawDeg": 170
+    },
+    "lucien": {
+     "start": [
+      0.6,
+      -2.6,
+      92.8
+     ],
+     "end": [
+      0.6,
+      -2.6,
+      93.2
+     ],
+     "yawDeg": 10
+    },
+    "fox": {
+     "start": [
+      2.9,
+      -2.6,
+      98.9
+     ],
+     "end": [
+      2.4,
+      -2.6,
+      99.6
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Slow push on Aurel",
+    "subject": "A",
+    "distance": 3.0,
+    "azimuthDeg": 95,
+    "heightAboveGround": 1.75,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B32",
+   "beat": 32,
+   "frames": [
+    2850,
+    2941
+   ],
+   "startTime": 118.708,
+   "duration": 3.833,
+   "location": "Archive interior",
+   "purpose": "Mira asks what happens if Kael refuses; Aurel says refusal is allowed, but Lucien may claim the Gate's meaning.",
+   "performance": "Kael considers without pressure.",
+   "dialogue": "AUREL: \u201cA promise without freedom is only another chain.\u201d",
+   "continuity": "Kael retains agency.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.9,
+      -2.6,
+      99.8
+     ],
+     "end": [
+      3.0,
+      -2.6,
+      99.6
+     ],
+     "yawDeg": 95
+    },
+    "mira": {
+     "start": [
+      2.5,
+      -2.6,
+      98.6
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      99.2
+     ],
+     "yawDeg": -80
+    },
+    "aurel": {
+     "start": [
+      1.8,
+      -2.6,
+      100.5
+     ],
+     "end": [
+      1.7,
+      -2.6,
+      100.4
+     ],
+     "yawDeg": 165
+    },
+    "lucien": {
+     "start": [
+      0.6,
+      -2.6,
+      93.2
+     ],
+     "end": [
+      0.5,
+      -2.6,
+      93.8
+     ],
+     "yawDeg": 10
+    },
+    "fox": {
+     "start": [
+      2.4,
+      -2.6,
+      99.6
+     ],
+     "end": [
+      2.45,
+      -2.6,
+      99.4
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Intimate two-shot",
+    "subject": "M",
+    "distance": 3.0,
+    "azimuthDeg": 190,
+    "heightAboveGround": 1.75,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B33",
+   "beat": 33,
+   "frames": [
+    2942,
+    3033
+   ],
+   "startTime": 122.542,
+   "duration": 3.833,
+   "location": "Archive entrance",
+   "purpose": "Lucien reaches the chamber; violet pressure pushes against the Gate while pale-blue lines resist.",
+   "performance": "He is breathing hard; Kael stands between him and the archive.",
+   "dialogue": "LUCIEN: \u201cYou opened it for me.\u201d KAEL: \u201cI opened it so truth could be seen.\u201d",
+   "continuity": "No costume or injury changes.",
+   "characters": {
+    "kael": {
+     "start": [
+      3.0,
+      -2.6,
+      99.6
+     ],
+     "end": [
+      1.2,
+      -2.6,
+      96.8
+     ],
+     "yawDeg": 185
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      99.2
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      98.0
+     ],
+     "yawDeg": 180
+    },
+    "aurel": {
+     "start": [
+      1.7,
+      -2.6,
+      100.4
+     ],
+     "end": [
+      1.6,
+      -2.6,
+      99.5
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.5,
+      -2.6,
+      93.8
+     ],
+     "end": [
+      0.3,
+      -2.6,
+      94.8
+     ],
+     "yawDeg": 0
+    },
+    "fox": {
+     "start": [
+      2.45,
+      -2.6,
+      99.4
+     ],
+     "end": [
+      0.8,
+      -2.6,
+      97.3
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Telephoto push",
+    "subject": "L",
+    "distance": 5.4,
+    "azimuthDeg": 155,
+    "heightAboveGround": 2.0,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B34",
+   "beat": 34,
+   "frames": [
+    3034,
+    3125
+   ],
+   "startTime": 126.375,
+   "duration": 3.833,
+   "location": "Archive threshold",
+   "purpose": "Lucien offers Kael status and power if he helps control the Gate; Kael refuses.",
+   "performance": "Kael steps away from the offer and beside the fox.",
+   "dialogue": "LUCIEN: \u201cNo one will call you powerless.\u201d KAEL: \u201cI don't need them to fear me.\u201d",
+   "continuity": "No heroic power pose.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.2,
+      -2.6,
+      96.8
+     ],
+     "end": [
+      1.15,
+      -2.6,
+      96.6
+     ],
+     "yawDeg": 190
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      98.0
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      98.0
+     ],
+     "yawDeg": 180
+    },
+    "aurel": {
+     "start": [
+      1.6,
+      -2.6,
+      99.5
+     ],
+     "end": [
+      1.6,
+      -2.6,
+      99.3
+     ],
+     "yawDeg": 180
+    },
+    "lucien": {
+     "start": [
+      0.3,
+      -2.6,
+      94.8
+     ],
+     "end": [
+      0.4,
+      -2.6,
+      95.6
+     ],
+     "yawDeg": 10
+    },
+    "fox": {
+     "start": [
+      0.8,
+      -2.6,
+      97.3
+     ],
+     "end": [
+      0.75,
+      -2.6,
+      97.0
+     ],
+     "yawDeg": 185
+    }
+   },
+   "camera": {
+    "script": "Slow push-in",
+    "subject": "K",
+    "distance": 3.6,
+    "azimuthDeg": 225,
+    "heightAboveGround": 1.85,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B35",
+   "beat": 35,
+   "frames": [
+    3126,
+    3217
+   ],
+   "startTime": 130.208,
+   "duration": 3.833,
+   "location": "Archive threshold",
+   "purpose": "Lucien attacks the carved names with violet force, trying to overwrite them.",
+   "performance": "His composure fractures; spell strains his arm.",
+   "dialogue": "LUCIEN: \u201cThen the old promise dies with you!\u201d",
+   "continuity": "Violet threatens archive, not people.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.15,
+      -2.6,
+      96.6
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      97.8
+     ],
+     "yawDeg": 120
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      98.0
+     ],
+     "end": [
+      2.7,
+      -2.6,
+      98.4
+     ],
+     "yawDeg": 90
+    },
+    "aurel": {
+     "start": [
+      1.6,
+      -2.6,
+      99.3
+     ],
+     "end": [
+      1.9,
+      -2.6,
+      99.3
+     ],
+     "yawDeg": 170
+    },
+    "lucien": {
+     "start": [
+      0.4,
+      -2.6,
+      95.6
+     ],
+     "end": [
+      1.0,
+      -2.6,
+      96.2
+     ],
+     "yawDeg": 55
+    },
+    "fox": {
+     "start": [
+      0.75,
+      -2.6,
+      97.0
+     ],
+     "end": [
+      1.8,
+      -2.6,
+      97.9
+     ],
+     "yawDeg": 120
+    }
+   },
+   "camera": {
+    "script": "Close Lucien",
+    "subject": "L",
+    "distance": 3.0,
+    "azimuthDeg": 145,
+    "heightAboveGround": 1.7,
+    "targetHeight": 1.35,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B36",
+   "beat": 36,
+   "frames": [
+    3218,
+    3309
+   ],
+   "startTime": 134.042,
+   "duration": 3.833,
+   "location": "Archive wall",
+   "purpose": "Kael shields a child's memory alcove with his body and cloak; Mira joins him.",
+   "performance": "Kael refuses to move despite Mira's warning.",
+   "dialogue": "MIRA: \u201cMove!\u201d KAEL: \u201cNot this one.\u201d",
+   "continuity": "His action is physical, not magically effective.",
+   "characters": {
+    "kael": {
+     "start": [
+      2.2,
+      -2.6,
+      97.8
+     ],
+     "end": [
+      4.3,
+      -2.6,
+      98.6
+     ],
+     "yawDeg": 85
+    },
+    "mira": {
+     "start": [
+      2.7,
+      -2.6,
+      98.4
+     ],
+     "end": [
+      3.9,
+      -2.6,
+      98.0
+     ],
+     "yawDeg": 80
+    },
+    "aurel": {
+     "start": [
+      1.9,
+      -2.6,
+      99.3
+     ],
+     "end": [
+      1.9,
+      -2.6,
+      99.2
+     ],
+     "yawDeg": 170
+    },
+    "lucien": {
+     "start": [
+      1.0,
+      -2.6,
+      96.2
+     ],
+     "end": [
+      1.4,
+      -2.6,
+      96.6
+     ],
+     "yawDeg": 60
+    },
+    "fox": {
+     "start": [
+      1.8,
+      -2.6,
+      97.9
+     ],
+     "end": [
+      3.7,
+      -2.6,
+      98.8
+     ],
+     "yawDeg": 85
+    }
+   },
+   "camera": {
+    "script": "Low tracking",
+    "subject": "K",
+    "distance": 4.2,
+    "azimuthDeg": 240,
+    "heightAboveGround": 1.6,
+    "targetHeight": 1.1,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B37",
+   "beat": 37,
+   "frames": [
+    3310,
+    3401
+   ],
+   "startTime": 137.875,
+   "duration": 3.833,
+   "location": "Archive floor",
+   "purpose": "Fox presses its bandaged paw beside Kael's hand; its small pale-blue markings pulse once.",
+   "performance": "Kael looks down; fox looks toward the names.",
+   "dialogue": "AUREL: \u201cThe witness is not alone.\u201d",
+   "continuity": "Fox pulse modest; no power-up for Kael.",
+   "characters": {
+    "kael": {
+     "start": [
+      4.3,
+      -2.6,
+      98.6
+     ],
+     "end": [
+      4.15,
+      -2.6,
+      98.5
+     ],
+     "yawDeg": 70
+    },
+    "mira": {
+     "start": [
+      3.9,
+      -2.6,
+      98.0
+     ],
+     "end": [
+      3.85,
+      -2.6,
+      97.9
+     ],
+     "yawDeg": 80
+    },
+    "aurel": {
+     "start": [
+      1.9,
+      -2.6,
+      99.2
+     ],
+     "end": [
+      1.9,
+      -2.6,
+      99.1
+     ],
+     "yawDeg": 170
+    },
+    "lucien": {
+     "start": [
+      1.4,
+      -2.6,
+      96.6
+     ],
+     "end": [
+      1.45,
+      -2.6,
+      96.7
+     ],
+     "yawDeg": 55
+    },
+    "fox": {
+     "start": [
+      3.7,
+      -2.6,
+      98.8
+     ],
+     "end": [
+      3.75,
+      -2.6,
+      98.75
+     ],
+     "yawDeg": 80
+    }
+   },
+   "camera": {
+    "script": "Tilt down to fox",
+    "subject": "F",
+    "distance": 2.8,
+    "azimuthDeg": 235,
+    "heightAboveGround": 1.15,
+    "targetHeight": 0.6,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B38",
+   "beat": 38,
+   "frames": [
+    3402,
+    3493
+   ],
+   "startTime": 141.708,
+   "duration": 3.833,
+   "location": "Archive threshold",
+   "purpose": "Aurel recites the original oath; every name illuminates and Lucien's spell unravels.",
+   "performance": "Aurel stands tall; Lucien struggles.",
+   "dialogue": "AUREL: \u201cNo life is property. No name belongs to a crown. We protect because we choose.\u201d",
+   "continuity": "Oath is spoken, not an attack spell.",
+   "characters": {
+    "kael": {
+     "start": [
+      4.15,
+      -2.6,
+      98.5
+     ],
+     "end": [
+      3.9,
+      -2.6,
+      98.4
+     ],
+     "yawDeg": -110
+    },
+    "mira": {
+     "start": [
+      3.85,
+      -2.6,
+      97.9
+     ],
+     "end": [
+      3.5,
+      -2.6,
+      97.9
+     ],
+     "yawDeg": -100
+    },
+    "aurel": {
+     "start": [
+      1.9,
+      -2.6,
+      99.1
+     ],
+     "end": [
+      2.0,
+      -2.6,
+      97.8
+     ],
+     "yawDeg": 190
+    },
+    "lucien": {
+     "start": [
+      1.45,
+      -2.6,
+      96.7
+     ],
+     "end": [
+      1.5,
+      -2.6,
+      96.8
+     ],
+     "yawDeg": 45
+    },
+    "fox": {
+     "start": [
+      3.75,
+      -2.6,
+      98.75
+     ],
+     "end": [
+      3.55,
+      -2.6,
+      98.6
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Crane up",
+    "subject": "A",
+    "distance": 6.2,
+    "azimuthDeg": 185,
+    "heightAboveGround": 2.8,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B39",
+   "beat": 39,
+   "frames": [
+    3494,
+    3585
+   ],
+   "startTime": 145.542,
+   "duration": 3.833,
+   "location": "Archive threshold",
+   "purpose": "Lucien's gemstone dims; he drops to one knee, confronted by the names he tried to erase.",
+   "performance": "Shame appears briefly, then pride returns.",
+   "dialogue": "LUCIEN: \u201cThey will still choose someone stronger.\u201d",
+   "continuity": "Defeated in confrontation; final fate remains.",
+   "characters": {
+    "kael": {
+     "start": [
+      3.9,
+      -2.6,
+      98.4
+     ],
+     "end": [
+      3.4,
+      -2.6,
+      97.6
+     ],
+     "yawDeg": -120
+    },
+    "mira": {
+     "start": [
+      3.5,
+      -2.6,
+      97.9
+     ],
+     "end": [
+      3.1,
+      -2.6,
+      97.2
+     ],
+     "yawDeg": -110
+    },
+    "aurel": {
+     "start": [
+      2.0,
+      -2.6,
+      97.8
+     ],
+     "end": [
+      1.9,
+      -2.6,
+      97.4
+     ],
+     "yawDeg": 185
+    },
+    "lucien": {
+     "start": [
+      1.5,
+      -2.6,
+      96.8
+     ],
+     "end": [
+      1.55,
+      -2.6,
+      96.9
+     ],
+     "yawDeg": 40
+    },
+    "fox": {
+     "start": [
+      3.55,
+      -2.6,
+      98.6
+     ],
+     "end": [
+      3.0,
+      -2.6,
+      97.8
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Slow push on Lucien",
+    "subject": "L",
+    "distance": 3.2,
+    "azimuthDeg": 150,
+    "heightAboveGround": 1.6,
+    "targetHeight": 1.1,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B40",
+   "beat": 40,
+   "frames": [
+    3586,
+    3677
+   ],
+   "startTime": 149.375,
+   "duration": 3.833,
+   "location": "Archive interior",
+   "purpose": "Kael says strength is not ownership; Aurel says the names can be remembered.",
+   "performance": "Kael speaks without triumph.",
+   "dialogue": "KAEL: \u201cYou can be strong and still be wrong.\u201d",
+   "continuity": "Quiet victory, no celebration.",
+   "characters": {
+    "kael": {
+     "start": [
+      3.4,
+      -2.6,
+      97.6
+     ],
+     "end": [
+      1.8,
+      -2.6,
+      95.2
+     ],
+     "yawDeg": -60
+    },
+    "mira": {
+     "start": [
+      3.1,
+      -2.6,
+      97.2
+     ],
+     "end": [
+      2.5,
+      -2.6,
+      94.8
+     ],
+     "yawDeg": -40
+    },
+    "aurel": {
+     "start": [
+      1.9,
+      -2.6,
+      97.4
+     ],
+     "end": [
+      1.1,
+      -2.6,
+      95.5
+     ],
+     "yawDeg": 150
+    },
+    "lucien": {
+     "start": [
+      1.55,
+      -2.6,
+      96.9
+     ],
+     "end": [
+      1.5,
+      -2.6,
+      96.6
+     ],
+     "yawDeg": 35
+    },
+    "fox": {
+     "start": [
+      3.0,
+      -2.6,
+      97.8
+     ],
+     "end": [
+      1.45,
+      -2.6,
+      95.8
+     ],
+     "yawDeg": 180
+    }
+   },
+   "camera": {
+    "script": "Two-shot Kael and Aurel",
+    "subject": "K",
+    "distance": 3.4,
+    "azimuthDeg": 235,
+    "heightAboveGround": 1.8,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B41",
+   "beat": 41,
+   "frames": [
+    3678,
+    3769
+   ],
+   "startTime": 153.208,
+   "duration": 3.833,
+   "location": "Archive lock",
+   "purpose": "Aurel reveals the key can keep the archive open to all, or close it forever; Kael must choose.",
+   "performance": "Kael studies the key and the names.",
+   "dialogue": "AUREL: \u201cThe last choice is yours.\u201d",
+   "continuity": "Do not turn key yet.",
+   "characters": {
+    "kael": {
+     "start": [
+      1.8,
+      -2.6,
+      95.2
+     ],
+     "end": [
+      0.55,
+      -2.6,
+      91.4
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      2.5,
+      -2.6,
+      94.8
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      90.0
+     ],
+     "yawDeg": -25
+    },
+    "aurel": {
+     "start": [
+      1.1,
+      -2.6,
+      95.5
+     ],
+     "end": [
+      1.5,
+      -2.6,
+      90.8
+     ],
+     "yawDeg": -55
+    },
+    "lucien": {
+     "start": [
+      1.5,
+      -2.6,
+      96.6
+     ],
+     "end": [
+      -1.8,
+      -2.6,
+      89.8
+     ],
+     "yawDeg": 20
+    },
+    "fox": {
+     "start": [
+      1.45,
+      -2.6,
+      95.8
+     ],
+     "end": [
+      0.1,
+      -2.6,
+      91.0
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Macro on key",
+    "subject": "LOCK",
+    "distance": 1.9,
+    "azimuthDeg": 188,
+    "heightAboveGround": 1.35,
+    "targetHeight": 1.05,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B42",
+   "beat": 42,
+   "frames": [
+    3770,
+    3860
+   ],
+   "startTime": 157.042,
+   "duration": 3.792,
+   "location": "Archive interior",
+   "purpose": "Mira says the choice must be his, not made for praise, fear or guilt.",
+   "performance": "She offers support without instruction.",
+   "dialogue": "MIRA: \u201cWhatever you choose, let it be yours.\u201d",
+   "continuity": "Mira remains supportive, not controlling.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.55,
+      -2.6,
+      91.4
+     ],
+     "end": [
+      0.7,
+      -2.6,
+      91.2
+     ],
+     "yawDeg": 60
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      90.0
+     ],
+     "end": [
+      1.6,
+      -2.6,
+      90.9
+     ],
+     "yawDeg": -70
+    },
+    "aurel": {
+     "start": [
+      1.5,
+      -2.6,
+      90.8
+     ],
+     "end": [
+      1.9,
+      -2.6,
+      90.2
+     ],
+     "yawDeg": -40
+    },
+    "lucien": {
+     "start": [
+      -1.8,
+      -2.6,
+      89.8
+     ],
+     "end": [
+      -1.8,
+      -2.6,
+      89.9
+     ],
+     "yawDeg": 20
+    },
+    "fox": {
+     "start": [
+      0.1,
+      -2.6,
+      91.0
+     ],
+     "end": [
+      0.15,
+      -2.6,
+      91.0
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Intimate Mira/Kael two-shot",
+    "subject": "M",
+    "distance": 3.0,
+    "azimuthDeg": 210,
+    "heightAboveGround": 1.75,
+    "targetHeight": 1.25,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B43",
+   "beat": 43,
+   "frames": [
+    3861,
+    3952
+   ],
+   "startTime": 160.833,
+   "duration": 3.833,
+   "location": "Central lock",
+   "purpose": "Kael chooses to keep the archive open to everyone and owned by no ruler.",
+   "performance": "He turns toward Aurel, calm and certain.",
+   "dialogue": "KAEL: \u201cLeave it open. Let everyone remember. Let no one own it.\u201d",
+   "continuity": "Decision is made; activation saved for finale.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.7,
+      -2.6,
+      91.2
+     ],
+     "end": [
+      0.6,
+      -2.6,
+      91.3
+     ],
+     "yawDeg": 35
+    },
+    "mira": {
+     "start": [
+      1.6,
+      -2.6,
+      90.9
+     ],
+     "end": [
+      1.7,
+      -2.6,
+      90.7
+     ],
+     "yawDeg": -60
+    },
+    "aurel": {
+     "start": [
+      1.9,
+      -2.6,
+      90.2
+     ],
+     "end": [
+      1.6,
+      -2.6,
+      90.5
+     ],
+     "yawDeg": -55
+    },
+    "lucien": {
+     "start": [
+      -1.8,
+      -2.6,
+      89.9
+     ],
+     "end": [
+      -1.8,
+      -2.6,
+      90.0
+     ],
+     "yawDeg": 20
+    },
+    "fox": {
+     "start": [
+      0.15,
+      -2.6,
+      91.0
+     ],
+     "end": [
+      0.1,
+      -2.6,
+      91.05
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Slow push on Kael",
+    "subject": "K",
+    "distance": 2.7,
+    "azimuthDeg": 230,
+    "heightAboveGround": 1.75,
+    "targetHeight": 1.3,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B44",
+   "beat": 44,
+   "frames": [
+    3953,
+    4044
+   ],
+   "startTime": 164.667,
+   "duration": 3.833,
+   "location": "Central lock",
+   "purpose": "Aurel says the oath must be witnessed by all freely; Mira, fox and even Lucien are present.",
+   "performance": "The group forms a loose semicircle.",
+   "dialogue": "AUREL: \u201cThen the oath must be witnessed\u2014not owned.\u201d",
+   "continuity": "Shared-witness mechanism set up.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.6,
+      -2.6,
+      91.3
+     ],
+     "end": [
+      0.5,
+      -2.6,
+      91.35
+     ],
+     "yawDeg": 180
+    },
+    "mira": {
+     "start": [
+      1.7,
+      -2.6,
+      90.7
+     ],
+     "end": [
+      2.3,
+      -2.6,
+      89.9
+     ],
+     "yawDeg": -30
+    },
+    "aurel": {
+     "start": [
+      1.6,
+      -2.6,
+      90.5
+     ],
+     "end": [
+      1.7,
+      -2.6,
+      90.4
+     ],
+     "yawDeg": -50
+    },
+    "lucien": {
+     "start": [
+      -1.8,
+      -2.6,
+      90.0
+     ],
+     "end": [
+      -1.9,
+      -2.6,
+      89.9
+     ],
+     "yawDeg": 25
+    },
+    "fox": {
+     "start": [
+      0.1,
+      -2.6,
+      91.05
+     ],
+     "end": [
+      -0.1,
+      -2.6,
+      90.9
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Wide group composition",
+    "subject": "G",
+    "distance": 6.4,
+    "azimuthDeg": 180,
+    "heightAboveGround": 2.3,
+    "targetHeight": 1.2,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B45",
+   "beat": 45,
+   "frames": [
+    4045,
+    4136
+   ],
+   "startTime": 168.5,
+   "duration": 3.833,
+   "location": "Archive threshold",
+   "purpose": "Lucien asks how history will remember him; Aurel says his next choice is still his.",
+   "performance": "He cannot meet her eyes at first.",
+   "dialogue": "LUCIEN: \u201cWhat will they call me?\u201d AUREL: \u201cThat is still yours to decide.\u201d",
+   "continuity": "No instant redemption.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.5,
+      -2.6,
+      91.35
+     ],
+     "end": [
+      0.5,
+      -2.6,
+      91.35
+     ],
+     "yawDeg": 170
+    },
+    "mira": {
+     "start": [
+      2.3,
+      -2.6,
+      89.9
+     ],
+     "end": [
+      2.2,
+      -2.6,
+      90.0
+     ],
+     "yawDeg": -35
+    },
+    "aurel": {
+     "start": [
+      1.7,
+      -2.6,
+      90.4
+     ],
+     "end": [
+      1.2,
+      -2.6,
+      90.5
+     ],
+     "yawDeg": -95
+    },
+    "lucien": {
+     "start": [
+      -1.9,
+      -2.6,
+      89.9
+     ],
+     "end": [
+      -1.7,
+      -2.6,
+      90.2
+     ],
+     "yawDeg": 55
+    },
+    "fox": {
+     "start": [
+      -0.1,
+      -2.6,
+      90.9
+     ],
+     "end": [
+      -0.1,
+      -2.6,
+      90.95
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Close Lucien",
+    "subject": "L",
+    "distance": 2.8,
+    "azimuthDeg": 140,
+    "heightAboveGround": 1.6,
+    "targetHeight": 1.2,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B46",
+   "beat": 46,
+   "frames": [
+    4137,
+    4228
+   ],
+   "startTime": 172.333,
+   "duration": 3.833,
+   "location": "Central lock",
+   "purpose": "The buried road trembles and outer shutters begin closing; witnesses gather.",
+   "performance": "Kael approaches the lock urgently.",
+   "dialogue": "AUREL: \u201cThe road will seal when the first light passes.\u201d",
+   "continuity": "Urgency carries into Episode 5.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.5,
+      -2.6,
+      91.35
+     ],
+     "end": [
+      0.45,
+      -2.6,
+      91.45
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      2.2,
+      -2.6,
+      90.0
+     ],
+     "end": [
+      2.0,
+      -2.6,
+      90.3
+     ],
+     "yawDeg": -25
+    },
+    "aurel": {
+     "start": [
+      1.2,
+      -2.6,
+      90.5
+     ],
+     "end": [
+      1.35,
+      -2.6,
+      90.7
+     ],
+     "yawDeg": -45
+    },
+    "lucien": {
+     "start": [
+      -1.7,
+      -2.6,
+      90.2
+     ],
+     "end": [
+      -1.55,
+      -2.6,
+      90.4
+     ],
+     "yawDeg": 30
+    },
+    "fox": {
+     "start": [
+      -0.1,
+      -2.6,
+      90.95
+     ],
+     "end": [
+      0.0,
+      -2.6,
+      91.05
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Wide pullback",
+    "subject": "G",
+    "distance": 7.0,
+    "azimuthDeg": 182,
+    "heightAboveGround": 2.6,
+    "targetHeight": 1.2,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  },
+  {
+   "id": "B47",
+   "beat": 47,
+   "frames": [
+    4229,
+    4320
+   ],
+   "startTime": 176.167,
+   "duration": 3.833,
+   "location": "Central lock",
+   "purpose": "Kael inserts the key but does not turn it; witnesses gather behind him.",
+   "performance": "His hand trembles, then steadies.",
+   "dialogue": "KAEL: \u201cThen let them all be part of it.\u201d [MUSIC: unresolved chord.]",
+   "continuity": "End with key inserted but unturned.",
+   "characters": {
+    "kael": {
+     "start": [
+      0.45,
+      -2.6,
+      91.45
+     ],
+     "end": [
+      0.42,
+      -2.6,
+      91.5
+     ],
+     "yawDeg": 0
+    },
+    "mira": {
+     "start": [
+      2.0,
+      -2.6,
+      90.3
+     ],
+     "end": [
+      2.0,
+      -2.6,
+      90.3
+     ],
+     "yawDeg": -25
+    },
+    "aurel": {
+     "start": [
+      1.35,
+      -2.6,
+      90.7
+     ],
+     "end": [
+      1.35,
+      -2.6,
+      90.7
+     ],
+     "yawDeg": -45
+    },
+    "lucien": {
+     "start": [
+      -1.55,
+      -2.6,
+      90.4
+     ],
+     "end": [
+      -1.55,
+      -2.6,
+      90.4
+     ],
+     "yawDeg": 30
+    },
+    "fox": {
+     "start": [
+      0.0,
+      -2.6,
+      91.05
+     ],
+     "end": [
+      0.0,
+      -2.6,
+      91.05
+     ],
+     "yawDeg": 0
+    }
+   },
+   "camera": {
+    "script": "Macro close-up",
+    "subject": "LOCK",
+    "distance": 1.65,
+    "azimuthDeg": 186,
+    "heightAboveGround": 1.3,
+    "targetHeight": 1.05,
+    "move": "glide/push within beat, cut at beat boundary"
+   },
+   "lighting": "dawn beam buried road; pale-blue ancient/guardian/fox/map; violet Lucien only; amber Mira only; Aurel/Kael no aura",
+   "acceptance": [
+    "subject readable in contact still",
+    "no actor/camera penetration (post-resolve 0)",
+    "fox bandage+limp visible",
+    "prop continuity map/key/lantern/charm/token",
+    "subtitle exact, no speaker name"
+   ]
+  }
+ ]
+}
