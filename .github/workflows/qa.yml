@@ -27,9 +27,9 @@ on:
         required: false
         default: "both"
         type: choice
-        options: ["both", "ep01", "ep02"]
+        options: ["both", "ep01", "ep02", "ep03"]
   push:
-    branches: [main, episode-02, episode-02-polish, episode-02-collision-director, episode-02-short-9x16]
+    branches: [main, episode-02, episode-02-polish, episode-02-collision-director, episode-02-short-9x16, episode-03]
     paths:
       - "index.html"
       - "subtitles.srt"
@@ -39,6 +39,10 @@ on:
       - "episode-02/short-subtitles.srt"
       - "episode-02/src/**"
       - "docs/episode-02/**"
+      - "episode-03/index.html"
+      - "episode-03/subtitles.srt"
+      - "episode-03/src/**"
+      - "docs/episode-03/**"
       - "package.json"
       - "qa/**"
       - ".github/workflows/qa.yml"
@@ -62,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        episode: [ep01, ep02]
+        episode: [ep01, ep02, ep03]
     env:
       EPISODE: ${{ matrix.episode }}
     steps:
@@ -76,6 +80,7 @@ jobs:
           case "$EPISODE" in
             ep01) html="index.html" ;;
             ep02) html="episode-02/index.html" ;;
+            ep03) html="episode-03/index.html" ;;
             *) echo "::error::unknown episode '$EPISODE'"; exit 1 ;;
           esac
           if [ -f "$html" ]; then
@@ -112,8 +117,8 @@ jobs:
       # Frame-level QA (ep02 polish): every authored frame sampled.
       # Baseline wave: continue-on-error while metrics are measured;
       # promoted to merge-blocking once fixes land.
-      - name: Frame QA ep02 (4320 frames, contact stills)
-        if: steps.present.outputs.present == 'true' && matrix.episode == 'ep02'
+      - name: Frame QA (4320 frames, contact stills)
+        if: steps.present.outputs.present == 'true' && (matrix.episode == 'ep02' || matrix.episode == 'ep03')
         continue-on-error: true
         timeout-minutes: 20
         run: node qa/frame-qa.mjs qa-output/frame-qa --contact

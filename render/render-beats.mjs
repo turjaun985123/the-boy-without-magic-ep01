@@ -14,10 +14,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const EPISODES = {
   ep01: "index.html",
   ep02: "episode-02/index.html",
+  ep03: "episode-03/index.html",
 };
 const episode = process.env.EPISODE || "ep01";
 if (!EPISODES[episode]) {
-  console.error(`unknown EPISODE '${episode}' (expected ep01 or ep02)`);
+  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02 or ep03)`);
   process.exit(1);
 }
 const here = dirname(fileURLToPath(import.meta.url));
