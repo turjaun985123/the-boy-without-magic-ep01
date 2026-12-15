@@ -4451,23 +4451,31 @@
     var _elaraMats = null;
     function setElaraOpacity(o) {
       if (!_elaraMats) {
+        /* clone every Elara material first: memory fading must never
+           leak into a material shared with the present timeline */
         _elaraMats = [];
+        var cloned = new Map();
         elara.root.traverse(function (c) {
           if (c.material && c.material.opacity !== undefined) {
             var ms = Array.isArray(c.material) ? c.material : [c.material];
-            ms.forEach(function (m) {
-              if (_elaraMats.indexOf(m) < 0) {
-                _elaraMats.push(m);
-                m.userData._op0 = m.opacity; m.userData._tr0 = m.transparent;
+            var out = ms.map(function (m) {
+              if (!cloned.has(m)) {
+                var cm = m.clone();
+                cm.userData._op0 = m.opacity;
+                cm.userData._tr0 = m.transparent;
+                cm.userData._dw0 = m.depthWrite;
+                cloned.set(m, cm); _elaraMats.push(cm);
               }
+              return cloned.get(m);
             });
+            c.material = Array.isArray(c.material) ? out : out[0];
           }
         });
       }
       _elaraMats.forEach(function (m) {
         m.transparent = o < .999 || m.userData._tr0;
         m.opacity = m.userData._op0 * o;
-        m.depthWrite = o > .6;
+        m.depthWrite = o > .999 ? m.userData._dw0 : o > .6;
       });
     }
     function updateEp5(f, pulse) {
