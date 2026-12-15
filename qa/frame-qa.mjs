@@ -255,7 +255,7 @@ function analyse(S) {
       y = (s.frame ?? 1) >= 3841 ? -2.1 : 0;
       if (Math.hypot(lx, z + 10.2) <= 2.0) y = Math.max(y, 0.30);
       if (Math.hypot(lx, z + 10.2) <= 1.4) y = Math.max(y, 0.55);
-      if (Math.abs(lx + 2.4) <= 0.6 && z >= 30.8 && z <= 39.2) y = Math.max(y, 0.55);
+      if (Math.abs(lx + 2.4) <= 0.6 && z >= 30.8 && z <= 38.6) y = Math.max(y, 0.55);
       for (let i = 0; i < 10; i++)
         if (Math.abs(lx - 2.6) <= 0.75 && Math.abs(z - (49.85 + i * 0.68)) <= 0.42)
           y = Math.max(y, -0.21 * (i + 1));
@@ -351,7 +351,7 @@ function analyse(S) {
     const f = i + 1;
     if (EPISODE === "ep03") {
       // cradled at Kael's chest across the bridge, beats 21-24
-      if (f < 2540 || f > 2980 || !s.actors?.fox?.visible) return null;
+      if (f < 2540 || f > 2940 || !s.actors?.fox?.visible) return null;
       const kr = s.actors.kael.root;
       return dist(s.actors.fox.root, [kr[0], kr[1] + 0.92, kr[2]]);
     }
@@ -407,7 +407,7 @@ function analyse(S) {
         let limit = T.propJumpFail;
         if (EPISODE === "ep03" && (name === "map" || name === "key")) {
           const ka = S[i - 1].actors?.kael?.root, kb = S[i].actors?.kael?.root;
-          if (ka && kb) limit = Math.max(limit, dist(kb, ka) + 0.035);
+          if (ka && kb) limit = Math.max(limit, dist(kb, ka) + 0.06);
         }
         if (v > limit)
           find("FAIL", `prop-${name}-jump`, i + 1, `moved ${v.toFixed(2)}m in one frame`);

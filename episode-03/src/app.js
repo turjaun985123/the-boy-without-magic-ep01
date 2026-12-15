@@ -4176,7 +4176,6 @@
 
       /* ---- west escape corridor (x -7.6..-5.0, z -11..5) ---- */
       var innerWall = box(ep3.corridor, .45, 5.2, 13.5, stoneDarkMat, -5.05, 2.6, -2.4);
-      box(ep3.corridor, .5, 5.6, 2.2, stoneMat, -5.05, 2.8, 5.6);
       for (var bz = -10; bz <= 4; bz += 2.8)
         box(ep3.corridor, 2.9, .34, .42, woodDarkMat, -6.3, 3.35, bz);
       /* the low beam Kael ducks under (beat 7) */
@@ -4195,8 +4194,8 @@
       /* portal where the corridor pierces the chamber facade */
       var portal = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 3.1),
         new THREE.MeshBasicMaterial({ color: 0x05080f }));
-      portal.position.set(-6.2, 1.55, -1.62); ep3.corridor.add(portal);
-      var portal2 = portal.clone(); portal2.position.z = -1.98;
+      portal.position.set(-6.2, 1.55, -1.44); ep3.corridor.add(portal);
+      var portal2 = portal.clone(); portal2.position.z = -2.16;
       portal2.rotation.y = Math.PI; ep3.corridor.add(portal2);
       box(ep3.corridor, .22, 3.3, .5, stoneMat, -7.08, 1.65, -1.8);
       box(ep3.corridor, .22, 3.3, .5, stoneMat, -5.32, 1.65, -1.8);
@@ -4879,11 +4878,18 @@
       arm(rig.armL, p.lF - swing, p.lD, p.armLY == null ? -10 : p.armLY, 1,
         p.curlL, p.spreadL == null ? .3 : p.spreadL, p.wristL);
       /* legs: a real stride with lift, one knee down, or both */
-      var sR = Math.sin(phase), sL = Math.sin(phase + Math.PI);
-      /* heel-toe: foot lifts only in swing, plants flat in stance */
-      var liftR = Math.pow(Math.max(0, Math.cos(phase)), 1.6), liftL = Math.pow(Math.max(0, -Math.cos(phase)), 1.6);
-      var standR = [.15 + sR * .34 * walk * GAIT[0], .878 - liftR * .13 * walk];
-      var standL = [-.16 + sL * .34 * walk * GAIT[0], .878 - liftL * .13 * walk];
+      /* Ep3 shaped gait: stance foot travels backward linearly at
+         root speed (no skate), swing foot returns with a smooth lift */
+      function gaitFoot(ph) {
+        var t = ((ph % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / Math.PI;
+        if (t < 1) return { z: 1 - 2 * t, lift: 0 };
+        var u = t - 1, sm = u * u * (3 - 2 * u);
+        return { z: -1 + 2 * sm, lift: Math.pow(Math.sin(u * Math.PI), 1.5) };
+      }
+      var fR = gaitFoot(phase), fL = gaitFoot(phase + Math.PI);
+      var liftR = fR.lift, liftL = fL.lift;
+      var standR = [.15 + fR.z * .36 * walk * GAIT[0], .878 - liftR * .11 * walk];
+      var standL = [-.16 + fL.z * .36 * walk * GAIT[0], .878 - liftL * .11 * walk];
       function blend(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
       var legR = blend(blend(standR, [-.36, .42], kneel), [-.34, .37], knees);
       var legL = blend(blend(standL, [.3, .43], kneel), [-.27, .37], knees);
@@ -4921,7 +4927,7 @@
       { beat: 33, frames: [3841, 3960], what: "hand on stair wall" }
     ];
     function poseKaelG(f, p) {
-      var g = gaitAt(kaelDist, f, .35);
+      var g = gaitAt(kaelDist, f, .40);
       p.phase = g.phase;
       p.walk = g.amp * (1 - (p.kneel || 0)) * (1 - (p.knees || 0) * .7);
       window.__bwmEffWalk = p.walk;
@@ -4988,7 +4994,7 @@
 
 
     function poseMiraG(f, p) {
-      var g3 = gaitAt(miraDist, f, .34); p.phase = g3.phase;
+      var g3 = gaitAt(miraDist, f, .39); p.phase = g3.phase;
       p.walk = g3.amp * (1 - (p.kneel || 0)) * (1 - (p.knees || 0) * .7);
       window.__bwmEffWalkM = p.walk;
       poseBody(f, mira, p, { chestX: 1.02, chestZ: .74, breath: 4.0, phase: 2.4 });
@@ -5036,7 +5042,7 @@
       [840, { x: DX - 6.0, z: 3.4, yaw: 6, lean: .22, headX: .08 }],
       [900, { x: DX - 4.6, z: 6.8, yaw: 38, lean: .12, headX: -.14, gaze: -4, gait: "cautious", armSwing: .7, sad: .5, tear: .2 }],
       [960, { x: DX - 2.7, z: 9.4, yaw: 52, lean: .06, headX: -.2, headY: 18, wide: 1.1, browL: .5, sad: .4 }],
-      [1020, { x: DX - 2.25, z: 10.4, yaw: 24, headX: .34, gaze: 5, rF: .42, rD: .24, lF: .42, lD: .24, contact: .7, armRY: 24, armLY: -24 }],
+      [1020, { x: DX - 1.6, z: 10.5, yaw: 24, headX: .34, gaze: 5, rF: .42, rD: .24, lF: .42, lD: .24, contact: .7, armRY: 24, armLY: -24 }],
       [1080, { headX: .2, rF: .3, rD: .38, lF: .3, lD: .38, contact: .55, sad: .35 }],
       [1140, { yaw: 78, headY: 22, pupil: 5, wide: 1.16, browL: .9, lean: .1, rF: .18, rD: .46, lF: .18, lD: .46, contact: .3 }],
       [1200, { yaw: 64, headY: 8, headX: .02 }],
@@ -5202,14 +5208,14 @@
       [480, { lie: .55, tremble: .8, eyeOpen: .8 }],
       [545, { lie: .2, sit: .4, ear: .85, headY: -38, tremble: .6, eyeOpen: 1 }],
       [600, { x: DX - 1.5, z: -8.2, yaw: -70, sit: .15, lie: 0, ear: .7 }],
-      [665, { x: DX - 3.9, z: -9.35, yaw: -96, walk: 1, tremble: .45 }],
-      [700, { x: DX - 5.95, z: -10.35, yaw: -130, walk: 1 }],
-      [720, { x: DX - 6.45, z: -8.3, yaw: -6, walk: 1, ear: .8 }],
+      [665, { x: DX - 3.9, z: -8.6, yaw: -92, walk: 1, tremble: .45 }],
+      [700, { x: DX - 6.3, z: -8.5, yaw: -60, walk: 1 }],
+      [720, { x: DX - 6.45, z: -7.6, yaw: -8, walk: 1, ear: .8 }],
       [780, { x: DX - 6.45, z: -3.2, yaw: 0, walk: 1, tremble: .55 }],
       [840, { x: DX - 6.35, z: 2.7, yaw: 4, walk: 1 }],
       [905, { x: DX - 5.0, z: 6.2, yaw: 36, walk: 1, tremble: .35, ear: .5 }],
       [960, { x: DX - 3.25, z: 8.9, yaw: 58, sit: .65, walk: 0, headY: 20, tailCurl: .85 }],
-      [1030, { x: DX - 2.85, z: 9.85, yaw: 30, sit: .7, headX: .3, paw: 1.25 }],
+      [1030, { x: DX - 1.95, z: 10.15, yaw: 30, sit: .7, headX: .3, paw: 1.25 }],
       [1080, { sit: .65, headY: -16, ear: .45 }],
       [1150, { x: DX - 2.7, z: 10.15, yaw: 84, sit: .55, ear: .85, headY: 18, tremble: .5 }],
       [1200, { ear: .7, headY: 8 }],
@@ -5282,14 +5288,14 @@
       [600, DX - 1.85, 1.88, -11.3, DX - 2.8, 1.35, -10.0],
       [601, DX - 4.2, 2.05, -5.0, DX - 4.3, 1.25, -8.8],
       [720, DX - 4.45, 1.98, -5.9, DX - 5.5, 1.25, -9.5],
-      [721, DX - 6.9, 1.85, -4.6, DX - 6.2, 1.1, -1.2],
-      [840, DX - 6.85, 1.8, -2.2, DX - 6.05, 1.15, 1.4],
+      [721, DX - 6.9, 1.85, 0.8, DX - 6.2, 1.1, -2.6],
+      [840, DX - 6.85, 1.8, 2.6, DX - 6.05, 1.15, 0.2],
       [841, DX + 0.4, 2.1, 4.6, DX - 4.6, 1.25, 7.4],
       [960, DX + 0.65, 2.0, 5.6, DX - 3.4, 1.25, 9.2],
       [961, DX + 0.6, 1.85, 13.6, DX - 2.3, 1.2, 10.5],
       [1080, DX + 0.35, 1.78, 13.1, DX - 2.25, 1.18, 10.45],
-      [1081, DX + 1.8, 2.0, 7.6, DX + 1.2, 1.25, 12.2],
-      [1200, DX + 1.6, 1.92, 8.1, DX + 1.0, 1.25, 12.2],
+      [1081, DX + 0.4, 2.1, 6.2, DX + 0.8, 1.25, 12.2],
+      [1200, DX + 0.55, 2.02, 6.7, DX + 0.7, 1.25, 12.15],
       [1201, DX - 3.3, 1.85, 13.9, DX - 0.2, 1.25, 11.3],
       [1320, DX - 3.05, 1.78, 13.4, DX - 0.1, 1.25, 11.35],
       [1321, DX + 3.6, 1.9, 14.6, DX - 0.2, 1.2, 11.4],
@@ -5435,7 +5441,6 @@
       else obb("fallen-pillar", -1.15, -6.55, 1.55, .4, .1, 0, .85);
       /* ---- west corridor ---- */
       obb("corridor-inner", -5.05, -2.4, .24, 6.75, 0, 0, 5.2);
-      obb("corridor-inner-north", -5.05, 5.6, .26, 1.1, 0, 0, 5.6);
       obb("corridor-beam", -6.3, -2.0, 1.45, .2, 0, 1.92, 2.13, soft);
       var slabY = lerp(4.6, 1.72, ss((f - 812) / 26));
       obb("corridor-slab", -6.3, -.55, 1.25, .2, 0, slabY - 1.7, slabY + 1.7);
@@ -5481,8 +5486,8 @@
         support.push({ id: "door-steps", type: "rect", cx: 0, cz: st[2],
                        hx: st[0] / 2, hz: .275, rot: 0, top: st[1] });
       });
-      support.push({ id: "bridge-deck", type: "rect", cx: -2.4, cz: 35.0,
-                     hx: .6, hz: 4.2, rot: 0, top: .55 });
+      support.push({ id: "bridge-deck", type: "rect", cx: -2.4, cz: 34.7,
+                     hx: .6, hz: 3.9, rot: 0, top: .55 });
       if (f >= 3601) ep3.steps.forEach(function (st, i) {
         support.push({ id: "stair-step-" + i, type: "rect", cx: 2.6, cz: st.z,
                        hx: .75, hz: .42, rot: 0, top: st.top });
@@ -5822,7 +5827,7 @@
       var mx = (kp.x + fp.x) / 2, mz = (kp.z + fp.z) / 2;
       /* authored close shots (fox/panel/case/door) get little or no
          formula drift: it fought their clearance and framing */
-      var W8 = { 5: [0, .3], 6: [0, .3], 7: [.05, .4], 13: [0, .25],
+      var W8 = { 5: [0, .3], 6: [0, .3], 7: [.05, .15], 13: [0, .25],
                  14: [0, .25], 20: [.05, .4], 21: [.05, .35], 22: [0, .3],
                  23: [0, .3], 27: [0, .25], 33: [0, .25], 34: [0, .2],
                  35: [0, .25] }[beat];
