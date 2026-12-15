@@ -26,9 +26,9 @@ on:
       episode:
         description: "Episode to render"
         required: false
-        default: "ep02"
+        default: "ep03"
         type: choice
-        options: ["ep02", "ep01"]
+        options: ["ep03", "ep02", "ep01"]
       fps:
         description: "Output frame rate (30 = 5400 true frames, 24 = authored 4320)"
         required: false
@@ -48,6 +48,9 @@ on:
       - "episode-02/index.html"
       - "episode-02/src/**"
       - "episode-02/subtitles.srt"
+      - "episode-03/index.html"
+      - "episode-03/src/**"
+      - "episode-03/subtitles.srt"
       - "render/**"
       - ".github/workflows/render-video.yml"
       - "package.json"
@@ -101,16 +104,19 @@ jobs:
             fi
             echo "changed files in push:"
             printf '%s\n' "$files"
-            ep01=0; ep02=0; shared=0
+            ep01=0; ep02=0; ep03=0; shared=0
             if printf '%s\n' "$files" | grep -Eq '^(index\.html|subtitles\.srt|src/)'; then ep01=1; fi
             if printf '%s\n' "$files" | grep -Eq '^episode-02/(index\.html|subtitles\.srt|src/)'; then ep02=1; fi
+            if printf '%s\n' "$files" | grep -Eq '^episode-03/(index\.html|subtitles\.srt|src/)'; then ep03=1; fi
             if printf '%s\n' "$files" | grep -Eq '^(render/|package\.json$|\.github/workflows/render-video\.yml$)'; then shared=1; fi
-            if [ "$ep02" = 1 ] && [ "$ep01" = 0 ]; then
+            if [ "$ep03" = 1 ] && [ "$ep01" = 0 ] && [ "$ep02" = 0 ]; then
+              episode=ep03
+            elif [ "$ep02" = 1 ] && [ "$ep01" = 0 ]; then
               episode=ep02
             elif [ "$ep01" = 1 ] && [ "$ep02" = 0 ]; then
               episode=ep01
             else
-              episode=ep02
+              episode=ep03
               if [ "$ep01" = 1 ] && [ "$ep02" = 1 ]; then
                 echo "::warning::push touched both episodes; rendering ep02 only — dispatch ep01 manually if it needs proving"
               elif [ "$shared" = 1 ]; then
@@ -123,6 +129,7 @@ jobs:
           case "$episode" in
             ep01) label="Episode 01"; mp4="output/episode-01.mp4"; srt="subtitles.srt"; html="index.html" ;;
             ep02) label="Episode 02"; mp4="output/episode-02.mp4"; srt="episode-02/subtitles.srt"; html="episode-02/index.html" ;;
+            ep03) label="Episode 03"; mp4="output/episode-03.mp4"; srt="episode-03/subtitles.srt"; html="episode-03/index.html" ;;
             *) echo "::error::unknown episode '$episode'"; exit 1 ;;
           esac
           # Integration-order guard: this CI can land before the Ep02

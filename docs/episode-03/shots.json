@@ -1,0 +1,4324 @@
+{
+ "episode": "THE BOY WITHOUT MAGIC Episode 3 - The Road Beneath the Forest",
+ "directorSeat": "threejs-director skill; spec written before code, review loop on CI contact sheets",
+ "script": "episode-03/script/episode-03-production-script.txt (36 beats x 120 authored frames, 24fps, 180s)",
+ "format": {
+  "frames": 4320,
+  "fps": 24,
+  "renderFps": 30,
+  "renderFrames": 5400,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "silent": true,
+  "subtitles": "simple, no speaker names"
+ },
+ "coordinateFrame": "doorSet-local metres, +Y up, +Z north (journey direction), yaw 0 = facing +Z, 90 = +X east. World x = local x + 140 (DX).",
+ "worldLayout": "archive chamber z<2 -> west corridor x-6.2 -> courtyard z4..17 -> forest z12..48 (alcove x-3.35,z14.65) -> ravine bridge lane x-2.4,z30..39 deck y0.55 -> watchtower centre (0,52) r3.3 -> hidden stair x2.6,z49..57 descending to y-2.1 -> buried road arch z60.4",
+ "characters": {
+  "kael": "19, messy black hair, blue-grey eyes, dark-brown tunic, charcoal trousers, brown cloak. NO magic/aura/glow ever. Faint crescent birthmark, left wrist, never glows.",
+  "mira": "young adult, short auburn hair, green eyes, weathered dark-green cloak, amber lantern (left hand) + amber binding charm. Hood up beat 10, down at reveal.",
+  "lucien": "24, long white hair, golden eyes, black royal mage coat, purple gem, violet aura (violet is his alone). Blocked beat 6.",
+  "moonFox": "small silver-grey, pale-blue eyes, bandaged front paw + limp every beat, glow 0. Carried across bridge beats 21-24.",
+  "watcher": "hooded silhouette beats 17-18, face hidden, withdraws behind trunk.",
+  "hunters": "3 cold-lantern silhouettes beat 32.",
+  "elara": "not present. Aurel: unseen voice, final line only."
+ },
+ "clearanceLaw": "Capsule radii kael/lucien/camera 0.35, mira 0.33, fox 0.25 + head/tail points; colliders for chamber, corridor, courtyard, trees, ravine, bridge, tower, stair; camera boom pull-in; measured max penetration 0 over all 4320 authored frames (frame-QA M19-M22).",
+ "gaitLaw": "Distance-driven gait phase from root arc-length (no foot skate); amplitude from root speed.",
+ "shots": [
+  {
+   "id": "B01",
+   "beat": 1,
+   "title": "The Map in the Dark",
+   "startFrame": 1,
+   "endFrame": 120,
+   "startTimeSec": 0,
+   "durationSec": 5,
+   "purpose": "Fade from black: Kael holds the map marked AUREL — THE FIRST WITNESS; Lucien's violet aura beyond the archive entrance; the fox beside him.",
+   "characters": {
+    "kael": {
+     "start": null,
+     "end": null
+    },
+    "mira": {
+     "start": null,
+     "end": null
+    },
+    "lucien": {
+     "start": null,
+     "end": null
+    },
+    "fox": {
+     "start": null,
+     "end": null
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -3.7,
+      2.0,
+      -12.7
+     ],
+     "target": [
+      0.1,
+      1.25,
+      -5.9
+     ]
+    },
+    "end": {
+     "pos": [
+      -3.35,
+      1.94,
+      -11.9
+     ],
+     "target": [
+      -0.2,
+      1.25,
+      -6.5
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B02",
+   "beat": 2,
+   "title": "Lucien at the Threshold",
+   "startFrame": 121,
+   "endFrame": 240,
+   "startTimeSec": 5,
+   "durationSec": 5,
+   "purpose": "Lucien enters calmly and demands the map. Kael shifts to protect the fox.",
+   "characters": {
+    "kael": {
+     "start": null,
+     "end": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     }
+    },
+    "mira": {
+     "start": null,
+     "end": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     }
+    },
+    "lucien": {
+     "start": null,
+     "end": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     }
+    },
+    "fox": {
+     "start": null,
+     "end": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -3.1,
+      1.95,
+      -11.2
+     ],
+     "target": [
+      -0.1,
+      1.3,
+      -6.6
+     ]
+    },
+    "end": {
+     "pos": [
+      -2.75,
+      1.88,
+      -10.5
+     ],
+     "target": [
+      -0.25,
+      1.3,
+      -7.0
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 6.0,
+     "endSec": 9.0,
+     "speaker": "lucien",
+     "text": "Give me the map, and you may leave."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B03",
+   "beat": 3,
+   "title": "A Deal Refused",
+   "startFrame": 241,
+   "endFrame": 360,
+   "startTimeSec": 10,
+   "durationSec": 5,
+   "purpose": "Kael refuses and asks why Lucien concealed the chamber's purpose. Lucien glances at the pale-blue crystal.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     },
+     "end": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     },
+     "end": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     },
+     "end": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.25,
+       0,
+       -8.75
+      ],
+      "yawDeg": 120.0
+     },
+     "end": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.5,
+      1.95,
+      -10.9
+     ],
+     "target": [
+      -0.45,
+      1.3,
+      -7.3
+     ]
+    },
+    "end": {
+     "pos": [
+      2.25,
+      1.88,
+      -10.3
+     ],
+     "target": [
+      -0.55,
+      1.3,
+      -7.5
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B04",
+   "beat": 4,
+   "title": "The Archive Shakes",
+   "startFrame": 361,
+   "endFrame": 480,
+   "startTimeSec": 15,
+   "durationSec": 5,
+   "purpose": "The crystal pulses; dust falls, carved names flicker. Lucien raises a violet ward; Kael shields the fox with his cloak.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     },
+     "end": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     },
+     "end": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     },
+     "end": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.35,
+       0,
+       -8.45
+      ],
+      "yawDeg": 96.0
+     },
+     "end": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.7,
+      1.8,
+      -11.6
+     ],
+     "target": [
+      -0.8,
+      1.05,
+      -8.2
+     ]
+    },
+    "end": {
+     "pos": [
+      2.45,
+      1.72,
+      -11.0
+     ],
+     "target": [
+      -0.9,
+      1.0,
+      -8.3
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B05",
+   "beat": 5,
+   "title": "The Escape Route",
+   "startFrame": 481,
+   "endFrame": 600,
+   "startTimeSec": 20,
+   "durationSec": 5,
+   "purpose": "The guardian whispers north, before the third bell. A side passage opens behind the rotating shelf.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     },
+     "end": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     },
+     "end": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     },
+     "end": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.45,
+       0,
+       -8.55
+      ],
+      "yawDeg": 150.0
+     },
+     "end": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -1.6,
+      1.95,
+      -11.9
+     ],
+     "target": [
+      -2.4,
+      1.35,
+      -10.2
+     ]
+    },
+    "end": {
+     "pos": [
+      -1.85,
+      1.88,
+      -11.3
+     ],
+     "target": [
+      -2.8,
+      1.35,
+      -10.0
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 21.0,
+     "endSec": 24.0,
+     "speaker": "voice",
+     "text": "North. Before the third bell."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B06",
+   "beat": 6,
+   "title": "Run Through the Archive",
+   "startFrame": 601,
+   "endFrame": 720,
+   "startTimeSec": 25,
+   "durationSec": 5,
+   "purpose": "Kael escapes with the fox. A falling pillar blocks Lucien's way.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     },
+     "end": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     },
+     "end": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     },
+     "end": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.5,
+       0,
+       -8.2
+      ],
+      "yawDeg": -70.0
+     },
+     "end": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -4.2,
+      2.05,
+      -5.0
+     ],
+     "target": [
+      -4.3,
+      1.25,
+      -8.8
+     ]
+    },
+    "end": {
+     "pos": [
+      -4.45,
+      1.98,
+      -5.9
+     ],
+     "target": [
+      -5.5,
+      1.25,
+      -9.5
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B07",
+   "beat": 7,
+   "title": "The Collapsing Corridor",
+   "startFrame": 721,
+   "endFrame": 840,
+   "startTimeSec": 30,
+   "durationSec": 5,
+   "purpose": "The passage collapses behind Kael. He ducks a beam, braces a slab and slips through before it drops.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -6.45,
+       0,
+       -8.3
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -6.15,
+      1.95,
+      2.6
+     ],
+     "target": [
+      -6.2,
+      1.25,
+      -3.4
+     ]
+    },
+    "end": {
+     "pos": [
+      -6.05,
+      1.9,
+      5.4
+     ],
+     "target": [
+      -6.05,
+      1.2,
+      1.2
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B08",
+   "beat": 8,
+   "title": "Out Under the Stars",
+   "startFrame": 841,
+   "endFrame": 960,
+   "startTimeSec": 35,
+   "durationSec": 5,
+   "purpose": "A ruined courtyard outside the city wall. Rain eased to mist; castle towers glow in the distance.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -6.35,
+       0,
+       2.7
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -1.2,
+      2.1,
+      4.2
+     ],
+     "target": [
+      -4.6,
+      1.25,
+      7.4
+     ]
+    },
+    "end": {
+     "pos": [
+      -0.9,
+      2.0,
+      5.2
+     ],
+     "target": [
+      -3.4,
+      1.25,
+      9.2
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B09",
+   "beat": 9,
+   "title": "The Map's First Mark",
+   "startFrame": 961,
+   "endFrame": 1080,
+   "startTimeSec": 40,
+   "durationSec": 5,
+   "purpose": "Moonlight reveals a route to the northern forest and a bell symbol at a ruined watchtower. Kael folds the map.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     },
+     "end": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     },
+     "end": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     },
+     "end": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -3.25,
+       0,
+       8.9
+      ],
+      "yawDeg": 58.0
+     },
+     "end": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      0.6,
+      1.85,
+      13.6
+     ],
+     "target": [
+      -2.3,
+      1.2,
+      10.5
+     ]
+    },
+    "end": {
+     "pos": [
+      0.35,
+      1.78,
+      13.1
+     ],
+     "target": [
+      -2.25,
+      1.18,
+      10.45
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B10",
+   "beat": 10,
+   "title": "A Stranger's Lantern",
+   "startFrame": 1081,
+   "endFrame": 1200,
+   "startTimeSec": 45,
+   "durationSec": 5,
+   "purpose": "A hooded traveler with an amber lantern warns that he is already late.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.85,
+       0,
+       9.85
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -4.4,
+      1.95,
+      8.6
+     ],
+     "target": [
+      -0.6,
+      1.25,
+      11.6
+     ]
+    },
+    "end": {
+     "pos": [
+      -4.15,
+      1.88,
+      9.2
+     ],
+     "target": [
+      -0.3,
+      1.25,
+      11.8
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 46.0,
+     "endSec": 49.5,
+     "speaker": "mira",
+     "text": "If you're going north, you are already late."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B11",
+   "beat": 11,
+   "title": "Mira Revealed",
+   "startFrame": 1201,
+   "endFrame": 1320,
+   "startTimeSec": 50,
+   "durationSec": 5,
+   "purpose": "Short auburn hair, green eyes, weathered green cloak. She recognizes the crescent key.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     },
+     "end": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     },
+     "end": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     },
+     "end": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.7,
+       0,
+       10.15
+      ],
+      "yawDeg": 84.0
+     },
+     "end": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -3.3,
+      1.85,
+      13.9
+     ],
+     "target": [
+      -0.2,
+      1.25,
+      11.3
+     ]
+    },
+    "end": {
+     "pos": [
+      -3.05,
+      1.78,
+      13.4
+     ],
+     "target": [
+      -0.1,
+      1.25,
+      11.35
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B12",
+   "beat": 12,
+   "title": "A Warning About Aurel",
+   "startFrame": 1321,
+   "endFrame": 1440,
+   "startTimeSec": 55,
+   "durationSec": 5,
+   "purpose": "Aurel was first witness to the old kingdom's oath. Those who seek her rarely return unchanged.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     },
+     "end": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     },
+     "end": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     },
+     "end": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.15,
+       0,
+       10.6
+      ],
+      "yawDeg": 78.0
+     },
+     "end": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      3.6,
+      1.9,
+      14.6
+     ],
+     "target": [
+      -0.2,
+      1.2,
+      11.4
+     ]
+    },
+    "end": {
+     "pos": [
+      3.35,
+      1.82,
+      14.1
+     ],
+     "target": [
+      -0.15,
+      1.2,
+      11.45
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B13",
+   "beat": 13,
+   "title": "The Fox Knows Her",
+   "startFrame": 1441,
+   "endFrame": 1560,
+   "startTimeSec": 60,
+   "durationSec": 5,
+   "purpose": "The fox sniffs Mira's glove. She recognizes its bandage mark: the little keeper.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     },
+     "end": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     },
+     "end": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     },
+     "end": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.9,
+       0,
+       10.85
+      ],
+      "yawDeg": 70.0
+     },
+     "end": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -3.9,
+      1.7,
+      9.7
+     ],
+     "target": [
+      -0.4,
+      1.05,
+      11.5
+     ]
+    },
+    "end": {
+     "pos": [
+      -3.65,
+      1.64,
+      10.2
+     ],
+     "target": [
+      -0.3,
+      1.02,
+      11.55
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 61.5,
+     "endSec": 64.0,
+     "speaker": "mira",
+     "text": "The little keeper."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B14",
+   "beat": 14,
+   "title": "A Shared Fire",
+   "startFrame": 1561,
+   "endFrame": 1680,
+   "startTimeSec": 65,
+   "durationSec": 5,
+   "purpose": "A sheltered alcove, a small fire, the fox's bandage checked. A cautious warmth grows.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       0.35,
+       0,
+       11.75
+      ],
+      "yawDeg": 112.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      0.9,
+      1.8,
+      17.6
+     ],
+     "target": [
+      -2.8,
+      1.0,
+      14.6
+     ]
+    },
+    "end": {
+     "pos": [
+      0.65,
+      1.72,
+      17.1
+     ],
+     "target": [
+      -2.85,
+      0.98,
+      14.65
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B15",
+   "beat": 15,
+   "title": "Kael's Doubt",
+   "startFrame": 1681,
+   "endFrame": 1800,
+   "startTimeSec": 70,
+   "durationSec": 5,
+   "purpose": "People he trusted chose power over him. Being overlooked is not the same as being empty.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -0.6,
+      1.65,
+      17.9
+     ],
+     "target": [
+      -2.9,
+      0.95,
+      14.55
+     ]
+    },
+    "end": {
+     "pos": [
+      -0.85,
+      1.58,
+      17.4
+     ],
+     "target": [
+      -2.9,
+      0.92,
+      14.6
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 71.0,
+     "endSec": 74.5,
+     "speaker": "mira",
+     "text": "Being overlooked is not the same as being empty."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B16",
+   "beat": 16,
+   "title": "The First Bell",
+   "startFrame": 1801,
+   "endFrame": 1920,
+   "startTimeSec": 75,
+   "durationSec": 5,
+   "purpose": "A distant bell from the watchtower. The map's first mark glows. They must leave before the next bell.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      0.4,
+      1.6,
+      12.3
+     ],
+     "target": [
+      -2.85,
+      0.95,
+      14.7
+     ]
+    },
+    "end": {
+     "pos": [
+      0.15,
+      1.54,
+      12.8
+     ],
+     "target": [
+      -2.85,
+      0.92,
+      14.65
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B17",
+   "beat": 17,
+   "title": "A Track in the Mud",
+   "startFrame": 1921,
+   "endFrame": 2040,
+   "startTimeSec": 80,
+   "durationSec": 5,
+   "purpose": "Wet grass and pine roots. Fresh boot prints beside the path: someone is tracking them.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.95,
+       0,
+       13.85
+      ],
+      "yawDeg": -84.0
+     },
+     "end": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      1.8,
+      2.05,
+      19.8
+     ],
+     "target": [
+      -2.5,
+      1.2,
+      15.4
+     ]
+    },
+    "end": {
+     "pos": [
+      1.55,
+      1.96,
+      20.4
+     ],
+     "target": [
+      -2.2,
+      1.2,
+      16.2
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B18",
+   "beat": 18,
+   "title": "The Watcher Returns",
+   "startFrame": 2041,
+   "endFrame": 2160,
+   "startTimeSec": 85,
+   "durationSec": 5,
+   "purpose": "A hooded watcher between distant trees, then gone behind a trunk. Face hidden.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     },
+     "end": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     },
+     "end": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     },
+     "end": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.3,
+       0,
+       15.9
+      ],
+      "yawDeg": 10.0
+     },
+     "end": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.9,
+      2.0,
+      15.6
+     ],
+     "target": [
+      -1.2,
+      1.15,
+      19.2
+     ]
+    },
+    "end": {
+     "pos": [
+      2.65,
+      1.92,
+      16.4
+     ],
+     "target": [
+      -1.0,
+      1.12,
+      20.2
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B19",
+   "beat": 19,
+   "title": "A Choice of Paths",
+   "startFrame": 2161,
+   "endFrame": 2280,
+   "startTimeSec": 90,
+   "durationSec": 5,
+   "purpose": "Exposed ridge or dark ravine. Mira favors the ridge; the fox pulls toward the ravine.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.0,
+       0,
+       20.55
+      ],
+      "yawDeg": 30.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      3.1,
+      1.95,
+      23.9
+     ],
+     "target": [
+      -0.6,
+      1.1,
+      20.9
+     ]
+    },
+    "end": {
+     "pos": [
+      2.85,
+      1.88,
+      23.4
+     ],
+     "target": [
+      -0.5,
+      1.1,
+      21.2
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B20",
+   "beat": 20,
+   "title": "Trust the Fox",
+   "startFrame": 2281,
+   "endFrame": 2400,
+   "startTimeSec": 95,
+   "durationSec": 5,
+   "purpose": "Kael chooses the ravine. Mira hesitates, then follows, lantern light on wet rock.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     },
+     "end": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     },
+     "end": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     },
+     "end": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.15,
+       0,
+       21.15
+      ],
+      "yawDeg": 52.0
+     },
+     "end": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -4.9,
+      2.0,
+      19.6
+     ],
+     "target": [
+      -0.4,
+      1.15,
+      23.4
+     ]
+    },
+    "end": {
+     "pos": [
+      -4.65,
+      1.92,
+      20.3
+     ],
+     "target": [
+      -0.7,
+      1.15,
+      23.9
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B21",
+   "beat": 21,
+   "title": "The Hidden Footbridge",
+   "startFrame": 2401,
+   "endFrame": 2520,
+   "startTimeSec": 100,
+   "durationSec": 5,
+   "purpose": "A narrow bridge over a stream, planks missing. Mira tests the rope; Kael holds the fox.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     },
+     "end": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     },
+     "end": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     },
+     "end": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.5,
+       0,
+       24.15
+      ],
+      "yawDeg": -38.0
+     },
+     "end": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      1.6,
+      2.0,
+      24.6
+     ],
+     "target": [
+      -2.2,
+      1.15,
+      27.8
+     ]
+    },
+    "end": {
+     "pos": [
+      1.35,
+      1.92,
+      25.4
+     ],
+     "target": [
+      -2.3,
+      1.15,
+      29.0
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B22",
+   "beat": 22,
+   "title": "One Step at a Time",
+   "startFrame": 2521,
+   "endFrame": 2640,
+   "startTimeSec": 105,
+   "durationSec": 5,
+   "purpose": "Kael crosses slowly, testing each plank. Mira follows at a careful distance.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.75,
+       0,
+       29.7
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      0.05,
+      1.85,
+      34.6
+     ],
+     "target": [
+      -2.35,
+      1.15,
+      30.7
+     ]
+    },
+    "end": {
+     "pos": [
+      -0.1,
+      1.78,
+      34.1
+     ],
+     "target": [
+      -2.4,
+      1.12,
+      31.0
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B23",
+   "beat": 23,
+   "title": "The Broken Rope",
+   "startFrame": 2641,
+   "endFrame": 2760,
+   "startTimeSec": 110,
+   "durationSec": 5,
+   "purpose": "A side rope snaps. Kael drops to one knee and catches the main rope; Mira braces the far side.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       30.75
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      0.1,
+      1.9,
+      38.8
+     ],
+     "target": [
+      -2.4,
+      1.25,
+      33.6
+     ]
+    },
+    "end": {
+     "pos": [
+      -0.05,
+      1.82,
+      38.3
+     ],
+     "target": [
+      -2.4,
+      1.22,
+      34.8
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B24",
+   "beat": 24,
+   "title": "Mira's Magic",
+   "startFrame": 2761,
+   "endFrame": 2880,
+   "startTimeSec": 115,
+   "durationSec": 5,
+   "purpose": "A modest amber binding charm secures the rope. Amber, distinct from violet and pale blue.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.4,
+       1.5,
+       35.55
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -4.05,
+      1.75,
+      40.7
+     ],
+     "target": [
+      -2.3,
+      1.05,
+      36.0
+     ]
+    },
+    "end": {
+     "pos": [
+      -3.9,
+      1.68,
+      40.2
+     ],
+     "target": [
+      -2.3,
+      1.02,
+      36.1
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B25",
+   "beat": 25,
+   "title": "The Second Bell",
+   "startFrame": 2881,
+   "endFrame": 3000,
+   "startTimeSec": 120,
+   "durationSec": 5,
+   "purpose": "The second bell rings. A violet flare beyond the trees: Lucien has found their trail.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.35,
+       1.22,
+       36.2
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      0.05,
+      1.95,
+      41.7
+     ],
+     "target": [
+      -2.3,
+      1.25,
+      36.8
+     ]
+    },
+    "end": {
+     "pos": [
+      -0.1,
+      1.88,
+      41.2
+     ],
+     "target": [
+      -2.3,
+      1.22,
+      37.8
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B26",
+   "beat": 26,
+   "title": "The Old Watchtower",
+   "startFrame": 3001,
+   "endFrame": 3120,
+   "startTimeSec": 125,
+   "durationSec": 5,
+   "purpose": "An ivy-covered tower. A crescent carved above the door; the map glows in response.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.7,
+       0.0,
+       39.4
+      ],
+      "yawDeg": 0.0
+     },
+     "end": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -5.4,
+      2.1,
+      43.8
+     ],
+     "target": [
+      -2.1,
+      1.2,
+      40.0
+     ]
+    },
+    "end": {
+     "pos": [
+      -5.15,
+      2.0,
+      43.3
+     ],
+     "target": [
+      -1.8,
+      1.2,
+      40.8
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B27",
+   "beat": 27,
+   "title": "The Lock Without a Keyhole",
+   "startFrame": 3121,
+   "endFrame": 3240,
+   "startTimeSec": 130,
+   "durationSec": 5,
+   "purpose": "Kael places the crescent key near the symbol. A hidden slot opens with a stone click.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     },
+     "end": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     },
+     "end": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     },
+     "end": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -2.55,
+       0.0,
+       40.35
+      ],
+      "yawDeg": 22.0
+     },
+     "end": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      3.4,
+      2.2,
+      41.2
+     ],
+     "target": [
+      -0.9,
+      1.5,
+      46.2
+     ]
+    },
+    "end": {
+     "pos": [
+      3.15,
+      2.1,
+      42.0
+     ],
+     "target": [
+      -0.8,
+      1.55,
+      46.8
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B28",
+   "beat": 28,
+   "title": "The Memory Window",
+   "startFrame": 3241,
+   "endFrame": 3360,
+   "startTimeSec": 135,
+   "durationSec": 5,
+   "purpose": "A circular window: banners, a crowded square, a guardian beside a child whose face is obscured.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     },
+     "end": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     },
+     "end": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     },
+     "end": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.25,
+       0.0,
+       45.75
+      ],
+      "yawDeg": 8.0
+     },
+     "end": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.6,
+      1.95,
+      43.9
+     ],
+     "target": [
+      -0.3,
+      1.6,
+      47.6
+     ]
+    },
+    "end": {
+     "pos": [
+      2.35,
+      1.88,
+      44.5
+     ],
+     "target": [
+      -0.3,
+      1.65,
+      47.7
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B29",
+   "beat": 29,
+   "title": "Mira Recognizes the Child",
+   "startFrame": 3361,
+   "endFrame": 3480,
+   "startTimeSec": 140,
+   "durationSec": 5,
+   "purpose": "The child in the vision wore the same crescent mark as the fox. That cannot be.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.05,
+       0.0,
+       47.25
+      ],
+      "yawDeg": -6.0
+     },
+     "end": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -3.4,
+      2.3,
+      43.6
+     ],
+     "target": [
+      0.1,
+      2.2,
+      48.6
+     ]
+    },
+    "end": {
+     "pos": [
+      -3.15,
+      2.2,
+      44.3
+     ],
+     "target": [
+      0.1,
+      2.25,
+      48.7
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 141.0,
+     "endSec": 143.5,
+     "speaker": "mira",
+     "text": "That cannot be."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B30",
+   "beat": 30,
+   "title": "Aurel's Message",
+   "startFrame": 3481,
+   "endFrame": 3600,
+   "startTimeSec": 145,
+   "durationSec": 5,
+   "purpose": "The witness waits where dawn touches the buried road. A thin route appears on the map.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -1.15,
+       0.0,
+       46.95
+      ],
+      "yawDeg": 4.0
+     },
+     "end": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      3.2,
+      2.0,
+      44.8
+     ],
+     "target": [
+      0.1,
+      1.35,
+      47.1
+     ]
+    },
+    "end": {
+     "pos": [
+      2.95,
+      1.92,
+      45.4
+     ],
+     "target": [
+      0.1,
+      1.32,
+      47.15
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 146.0,
+     "endSec": 149.5,
+     "speaker": "voice",
+     "text": "The witness waits where dawn touches the buried road."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B31",
+   "beat": 31,
+   "title": "The Third Bell Approaches",
+   "startFrame": 3601,
+   "endFrame": 3720,
+   "startTimeSec": 150,
+   "durationSec": 5,
+   "purpose": "A low vibration through the tower. The third bell must not ring while they remain inside.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     },
+     "end": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     },
+     "end": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     },
+     "end": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -0.95,
+       0.0,
+       46.8
+      ],
+      "yawDeg": 48.0
+     },
+     "end": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      -2.9,
+      1.9,
+      50.6
+     ],
+     "target": [
+      -0.2,
+      1.25,
+      47.3
+     ]
+    },
+    "end": {
+     "pos": [
+      -2.65,
+      1.82,
+      50.1
+     ],
+     "target": [
+      -0.15,
+      1.22,
+      47.35
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B32",
+   "beat": 32,
+   "title": "The Hunters Arrive",
+   "startFrame": 3721,
+   "endFrame": 3840,
+   "startTimeSec": 155,
+   "durationSec": 5,
+   "purpose": "Lucien's searchers enter the clearing. Mira extinguishes her lantern and guides Kael to a stairwell.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     },
+     "end": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     },
+     "end": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     },
+     "end": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       -0.85,
+       0.0,
+       47.05
+      ],
+      "yawDeg": 18.0
+     },
+     "end": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      4.6,
+      2.15,
+      43.4
+     ],
+     "target": [
+      0.6,
+      1.25,
+      47.8
+     ]
+    },
+    "end": {
+     "pos": [
+      4.35,
+      2.05,
+      44.2
+     ],
+     "target": [
+      1.2,
+      1.25,
+      48.3
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B33",
+   "beat": 33,
+   "title": "The Hidden Stair",
+   "startFrame": 3841,
+   "endFrame": 3960,
+   "startTimeSec": 160,
+   "durationSec": 5,
+   "purpose": "They descend beneath the tower, one hand on the wall. Footsteps cross overhead.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     },
+     "end": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     },
+     "end": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     },
+     "end": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       1.95,
+       0.0,
+       48.65
+      ],
+      "yawDeg": 42.0
+     },
+     "end": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.6,
+      -0.55,
+      57.6
+     ],
+     "target": [
+      2.6,
+      -0.7,
+      52.6
+     ]
+    },
+    "end": {
+     "pos": [
+      2.55,
+      -0.75,
+      57.2
+     ],
+     "target": [
+      2.6,
+      -0.95,
+      53.6
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B34",
+   "beat": 34,
+   "title": "The Mark on Kael's Wrist",
+   "startFrame": 3961,
+   "endFrame": 4080,
+   "startTimeSec": 165,
+   "durationSec": 5,
+   "purpose": "Pale light reveals a faint crescent birthmark. It does not glow. He has no magic.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     },
+     "end": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     },
+     "end": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     },
+     "end": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       2.25,
+       -1.85,
+       54.3
+      ],
+      "yawDeg": -8.0
+     },
+     "end": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.55,
+      -0.9,
+      58.9
+     ],
+     "target": [
+      2.35,
+      -1.15,
+      56.15
+     ]
+    },
+    "end": {
+     "pos": [
+      2.5,
+      -0.95,
+      58.5
+     ],
+     "target": [
+      2.35,
+      -1.2,
+      56.25
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B35",
+   "beat": 35,
+   "title": "Mira's Secret",
+   "startFrame": 4081,
+   "endFrame": 4200,
+   "startTimeSec": 170,
+   "durationSec": 5,
+   "purpose": "She once served the royal archive and was ordered to destroy the map. She kept a copy.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     },
+     "end": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     },
+     "end": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     },
+     "end": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       2.08,
+       -2.1,
+       55.95
+      ],
+      "yawDeg": -30.0
+     },
+     "end": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.88,
+      -0.85,
+      58.8
+     ],
+     "target": [
+      2.5,
+      -1.2,
+      56.3
+     ]
+    },
+    "end": {
+     "pos": [
+      2.84,
+      -0.9,
+      58.4
+     ],
+     "target": [
+      2.5,
+      -1.22,
+      56.35
+     ]
+    }
+   },
+   "dialogue": [],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  },
+  {
+   "id": "B36",
+   "beat": 36,
+   "title": "The Third Bell",
+   "startFrame": 4201,
+   "endFrame": 4320,
+   "startTimeSec": 175,
+   "durationSec": 5,
+   "purpose": "The third bell rings. The door slams, stone shifts, a dawn beam below. Cut to black.",
+   "characters": {
+    "kael": {
+     "start": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     },
+     "end": {
+      "pos": [
+       2.05,
+       -2.1,
+       56.75
+      ],
+      "yawDeg": -2.0
+     }
+    },
+    "mira": {
+     "start": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     },
+     "end": {
+      "pos": [
+       2.05,
+       -2.1,
+       56.75
+      ],
+      "yawDeg": -2.0
+     }
+    },
+    "lucien": {
+     "start": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     },
+     "end": {
+      "pos": [
+       2.05,
+       -2.1,
+       56.75
+      ],
+      "yawDeg": -2.0
+     }
+    },
+    "fox": {
+     "start": {
+      "pos": [
+       2.12,
+       -2.1,
+       56.2
+      ],
+      "yawDeg": 24.0
+     },
+     "end": {
+      "pos": [
+       2.05,
+       -2.1,
+       56.75
+      ],
+      "yawDeg": -2.0
+     }
+    }
+   },
+   "camera": {
+    "type": "authored cut at beat boundary, glide + subject-track inside beat",
+    "start": {
+     "pos": [
+      2.32,
+      -0.72,
+      53.3
+     ],
+     "target": [
+      2.45,
+      -1.1,
+      57.4
+     ]
+    },
+    "end": {
+     "pos": [
+      2.38,
+      -0.8,
+      53.9
+     ],
+     "target": [
+      2.45,
+      -1.12,
+      57.8
+     ]
+    }
+   },
+   "dialogue": [
+    {
+     "startSec": 176.0,
+     "endSec": 179.5,
+     "speaker": "voice",
+     "text": "I have been waiting for you, Kael."
+    }
+   ],
+   "continuity": "Actor roots continuous across the cut (no teleports); map/key/lantern/charm/fox bandage persist; pale blue=ancient/fox/map, violet=Lucien only, amber=Mira lantern/charm only, Kael emits nothing, birthmark faint and never glowing, watcher face hidden.",
+   "acceptance": [
+    "max post-resolve collision penetration = 0 (M19) for kael/mira/fox/lucien/camera",
+    "no root teleport or joint pop >19deg/frame; planted-sole slide within frame-QA gate",
+    "camera velocity/angular/fov rates within frame-QA gate inside the beat",
+    "subtitle at cue edges exact vs episode-03/subtitles.srt; no speaker names burned in",
+    "colour locks hold in contact stills; faces readable; fox bandage+limp present"
+   ]
+  }
+ ]
+}

@@ -123,3 +123,26 @@ subtitles (19 lines, no speaker names; voice added later by the user).
   CI software WebGL (SwiftShader) is a timing/story proof, not the
   final master; final pixels are judged on a real GPU. See
   `docs/EPISODE-02.md` §6–§7 and `docs/QA-AND-CI.md`.
+
+## Episode 03: The Road Beneath the Forest
+
+Episode 3 continues from Episode 2's final frame: Lucien demands the
+Aurel map, Kael escapes the archive with the fox, meets Mira (amber
+lantern and binding charm — amber is hers alone), crosses the ravine
+footbridge, reaches the ivy watchtower and its memory window, and
+descends the hidden stair as the third bell rings. Kael's crescent
+birthmark is faint pigment and never glows; he has no magic. Same
+format: 36 beats × 120 frames, 4320 authored frames · 180 seconds ·
+1920×1080, silent with burned-in subtitles (8 lines from the script,
+no speaker names; voice added later by the user).
+
+- **Play:** open `episode-03/index.html` (self-contained, offline).
+- **Director spec:** `docs/episode-03/shots.json` — exact positions,
+  timing, camera and acceptance checks per beat, generated from the
+  same staging data the player uses.
+- **Files:** `episode-03/script/episode-03-production-script.txt` and
+  `episode-03/subtitles.srt` (8 cues on the 3:00 timeline).
+- **Render/QA:** CI renders true 30 fps (5400 evaluated frames),
+  silent AAC, subtitles burned in, ffprobe-verified, artifact only —
+  never committed. Frame-QA samples all 4320 authored frames
+  (collision penetration, gait, camera rates) with contact stills.

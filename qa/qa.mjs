@@ -57,6 +57,16 @@ const EPISODES = {
       { frame: 2600, away: 940 },
     ],
   },
+  ep03: {
+    html: "episode-03/index.html",
+    srt: "episode-03/subtitles.srt",
+    label: "Ep03",
+    contactFrames: [110, 420, 780, 1140, 1500, 1860, 2220, 2580, 2940, 3300, 3660, 4020, 4260, 4319],
+    determinism: [
+      { frame: 1500, away: 3300 },
+      { frame: 2940, away: 1140 },
+    ],
+  },
   ep02: {
     html: "episode-02/index.html",
     srt: "episode-02/subtitles.srt",
@@ -76,7 +86,7 @@ const EPISODES = {
 const episode = process.env.EPISODE || "ep01";
 const cfg = EPISODES[episode];
 if (!cfg) {
-  console.error(`unknown EPISODE '${episode}' (expected ep01 or ep02)`);
+  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02 or ep03)`);
   process.exit(1);
 }
 if (!existsSync(resolve(root, cfg.html))) {

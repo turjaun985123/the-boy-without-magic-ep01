@@ -26,8 +26,14 @@ const root = resolve(here, ".."); // qa/ -> repo root (adjust if kept elsewhere)
 const outDir = resolve(process.argv[2] || "qa-frame-output");
 const CONTACT = process.argv.includes("--contact") || process.argv.includes("--pixel-only");
 const PIXEL_ONLY = process.argv.includes("--pixel-only");
-const HTML = resolve(root, "episode-02/index.html");
-const SRT = resolve(root, "episode-02/subtitles.srt");
+const EPISODE = process.env.EPISODE || "ep02";
+const EP_CFG = {
+  ep02: { html: "episode-02/index.html", srt: "episode-02/subtitles.srt" },
+  ep03: { html: "episode-03/index.html", srt: "episode-03/subtitles.srt" },
+}[EPISODE];
+if (!EP_CFG) { console.error(`unknown EPISODE '${EPISODE}' (expected ep02 or ep03)`); process.exit(1); }
+const HTML = resolve(root, EP_CFG.html);
+const SRT = resolve(root, EP_CFG.srt);
 mkdirSync(resolve(outDir, "frames"), { recursive: true });
 if (!existsSync(HTML)) { console.error(`missing ${HTML}`); process.exit(1); }
 
@@ -55,7 +61,10 @@ const T = {
 // (f-1, f) is exempt from camera continuity but reported as a cut.
 const CUT_FRAMES = new Set(Array.from({ length: 35 }, (_, i) => (i + 1) * BEAT + 1));
 // Authored visibility toggles: [frame, what]. Anything else is a pop.
-const VIS_WHITELIST = new Map([
+const VIS_WHITELIST = EPISODE === "ep03" ? new Map([
+  [961, "lucien left behind"], [1081, "mira enters"], [2041, "watcher appears"],
+  [2401, "watcher gone"], [3721, "hunters arrive"],
+]) : new Map([
   [3241, "pendant->key swap"], [3900, "key pocketed"],
   [3961, "lucien enters"], [4140, "map into cloak"], [4235, "map unfolds"],
 ]);
@@ -97,7 +106,7 @@ const browser = await chromium.launch({
     "--enable-unsafe-swiftshader", "--disable-dev-shm-usage", "--no-sandbox",
     "--autoplay-policy=no-user-gesture-required"],
 });
-const report = { episode: "ep02", hookPresent: false, findings, beats: {} };
+const report = { episode: EPISODE, hookPresent: false, findings, beats: {} };
 try {
   const page = await (await browser.newContext({
     viewport: { width: 960, height: 800 }, deviceScaleFactor: 1,
@@ -263,7 +272,7 @@ function analyse(S) {
     flush();
   }
 
-  for (const who of ["kael", "lucien"]) {
+  for (const who of (EPISODE === "ep03" ? ["kael", "lucien", "mira"] : ["kael", "lucien"])) {
     const vis = S.map((s) => s.actors?.[who]?.visible);
     // root velocity / accel / jerk
     const vel = S.map((s, i) => (i && vis[i] && vis[i - 1])
@@ -366,8 +375,10 @@ function analyse(S) {
   }
 
   // prop continuity: position jumps + visibility toggles
-  const propNames = ["door", "panel", "caseLid", "key", "scroll", "archive",
-    "map", "drawer", "lantern", "guardian", "ledge"];
+  const propNames = EPISODE === "ep03"
+    ? ["door", "panel", "key", "archive", "map", "guardian", "watcher"]
+    : ["door", "panel", "caseLid", "key", "scroll", "archive",
+       "map", "drawer", "lantern", "guardian", "ledge"];
   for (const name of propNames) {
     for (let i = 1; i < S.length; i++) {
       const a = S[i - 1].props?.[name], b = S[i].props?.[name];
@@ -403,7 +414,7 @@ function analyse(S) {
   // post-resolve (what renders). Max post penetration must be 0.
   const coll = { maxPenetrationPost: 0, maxPenetrationAuthored: 0,
                  maxCorrection: 0, minCameraSurface: 9, actors: {} };
-  for (const who of ["kael", "fox", "lucien", "cam"]) {
+  for (const who of (EPISODE === "ep03" ? ["kael", "fox", "lucien", "mira", "cam"] : ["kael", "fox", "lucien", "cam"])) {
     let worstPost = null, worstAuth = null, worstCorr = null, worstSup = null;
     S.forEach((smp, i) => {
       const c = smp.collision?.[who];
@@ -478,7 +489,7 @@ function analyse(S) {
       `camera surface distance ${wv.toFixed(3)}m < 0.35m rule`);
   }
   // M22: occlusion runs > 24 consecutive frames inside a beat (WARN)
-  for (const who of ["kael", "fox"]) {
+  for (const who of (EPISODE === "ep03" ? ["kael", "fox", "mira"] : ["kael", "fox"])) {
     let run = null;
     const flush = () => { if (run && run.len > 24)
       find("WARN", `M22-occlusion-${who}`, run.from,
@@ -497,7 +508,7 @@ function analyse(S) {
   // Fox glow law: 0 everywhere, single 0.12 pulse in beat 20 only.
   S.forEach((smp, i) => {
     const f = i + 1, gl = smp.pose?.fox?.glow ?? 0;
-    const inPulse = f >= 2281 && f <= 2400;
+    const inPulse = EPISODE === "ep03" ? false : (f >= 2281 && f <= 2400);
     if (gl > 0.125 || (gl > 0.005 && !inPulse))
       find("FAIL", "fox-glow-law", f,
         `fox glow ${gl.toFixed(3)} outside beat-20 0.12 pulse allowance`);
@@ -535,7 +546,7 @@ report.findings = dedup;
 report.pass = fails.length === 0;
 writeFileSync(resolve(outDir, "frame-report.json"), JSON.stringify(report, null, 2));
 const lines = [
-  `EP02 FRAME QA ${report.pass ? "PASSED" : "FAILED"} — ${fails.length} FAIL, ${warns.length} WARN`,
+  `${EPISODE.toUpperCase()} FRAME QA ${report.pass ? "PASSED" : "FAILED"} — ${fails.length} FAIL, ${warns.length} WARN`,
   `hook: ${report.hookPresent ? "present" : "MISSING"}`,
   ...dedup.map((x) => `${x.sev} beat ${x.beat} F${pad(x.frame)} ${x.metric}: ${x.detail}`),
 ];
