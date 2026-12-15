@@ -15,10 +15,11 @@ const EPISODES = {
   ep01: "index.html",
   ep02: "episode-02/index.html",
   ep03: "episode-03/index.html",
+  ep04: "episode-04/index.html",
 };
 const episode = process.env.EPISODE || "ep01";
 if (!EPISODES[episode]) {
-  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02 or ep03)`);
+  console.error(`unknown EPISODE '${episode}' (expected ep01, ep02, ep03 or ep04)`);
   process.exit(1);
 }
 const here = dirname(fileURLToPath(import.meta.url));
@@ -65,7 +66,13 @@ async function loadPlayer() {
 }
 
 async function renderBeat(beat) {
-  await page.click(`button.beat[data-beat="${beat}"]`);
+  if (episode === "ep04") {
+    // 47 beats of ~92f: render 36 chunks of 120 authored frames
+    // (5 s each) so assembly stays exactly 36 x 150 = 5400 @30fps.
+    await page.evaluate((b) => window.__bwmSetRange(b * 120 + 1, b * 120 + 120), beat);
+  } else {
+    await page.click(`button.beat[data-beat="${beat}"]`);
+  }
   await page.click('button[data-mode="beat"]');
   const downloadPromise = page.waitForEvent("download", {
     timeout: 45 * 60 * 1000,
