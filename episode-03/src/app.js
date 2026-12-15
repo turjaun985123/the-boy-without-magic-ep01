@@ -5144,8 +5144,8 @@
     }), [
       [1, {}],
       [1080, { x: DX + 5.4, z: 14.6, yaw: -108 }],
-      [1140, { x: DX + 3.4, z: 13.1, yaw: -104, lean: .09, headX: .12, gait: "cautious" }],
-      [1200, { x: DX + 2.05, z: 12.05, yaw: -96, headX: .04, browK: .65, wide: 1.04 }],
+      [1140, { x: DX + 2.2, z: 12.6, yaw: -104, lean: .09, headX: .12, gait: "cautious" }],
+      [1200, { x: DX + 1.6, z: 11.9, yaw: -96, headX: .04, browK: .65, wide: 1.04 }],
       [1260, { x: DX + 1.45, z: 11.65, yaw: -82, headX: .1, headY: -14, pupil: -4, rF: .3, rD: .36, contact: .4 }],
       [1320, { headY: 10, pupil: 3, browL: .55, sad: .4 }],
       [1380, { x: DX + 1.25, z: 11.8, yaw: -74, lean: .04, headX: -.06, rF: .46, rD: .18, armRY: 30, contact: .35, spreadR: .8, curlR: .15 }],
