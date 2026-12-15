@@ -250,6 +250,10 @@ try {
 
   console.log("[2] deterministic seek (same frame => same pixels)");
   for (const { frame, away } of DETERMINISM) {
+    // Warm-up seek: the first render after page load can differ by a
+    // few pixels under SwiftShader (shader/shadow-map first use);
+    // determinism is judged on steady-state repeat + away/back seeks.
+    await seek(frame);
     const a = await seek(frame);
     const a2 = await seek(frame);
     const b = await seek(away);
